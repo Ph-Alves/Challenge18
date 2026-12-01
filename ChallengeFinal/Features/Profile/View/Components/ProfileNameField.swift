@@ -28,12 +28,12 @@ struct ProfileNameField: View {
                         .focused(isFocused)
                         .submitLabel(.done)
                         .onSubmit(onSubmit)
-                        .foregroundStyle(colors.fillConstantLight)
+                        .foregroundStyle(colors.textPrimary)
 //                        .tint(.pink)
                 } else {
                     Text(name)
                         .lineLimit(1)
-                        .foregroundStyle(colors.fillConstantLight)
+                        .foregroundStyle(colors.textPrimary)
                 }
             }
             .font(designSystem.style.typography.subtitle1)

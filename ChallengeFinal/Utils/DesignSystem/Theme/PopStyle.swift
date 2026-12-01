@@ -47,7 +47,7 @@ struct PopStyle: ThemeStyleProtocol {
         textInverse: .popConstantDark,
         strokeDefault: .popConstantLight,
         strokeSecondary: .popConstantGray,
-        strokeMuted: .popConstantDark,
+        strokeMuted: .popConstantLight,
         
         // Emoções
         emotionOtimo: .popVeryPleasant,

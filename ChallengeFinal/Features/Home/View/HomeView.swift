@@ -75,7 +75,6 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
             }
             
-            
             VStack {
                 // Carrossel: categoria atual no centro e vizinhas (anterior/próxima) nas laterais
                 CategoryCarousel(current: store.currentCategory, slide: slide) {
@@ -118,6 +117,8 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.vertical)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(designSystem.style.colors.backgroundPrimary)
         .onAppear() {
             // Prepara o array da semana atual (vai ser util quando tivemos o humor sendo registrado)
             interactor.getCurrentWeek()

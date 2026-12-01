@@ -43,7 +43,7 @@ struct StreakProfileCard: View {
             }
             .frame(maxWidth: 167)
         }
-        .foregroundStyle(colors.fillConstantLight)
+        .foregroundStyle(colors.textPrimary)
         .padding(.vertical, 12)
 //        .padding(.horizontal, 18)
         .frame(maxWidth: 333, minHeight: 91)

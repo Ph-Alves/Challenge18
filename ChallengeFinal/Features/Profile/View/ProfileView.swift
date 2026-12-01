@@ -57,8 +57,8 @@ struct ProfileView: View {
 
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .ignoresSafeArea(edges: .top)
         .background(colors.backgroundPrimary)
+        .ignoresSafeArea(edges: .top)
         .foregroundStyle(colors.textPrimary)
         .onAppear(perform: interactor.fetchProfile)
         // Foto: a View só avisa; o Interactor carrega e salva.

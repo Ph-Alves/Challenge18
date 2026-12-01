@@ -37,7 +37,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         textInverse: .techConstanceWhite,
         strokeDefault: .techConstanceGreen,
         strokeSecondary: .techConstanceGreen,
-        strokeMuted: .techConstanceGreen,
+        strokeMuted: .techLightStroke,
         emotionOtimo: .techVeryPleasant,
         emotionAgradavel: .techPleasant,
         emotionNeutro: .techNeutral,
@@ -76,15 +76,11 @@ struct TechNatureStyle: ThemeStyleProtocol {
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
         pauseIcon: "pauseIcon",
-        challengeTab: TabBarIcons(
-            challenge: (base: "techTabBar", fill: "techTabBar.fill"),
-            home: (base: "house", fill: "house.fill"),
-            feelings: (base: "chart.bar", fill: "chart.bar.fill"),
-            profile: (base: "person", fill: "person.fill")),
+        challengeTab: .asset(base: "techTabBar", selected: "techTabBarFill"),
         playIcon: "play.fill", handIcon: "handIcon")
     
     let humorWheel = HumorWheelStyle(
-        pointerAsset: "wheelArrow",
+        pointerAsset: "techWheelArrow",
         backgroundAsset: nil)
     
     let profile = ProfileStyle(
