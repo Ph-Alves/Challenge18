@@ -33,7 +33,7 @@ struct ProfileNameField: View {
                 } else {
                     Text(name)
                         .lineLimit(1)
-                        .foregroundStyle(colors.textPrimary)
+                        .foregroundStyle(colors.profileHeaderText)
                 }
             }
             .font(designSystem.style.typography.subtitle1)

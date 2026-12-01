@@ -43,12 +43,11 @@ struct SoberStyle: ThemeStyleProtocol {
         emotionNeutro: .soberEmotionNeutro,
         emotionDesagradavel: .soberEmotionDesagradavel,
         emotionPessimo: .soberEmotionPessimo,
-//        emotionStroke: .soberEmotionStroke,
-//        overlaySoft: .soberOverlaySoft,
-//        overlayStrong: .soberOverlayStrong,
         emotionBGFill: .soberEmotionBGFill,
         strokeConstantDark: .soberConstantDark,
-        strokeConstantLight: .soberConstantLight)
+        strokeConstantLight: .soberConstantLight,
+        profileHeaderText: .soberConstantLight
+    )
         
     
     let icons = IconsSet(

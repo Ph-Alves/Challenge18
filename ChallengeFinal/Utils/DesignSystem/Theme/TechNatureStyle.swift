@@ -45,7 +45,9 @@ struct TechNatureStyle: ThemeStyleProtocol {
         emotionPessimo: .techVeryUnpleasant,
         emotionBGFill: .soberEmotionBGFill,
         strokeConstantDark: .techConstanceGreen,
-        strokeConstantLight: .techConstanceGreen)
+        strokeConstantLight: .techConstanceGreen,
+        profileHeaderText: .techConstanceGreen
+    )
         
     
     let icons = IconsSet(

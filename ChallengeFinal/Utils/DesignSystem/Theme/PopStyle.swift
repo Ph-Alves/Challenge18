@@ -44,7 +44,7 @@ struct PopStyle: ThemeStyleProtocol {
         fillConstantLight: .popConstantGray,
         textPrimary: .popConstantLight,
         textSecondary: .popConstantGray,
-        textInverse: .popConstantDark,
+        textInverse: .popConstantLight,
         strokeDefault: .popConstantLight,
         strokeSecondary: .popConstantGray,
         strokeMuted: .popConstantLight,
@@ -55,14 +55,12 @@ struct PopStyle: ThemeStyleProtocol {
         emotionNeutro: .popNeutral,
         emotionDesagradavel: .popUnpleasant,
         emotionPessimo: .popVeryUnpleasant,
-//        emotionStroke: .popConstantDark,
-        
-        //to review
-//        overlaySoft: .soberOverlaySoft,           // TODO
-//        overlayStrong: .soberOverlayStrong,       // TODO
+
         emotionBGFill: .soberEmotionBGFill,       // TODO
         strokeConstantDark: .popConstantDark,
-        strokeConstantLight: .popConstantGray)
+        strokeConstantLight: .popConstantGray,
+        profileHeaderText: .popConstantLight
+    )
 
     // MARK: - Ícones
     let icons = IconsSet(

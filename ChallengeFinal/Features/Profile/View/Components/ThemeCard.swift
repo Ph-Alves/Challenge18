@@ -35,7 +35,7 @@ struct ThemeCard: View {
             VStack(spacing: 4) {
                 icon
                     .frame(width: 40, height: 40)
-                    .environment(\.colorScheme, colorScheme == .dark ? .light : .dark)
+                    .environment(\.colorScheme, isSelected ? (colorScheme == .dark ? .light : .dark) : colorScheme)
                 Text(theme.displayName)
                     .font(designSystem.style.typography.subtitle3)
             }
@@ -50,7 +50,8 @@ struct ThemeCard: View {
              }
              */
             .frame(width: 80, height: 90)
-            .foregroundStyle(isSelected ? colors.textInverse : colors.textPrimary)
+            // Selecionado: fundo fillPrimary (escuro no claro / claro no escuro), então o texto usa a cor de fundo.
+            .foregroundStyle(isSelected ? colors.backgroundPrimary : colors.textPrimary)
             .background(isSelected ? colors.fillPrimary : colors.backgroundPrimary)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.strokeDefault, lineWidth: 1))
