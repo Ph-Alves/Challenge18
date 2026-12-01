@@ -11,14 +11,22 @@ import SwiftUI
 final class DesignSystem {
     static let shared = DesignSystem()
 
+    /// Trocar o tema troca o estilo (cores, fontes, ícones de dentro do app)
+    /// e também o ícone do app na tela inicial.
     var currentTheme: Theme {
-        didSet { style = currentTheme.style }
+        didSet {
+            style = currentTheme.style
+            appIconWorker.applyIcon(for: currentTheme)
+        }
     }
     private(set) var style: ThemeStyleProtocol
 
-    private init(currentTheme: Theme = .sober) {
+    @ObservationIgnored private let appIconWorker: AppIconWorkerProtocol
+
+    private init(currentTheme: Theme = .sober, appIconWorker: AppIconWorkerProtocol = AppIconWorker()) {
         self.currentTheme = currentTheme
         self.style = currentTheme.style
+        self.appIconWorker = appIconWorker
     }
 }
 
@@ -27,7 +35,7 @@ extension Theme {
         switch self {
         case .sober: return SoberStyle()
         case .pop: return PopStyle()
-        case .bubblegum, .techNature: return SoberStyle()
+        case .techNature: return TechNatureStyle()
         }
     }
 }

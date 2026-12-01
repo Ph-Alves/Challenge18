@@ -6,28 +6,35 @@
 //
 
 // MARK: - Enum de temas
-enum Theme: String, Codable {
+enum Theme: String, Codable, CaseIterable {
     case sober
-    case bubblegum
     case pop
     case techNature
     
     var displayName: String {
         switch self {
         case .sober: return "sober."
-        case .bubblegum: return "bubblegum"
         case .pop: return "pop!"
         case .techNature: return "tech nature"
         }
     }
     
+    /// Nome do ícone alternativo do app (arquivo `.icon` em Utils).
+    /// `nil` = ícone principal (`icon.icon`, que é o do sober).
+    var appIconName: String? {
+        switch self {
+        case .sober: return nil
+        case .pop: return "popIcon"
+        case .techNature: return "techNatureIcon"
+        }
+    }
+
     ///Icone que aparece na tela de perfil na seção STREAK CARD
     var streakIcon: String {
         switch self {
         case .sober: return SoberStyle().icons.activityIcons[.physical]?.defaultClosed ?? "eightBall"
         case .pop: return PopStyle().icons.activityIcons[.social]?.defaultClosed ?? "tomato"
-        case .bubblegum: return SoberStyle().icons.activityIcons[.physical]?.defaultClosed ?? "eightBall" //CHANGE: trocar por BubblegumStyle() quando existir.
-        case .techNature: return SoberStyle().icons.activityIcons[.physical]?.defaultClosed ?? "eightBall" //CHANGE: trocar por TechNatureStyle() quando existir.
+        case .techNature: return TechNatureStyle().icons.activityIcons[.cognitive]?.defaultClosed ?? "techCognitive"
         }
     }
     
@@ -36,8 +43,7 @@ enum Theme: String, Codable {
         switch self {
         case .sober: return SoberStyle().icons.activityIcons[.physical]?.defaultClosed ?? "eightBall"
         case .pop: return PopStyle().icons.activityIcons[.cognitive]?.defaultClosed ?? "popDice"
-        case .bubblegum: return "bubblegumThemeIcon" //CHANGE: colocar asset real.
-        case .techNature: return "techNatureThemeIcon" //CHANGE: colocar asset real.
+        case .techNature: return TechNatureStyle().icons.activityIcons[.cognitive]?.defaultClosed ?? "techCognitive"
         }
     }
 }

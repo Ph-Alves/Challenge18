@@ -57,9 +57,9 @@ struct ProfileView: View {
 
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .ignoresSafeArea(edges: .top)
         .background(colors.backgroundPrimary)
-        .foregroundStyle(colors.textPrimary)
+        .ignoresSafeArea(edges: .top)
+//        .foregroundStyle(colors.textPrimary)
         .onAppear(perform: interactor.fetchProfile)
         // Foto: a View só avisa; o Interactor carrega e salva.
         .onChange(of: photoItem) { _, newItem in
@@ -104,6 +104,7 @@ struct ProfileView: View {
                     .font(typography.text2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(colors.textPrimary)
 
             HStack(spacing: 24) {
                 ForEach(store.themes, id: \.self) { theme in

@@ -32,7 +32,7 @@ struct SoberStyle: ThemeStyleProtocol {
         fillPlaceholder: .soberFillPlaceholder,
         fillConstantDark: .soberConstantDark,
         fillConstantLight: .soberConstantLight,
-        textPrimary: .soberTextPrimary,
+        textPrimary: .soberTextInverse,
         textSecondary: .soberTextSecondary,
         textInverse: .soberTextInverse,
         strokeDefault: .soberStrokeDefault,
@@ -43,12 +43,11 @@ struct SoberStyle: ThemeStyleProtocol {
         emotionNeutro: .soberEmotionNeutro,
         emotionDesagradavel: .soberEmotionDesagradavel,
         emotionPessimo: .soberEmotionPessimo,
-//        emotionStroke: .soberEmotionStroke,
-        overlaySoft: .soberOverlaySoft,
-        overlayStrong: .soberOverlayStrong,
         emotionBGFill: .soberEmotionBGFill,
         strokeConstantDark: .soberConstantDark,
-        strokeConstantLight: .soberConstantLight)
+        strokeConstantLight: .soberConstantLight,
+        profileHeaderText: .soberConstantLight
+    )
         
     
     let icons = IconsSet(
@@ -79,12 +78,9 @@ struct SoberStyle: ThemeStyleProtocol {
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
         pauseIcon: "pauseIcon",
-        tabBar: TabBarIcons(
-            challenge: (base: "challengeTabIcon", fill: "challengeTabFill"),
-            home: (base: "house", fill: "house.fill"),
-            feelings: (base: "chart.bar", fill: "chart.bar.fill"),
-            profile: (base: "person", fill: "person.fill")),
+        challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
+
     
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",

@@ -33,14 +33,12 @@ struct ProfileHeaderView: View {
                 PhotosPicker(selection: $photoItem, matching: .images) {
                     ProfilePicture(userPhoto: userPhoto, isEditing: isEditing)
                 }
-//                .buttonStyle(.plain)
                 .disabled(!isEditing)
                 Spacer()
                 HeaderCircleButton(systemName: "gear", action: settingsAction)
                     .opacity(isEditing ? 0.4 : 1)
                     .disabled(isEditing)
             }
-
             ProfileNameField(
                 name: name,
                 isEditing: isEditing,
@@ -48,7 +46,6 @@ struct ProfileHeaderView: View {
                 isFocused: isNameFocused,
                 onSubmit: editAction
             )
-
             StreakProfileCard(streakDateCount: streakDayCount, title: levelTitle, subtitle: levelSubtitle)
         }
         .padding(.horizontal, 30)

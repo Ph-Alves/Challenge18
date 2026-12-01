@@ -884,7 +884,7 @@ struct PresenterTests {
         #expect(presenter.milestones.allSatisfy { !$0.title.isEmpty && !$0.message.isEmpty })
     }
 
-    @Test(arguments: [Theme.sober, .bubblegum, .pop, .techNature])
+    @Test(arguments: [Theme.sober, .pop, .techNature])
     func testingPresentThemeForwardsToStore(theme: Theme) {
         let (presenter, store) = createProfilePresenterAndStore()
 

@@ -49,6 +49,9 @@ struct FeelingsView: View {
             }
             .padding(.horizontal, 32)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(designSystem.currentTheme.style.colors.backgroundPrimary)
+        .foregroundStyle(designSystem.currentTheme.style.colors.textPrimary)
         .scrollIndicators(.hidden)
         // O detalhe fecha antes de a câmera abrir e volta depois que ela fecha (`onDismiss`).
         // Os dois ficam aqui, no mesmo nível, porque uma view só apresenta uma coisa por vez.

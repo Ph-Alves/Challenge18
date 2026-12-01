@@ -44,10 +44,10 @@ struct PopStyle: ThemeStyleProtocol {
         fillConstantLight: .popConstantGray,
         textPrimary: .popConstantLight,
         textSecondary: .popConstantGray,
-        textInverse: .popConstantDark,
+        textInverse: .popConstantLight,
         strokeDefault: .popConstantLight,
         strokeSecondary: .popConstantGray,
-        strokeMuted: .popConstantDark,
+        strokeMuted: .popConstantLight,
         
         // Emoções
         emotionOtimo: .popVeryPleasant,
@@ -55,14 +55,12 @@ struct PopStyle: ThemeStyleProtocol {
         emotionNeutro: .popNeutral,
         emotionDesagradavel: .popUnpleasant,
         emotionPessimo: .popVeryUnpleasant,
-//        emotionStroke: .popConstantDark,
-        
-        //to review
-        overlaySoft: .soberOverlaySoft,           // TODO
-        overlayStrong: .soberOverlayStrong,       // TODO
+
         emotionBGFill: .soberEmotionBGFill,       // TODO
         strokeConstantDark: .popConstantDark,
-        strokeConstantLight: .popConstantGray)
+        strokeConstantLight: .popConstantGray,
+        profileHeaderText: .popConstantLight
+    )
 
     // MARK: - Ícones
     let icons = IconsSet(
@@ -99,13 +97,10 @@ struct PopStyle: ThemeStyleProtocol {
         pauseIcon: "pauseIcon",
         
         //tabBar
-        tabBar: TabBarIcons(
-            challenge: (base: "dice", fill: "dice.fill"),
-            home:      (base: "house",            fill: "house.fill"),
-            feelings:  (base: "chart.bar",     fill: "chart.bar.fill"),
-            profile:   (base: "person",           fill: "person.fill")),
+        challengeTab: .system(base: "dice", selected: "dice.fill"),
         
-        playIcon: "play.fill", handIcon: "handIcon")
+        playIcon: "play.fill",
+        handIcon: "handIcon")
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(

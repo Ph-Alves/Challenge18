@@ -53,7 +53,7 @@ final class ProfileStore: ProfileStoreProtocol {
     private(set) var errorMessage: String?
     
     // MARK: Theme
-    let themes: [Theme] = [.sober, .pop] //por enquanto é um array pois temos só esses dois no prototipo de alta, quando tiver todos, podemos usar apenas o enum direto na view
+    let themes: [Theme] = Theme.allCases
     private(set) var currentTheme: Theme = .sober
     
     //MARK: - Functions

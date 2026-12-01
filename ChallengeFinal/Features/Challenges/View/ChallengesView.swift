@@ -47,6 +47,7 @@ struct ChallengesView: View {
             .padding(.horizontal, 30)
         }
         .scrollDismissesKeyboard(.immediately)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(designSystem.style.colors.backgroundPrimary)
         .toolbarVisibility(.hidden, for: .navigationBar)
         .onAppear {
@@ -177,8 +178,6 @@ struct ChallengesView: View {
                 background: designSystem.style.colors.fillPrimary,
                 
             )
-            
-          
         }
     }
 
