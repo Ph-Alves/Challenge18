@@ -68,7 +68,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         ],
         
         placeholderCheckIcon: "techCheckIconPlaceholder",
-        photoPlaceholder: "popPhotoPlaceholder",
+        photoPlaceholder: "techPhotoPlaceholder",
         archivedChallengeIcon: "archiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
@@ -78,7 +78,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
         pauseIcon: "pauseIcon",
-        challengeTab: .asset(base: "techTabBar", selected: "techTabBarFill"),
+        challengeTab: .system(base: "camera.macro.circle", selected:"camera.macro.circle.fill"),
         playIcon: "play.fill", handIcon: "handIcon")
     
     let humorWheel = HumorWheelStyle(
