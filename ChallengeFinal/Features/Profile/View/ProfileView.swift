@@ -108,6 +108,7 @@ struct ProfileView: View {
                     .font(typography.text2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(colors.textPrimary)
 
             HStack(spacing: 24) {
                 ForEach(store.themes, id: \.self) { theme in

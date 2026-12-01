@@ -39,16 +39,6 @@ struct ThemeCard: View {
                 Text(theme.displayName)
                     .font(designSystem.style.typography.subtitle3)
             }
-            /*
-             VStack(spacing: 4) {
-                 Image(theme.previewIcon)
-                     .resizable()
-                     .scaledToFit()
-                     .frame(width: 40, height: 40)
-                 Text(theme.displayName)
-                     .font(designSystem.style.typography.subtitle3)
-             }
-             */
             .frame(width: 80, height: 90)
             // Selecionado: fundo fillPrimary (escuro no claro / claro no escuro), então o texto usa a cor de fundo.
             .foregroundStyle(isSelected ? colors.backgroundPrimary : colors.textPrimary)
