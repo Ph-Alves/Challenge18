@@ -3,7 +3,6 @@
 //  ChallengeFinal
 //
 //  Created by Raquel Souza on 27/11/26.
-//
 
 import SwiftUI
 

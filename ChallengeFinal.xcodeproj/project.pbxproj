@@ -99,13 +99,6 @@
 			);
 			target = 000000000000000100000000 /* ChallengeFinal */;
 		};
-		EFB11F4030B8A349009CA8BE /* Exceptions for "ChallengeFinal" folder in "ChallengeFinalWatch App" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Utils/DesignSystem/TabBarIconsSet.swift,
-			);
-			target = EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */;
-		};
 		EFB11F4F30B8A4AD009CA8BE /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -120,7 +113,6 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				C282282A309BB61D005F7872 /* Exceptions for "ChallengeFinal" folder in "ChallengeFinal" target */,
-				EFB11F4030B8A349009CA8BE /* Exceptions for "ChallengeFinal" folder in "ChallengeFinalWatch App" target */,
 			);
 			path = ChallengeFinal;
 			sourceTree = "<group>";

@@ -80,6 +80,7 @@ struct SoberStyle: ThemeStyleProtocol {
         pauseIcon: "pauseIcon",
         challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
+
     
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",

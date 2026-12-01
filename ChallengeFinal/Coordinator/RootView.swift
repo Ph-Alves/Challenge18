@@ -60,8 +60,7 @@ struct RootView: View {
         
       
     }
-    
-    
+
     /// Label de uma aba: troca base/fill conforme a seleção, venha o ícone do SF Symbols ou do Assets (Challenges muda com o tema).
     private func tabLabel(_ tab: AppTab) -> some View {
         Label {
@@ -72,6 +71,7 @@ struct RootView: View {
         // O TabView aplica .fill automaticamente em SF Symbols; desligamos para respeitar base/fill.
         .environment(\.symbolVariants, .none)
     }
+    
     
     private func applySavedTheme() {
         guard let profile = try? context.fetch(FetchDescriptor<Profile>()).first,
