@@ -6,7 +6,7 @@
 //
 
 // MARK: - Enum de temas
-enum Theme: String, Codable {
+enum Theme: String, Codable, CaseIterable {
     case sober
     case pop
     case techNature
@@ -19,6 +19,16 @@ enum Theme: String, Codable {
         }
     }
     
+    /// Nome do ícone alternativo do app (arquivo `.icon` em Utils).
+    /// `nil` = ícone principal (`icon.icon`, que é o do sober).
+    var appIconName: String? {
+        switch self {
+        case .sober: return nil
+        case .pop: return "popIcon"
+        case .techNature: return "techNatureIcon"
+        }
+    }
+
     ///Icone que aparece na tela de perfil na seção STREAK CARD
     var streakIcon: String {
         switch self {

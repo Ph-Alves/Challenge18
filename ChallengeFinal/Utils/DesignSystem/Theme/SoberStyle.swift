@@ -32,7 +32,7 @@ struct SoberStyle: ThemeStyleProtocol {
         fillPlaceholder: .soberFillPlaceholder,
         fillConstantDark: .soberConstantDark,
         fillConstantLight: .soberConstantLight,
-        textPrimary: .soberTextPrimary,
+        textPrimary: .soberTextInverse,
         textSecondary: .soberTextSecondary,
         textInverse: .soberTextInverse,
         strokeDefault: .soberStrokeDefault,
