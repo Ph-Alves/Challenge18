@@ -18,12 +18,21 @@ struct WeekDay: Hashable {
     var isFuture: Bool = false // dia depois de hoje: círculo apagado, ainda não pode ter registro
 }
 
+// MARK: - Registro pendente
+// O que o pop-up de "reflita!" mostra, já formatado pelo Presenter.
+struct PendingRegistrationViewModel: Equatable {
+    let title: String        // título do desafio concluído
+    let completedAt: String  // "concluído em 01 de dezembro de 2026"
+}
+
 // MARK: - Protocol
 @MainActor
 protocol HomeStoreProtocol: AnyObject {
     func displayCategory(_ current: ActivityCategory) // Mostrar a categoria para a view
     func displayWeek(days: [WeekDay]) // Salvar a semana que vai ser mostrada
     func displayActivityFlow()
+    func displayPendingRegistration(_ pending: PendingRegistrationViewModel?) // nil = esconde o pop-up
+    func displayResumeRegistration(category: ActivityCategory, step: ActivityStep)
 }
 
 // MARK: - Class
@@ -41,6 +50,7 @@ final class HomeStore: HomeStoreProtocol {
     // Dados da view
     private(set) var currentCategory: ActivityCategory = .physical // categoria atual
     var daysOfWeek: [WeekDay] = [] // Dias da semana atual
+    private(set) var pendingRegistration: PendingRegistrationViewModel? // pop-up de registro pendente
     
     // MARK: - Init
     init(coordinator: HomeRouting) {
@@ -62,5 +72,14 @@ final class HomeStore: HomeStoreProtocol {
     
     func displayWeek(days: [WeekDay]) {
         self.daysOfWeek = days
+    }
+
+    func displayPendingRegistration(_ pending: PendingRegistrationViewModel?) {
+        self.pendingRegistration = pending
+    }
+
+    // Reabre o fluxo de Activity no step em que o registro parou.
+    func displayResumeRegistration(category: ActivityCategory, step: ActivityStep) {
+        self.coordinator.resumePendingRegistration(category: category, step: step)
     }
 }

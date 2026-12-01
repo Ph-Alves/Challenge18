@@ -118,9 +118,23 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.vertical)
+        // Pop-up de registro pendente: desafio concluído sem humor/foto (app fechado no meio).
+        .overlay {
+            if let pending = store.pendingRegistration {
+                PendingRegistrationDialog(
+                    pending: pending,
+                    onReflect: { interactor.resumePendingRegistration() },
+                    onDismiss: { interactor.dismissPendingRegistration() }
+                )
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: store.pendingRegistration)
         .onAppear() {
             // Prepara o array da semana atual (vai ser util quando tivemos o humor sendo registrado)
             interactor.getCurrentWeek()
+            // Ao abrir o app, verifica se há um desafio concluído esperando o registro.
+            interactor.checkPendingRegistration()
         }
     }
 }
@@ -138,6 +152,12 @@ private final class HomeInteractorStub: HomeInteractorProtocol {
     func nextCategory(current: ActivityCategory) {}
     
     func previousCategory(current: ActivityCategory) {}
+
+    func checkPendingRegistration() {}
+
+    func resumePendingRegistration() {}
+
+    func dismissPendingRegistration() {}
 }
 
 // Aqui eu faço extension por que minha store ja tem minhas variáveis

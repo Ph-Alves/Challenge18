@@ -52,15 +52,19 @@ final class ActivityCoordinator {
     private let selectedCategory: ActivityCategory
     /// Avisa a Home que o fluxo acabou (ela volta para `.home`).
     private let onFinish: () -> Void
+    /// `true` quando o fluxo foi aberto pelo "reflita!" do pop-up de registro pendente:
+    /// o Builder restaura o desafio concluído em vez do snapshot dos Ajustes.
+    let isResumingRegistration: Bool
 
     /// Cache da view para não reconstruir o fluxo a cada render da Home.
     var cached: ActivityView?
 
     /// `initialStep` só muda quando o fluxo é retomado no meio (ex.: app encerrado nos Ajustes):
     /// assim ele já nasce no step certo, sem passar pelo `.draw`.
-    init(selectedCategory: ActivityCategory, initialStep: ActivityStep = .draw, onFinish: @escaping () -> Void) {
+    init(selectedCategory: ActivityCategory, initialStep: ActivityStep = .draw, isResumingRegistration: Bool = false, onFinish: @escaping () -> Void) {
         self.selectedCategory = selectedCategory
         self.step = initialStep
+        self.isResumingRegistration = isResumingRegistration
         self.onFinish = onFinish
     }
 

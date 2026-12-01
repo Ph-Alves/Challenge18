@@ -30,6 +30,22 @@ final class HomePresenterSpy: HomePresenterProtocol {
     func presentActivityFlow() {
         
     }
+
+    private(set) var pendingRegistrations: [(title: String, completedAt: Date)] = []
+    private(set) var pendingDismissedCount = 0
+    private(set) var resumedRegistrations: [(category: ActivityCategory, step: ActivityStep)] = []
+
+    func presentPendingRegistration(title: String, completedAt: Date) {
+        pendingRegistrations.append((title, completedAt))
+    }
+
+    func presentPendingRegistrationDismissed() {
+        pendingDismissedCount += 1
+    }
+
+    func presentResumeRegistration(category: ActivityCategory, step: ActivityStep) {
+        resumedRegistrations.append((category, step))
+    }
 }
 
 /// Anota, em ordem, tudo que o Interactor pediu ao Presenter.
@@ -890,6 +906,197 @@ struct InteractorTests {
 
         #expect(defaults.data(forKey: TemporaryData.key) == nil)
         #expect(sut.presenter.flowFinishedCount == 1)
+    }
+
+    // MARK: ActivityInteractor (registro pendente: app fechado depois de concluir o desafio)
+
+    @Test func testingCompleteActivitySavesPendingRegistrationAtMood() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+
+        sut.interactor.completeActivity(currentCategory: .physical, title: "título", subTitle: "sub", Description: "descrição")
+
+        let pending = try #require(TemporaryData.loadPending(from: defaults))
+        #expect(pending.step == .mood)
+        #expect(pending.activityID == sut.interactor.currentActivity?.activityID)
+        #expect(pending.title == "título")
+        #expect(pending.subtitle == "sub")
+        #expect(pending.description == "descrição")
+    }
+
+    @Test func testingSelectMoodMovesPendingRegistrationToPhoto() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+
+        sut.interactor.selectMood(humor: .pleasant)
+
+        #expect(TemporaryData.loadPending(from: defaults)?.step == .photo)
+    }
+
+    @Test func testingContinueFromPhotoClearsPendingRegistration() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+        sut.interactor.selectMood(humor: .pleasant)
+
+        sut.interactor.continueFromPhoto()
+
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingFinishActivityFlowClearsPendingRegistration() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+
+        sut.interactor.finishActivityFlow()
+
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingRestorePendingRegistrationAtMoodReopensMoodWithChallenge() throws {
+        let defaults = makeIsolatedDefaults()
+        let saved = makeActivitySUT()
+        saved.interactor.defaults = defaults
+        saved.interactor.completeActivity(currentCategory: .physical, title: "título", subTitle: "sub", Description: "descrição")
+        let activity = try #require(saved.interactor.currentActivity)
+
+        // Um Interactor novo, como depois de o app ser fechado e aberto de novo.
+        let restored = makeActivitySUT()
+        restored.interactor.defaults = defaults
+        restored.interactor.restorePendingRegistration()
+
+        #expect(restored.interactor.currentActivity?.activityID == activity.activityID)
+        #expect(restored.interactor.result?.resultID == activity.result?.resultID)
+        #expect(restored.interactor.selectedHumor == nil)
+        #expect(restored.presenter.restoredChallenges.first?.title == "título")
+        #expect(restored.presenter.moodCount == 1)
+        #expect(restored.presenter.photoCount == 0)
+        // Continua pendente até a foto ser registrada.
+        #expect(TemporaryData.loadPending(from: defaults) != nil)
+    }
+
+    @Test func testingRestorePendingRegistrationAtPhotoKeepsHumorAndReopensPhoto() throws {
+        let defaults = makeIsolatedDefaults()
+        let saved = makeActivitySUT()
+        saved.interactor.defaults = defaults
+        saved.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+        saved.interactor.selectMood(humor: .veryPleasant)
+
+        let restored = makeActivitySUT()
+        restored.interactor.defaults = defaults
+        restored.interactor.restorePendingRegistration()
+
+        #expect(restored.interactor.selectedHumor == .veryPleasant)
+        #expect(restored.presenter.presentedHumors == [.veryPleasant])
+        #expect(restored.presenter.photoCount == 1)
+        #expect(restored.presenter.moodCount == 0)
+    }
+
+    @Test func testingRestorePendingRegistrationForMissingActivityClearsIt() throws {
+        let defaults = makeIsolatedDefaults()
+        let pending = TemporaryData(step: .mood, category: .physical, activityID: UUID(), resultID: UUID(),
+                                    title: "t", subtitle: "s", description: "d",
+                                    achievementTitle: "", achievementDescription: "", savedAt: Date())
+        defaults.set(try JSONEncoder().encode(pending), forKey: TemporaryData.pendingKey)
+
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.restorePendingRegistration()
+
+        #expect(sut.interactor.currentActivity == nil)
+        #expect(sut.presenter.moodCount == 0)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    // MARK: HomeInteractor (pop-up de registro pendente)
+
+    /// Salva uma atividade concluída e o registro pendente apontando para ela.
+    @discardableResult
+    private func savePendingRegistration(in repository: GenericRepository<Activity>, defaults: UserDefaults,
+                                         step: ActivityStep = .mood, archived: Bool = false) throws -> Activity {
+        let result = ActivityResult(time: 120)
+        let activity = Activity(category: .sensorial, result: result, name: "nome no banco", description: "sub", archived: archived)
+        try repository.add(activity)
+        let pending = TemporaryData(step: step, category: .sensorial, activityID: activity.activityID, resultID: result.resultID,
+                                    title: "título do desafio", subtitle: "sub", description: "d",
+                                    achievementTitle: "", achievementDescription: "", savedAt: activity.createdAt)
+        defaults.set(try JSONEncoder().encode(pending), forKey: TemporaryData.pendingKey)
+        return activity
+    }
+
+    @Test func testingCheckPendingRegistrationPresentsTitleAndCompletionDate() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        let activity = try savePendingRegistration(in: repository, defaults: defaults)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, defaults: defaults)
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.count == 1)
+        #expect(presenterSpy.pendingRegistrations.first?.title == "título do desafio")
+        #expect(presenterSpy.pendingRegistrations.first?.completedAt == activity.createdAt)
+    }
+
+    @Test func testingCheckPendingRegistrationWithoutPendingPresentsNothing() {
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: makeActivityRepository(), presenter: presenterSpy, defaults: makeIsolatedDefaults())
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.isEmpty)
+    }
+
+    @Test func testingCheckPendingRegistrationForArchivedActivityDiscardsIt() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults, archived: true)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, defaults: defaults)
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.isEmpty)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingResumePendingRegistrationOpensFlowAtSavedStepAndKeepsRecord() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults, step: .photo)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, defaults: defaults)
+        interactor.checkPendingRegistration()
+
+        interactor.resumePendingRegistration()
+
+        #expect(presenterSpy.resumedRegistrations.count == 1)
+        #expect(presenterSpy.resumedRegistrations.first?.category == .sensorial)
+        #expect(presenterSpy.resumedRegistrations.first?.step == .photo)
+        #expect(presenterSpy.pendingDismissedCount == 1)
+        // Quem apaga é o fluxo de Activity, ao terminar o registro.
+        #expect(TemporaryData.loadPending(from: defaults) != nil)
+    }
+
+    @Test func testingDismissPendingRegistrationClearsRecord() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, defaults: defaults)
+        interactor.checkPendingRegistration()
+
+        interactor.dismissPendingRegistration()
+
+        #expect(presenterSpy.pendingDismissedCount == 1)
+        #expect(presenterSpy.resumedRegistrations.isEmpty)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
     }
 
     @Test func testingRerollPresentsSearchingThenChallenge() async {

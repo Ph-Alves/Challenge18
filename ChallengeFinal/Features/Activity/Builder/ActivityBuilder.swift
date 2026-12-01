@@ -45,7 +45,13 @@ enum ActivityBuilder {
             currentCategory: currentCategory
         )
         
-        interactor.restoreData()
+        // Reflita! (pop-up da Home): retoma o registro de um desafio já concluído.
+        // Senão, devolve o snapshot da ida aos Ajustes, se houver.
+        if coordinator.isResumingRegistration {
+            interactor.restorePendingRegistration()
+        } else {
+            interactor.restoreData()
+        }
         
         // A View segura a Store com força: o Presenter guarda a Store como `weak`.
         return ActivityView(

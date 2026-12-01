@@ -22,4 +22,6 @@ protocol HomeRouting: AnyObject {
     func startHomeFlow(context: ModelContext) -> HomeView
     // Abre o fluxo de Activity já com a categoria escolhida na Home
     func startActivityFlow(category: ActivityCategory)
+    // Retoma o registro (humor/foto) de um desafio concluído, no step em que parou
+    func resumePendingRegistration(category: ActivityCategory, step: ActivityStep)
 }
