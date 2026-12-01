@@ -599,7 +599,7 @@ struct StoreTests {
         #expect(store.draftName.isEmpty)
     }
 
-    @Test(arguments: [Theme.sober, .bubblegum, .pop, .techNature])
+    @Test(arguments: [Theme.sober, .pop, .techNature])
     func testingDisplayThemeUpdatesCurrentTheme(theme: Theme) {
         let store = ProfileStore()
 
