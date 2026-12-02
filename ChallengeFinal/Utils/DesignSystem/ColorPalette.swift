@@ -32,3 +32,51 @@ struct ColorPalette {
     let profileHeaderText: Color
 }
 
+/*
+ //específico da home:
+ let todayWeekStroke: Color
+ let tomorrowWeekStroke: Color
+ 
+ //comuns para todos:
+ let textPrimary: Color
+ let textInverse: Color
+ let background: Color
+ let textConstantLight: Color
+ 
+ 
+ //específico para a tela de sortear desafio:
+ confirmChallengeStroke: Color
+ 
+ //específico para a tela de desafio aceito
+ let acceptedCardBackground: Color
+ 
+ //cores da categoria
+ let themeVeryPleasant
+ let themePleasant
+ let themeNeutral
+ let themeVeryUnpleasant
+ let themeUnpleasant
+ 
+ //tela de desafios
+ let iconCircleBackground: Color
+ let challengeCardStroke: Color
+ let emotionComponentBackground: Color
+ let archivedCardBackground: Color
+ 
+ //tela de sentimentos
+ let feelingsBoardBackground: Color
+ let feelingsBoardStroke: Color
+ let feelingsBarStroke: Color
+ let feelingsChallengeCardStroke: Color
+ let emotionCardBackground: Color
+ let emotionCardText: Color
+ let emotionCardSelectedBackground: Color
+ let emotionCardSelectedText: Color
+ let emotionCardStroke: Color
+ 
+ cores das categorias:
+ let themeCognitiveColor: Color
+ let themeSensorialColor: Color
+ let themePhysicalColor: Color
+ let themeSocialColor: Color
+ */
