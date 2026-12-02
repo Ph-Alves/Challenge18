@@ -25,28 +25,69 @@ struct TechNatureStyle: ThemeStyleProtocol {
         text4: .custom("SpecialGothic-Bold", size: 36, relativeTo: .title))
 
     
+    // MARK: - Cores
     let colors = ColorPalette(
-        backgroundPrimary: .techConstanceWhite,
-        backgroundInverse: .techConstanceWhite,
-        fillPrimary: .techConstanceGreen,
-        fillPlaceholder: .techConstanceGreen,
-        fillConstantDark: .techConstanceWhite,
-        fillConstantLight: .techConstanceWhite,
+        
+        //específico da home:
+        todayWeekStroke: .techConstanceGreen,
+        tomorrowWeekStroke: .techLightStroke,
+        
+        //comuns para todos:
         textPrimary: .techConstanceGreen,
-        textSecondary: .techConstanceGreen,
-        textInverse: .techConstanceWhite,
-        strokeDefault: .techConstanceGreen,
-        strokeSecondary: .techConstanceGreen,
-        strokeMuted: .techLightStroke,
-        emotionOtimo: .techVeryPleasant,
-        emotionAgradavel: .techPleasant,
-        emotionNeutro: .techNeutral,
-        emotionDesagradavel: .techUnpleasant,
-        emotionPessimo: .techVeryUnpleasant,
-        emotionBGFill: .soberEmotionBGFill,
-        strokeConstantDark: .techConstanceGreen,
-        strokeConstantLight: .techConstanceGreen,
-        profileHeaderText: .techConstanceGreen
+        textInverse: .techTextInverse,
+        background: .techConstanceWhite,
+        textConstantLight: .textConstantLight,
+        
+//        //botoes -- comuns para todos
+//        buttonPrimaryBackground: Color
+//        buttonPrimaryText: Color
+//        buttonSecondaryBackground: Color
+//        buttonSecondaryText: Color
+//        buttonTertiaryText: Color
+        
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        
+        //cores da categoria
+        themeVeryPleasant: .techVeryPleasant,
+        themePleasant: .techPleasant,
+        themeNeutral: .techNeutral,
+        themeVeryUnpleasant: .techVeryUnpleasant,
+        themeUnpleasant: .techUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .techConstanceGreen,
+        challengeCardStroke: .techConstanceGreen,
+        emotionComponentBackground: .categoryColor,
+        archivedCardBackground: .categoryColor,
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .techConstanceWhite,
+        feelingsBoardStroke: .techConstanceGreen,
+        feelingsBarStroke: .techConstanceGreen,
+        feelingsChallengeCardStroke: .categoryColor,
+        emotionCardBackground: .emotionColor,
+        emotionCardText: .techConstanceGreen,
+        emotionCardSelectedBackground: .emotionColor,
+        emotionCardSelectedText: .techConstanceGreen,
+        emotionCardStroke: .emotionColor,
+        
+        //cores das categorias:
+        themeCognitiveColor: .techCognitive,
+        themeSensorialColor: .techSensorial,
+        themePhysicalColor: .techPhysical,
+        themeSocialColor: .techSocial,
+        
+        //tela de perfil
+        profileInfoBackground: .techConstanceWhite,
+        profileInfoText: .techConstanceGreen,
+        profileInfoStroke: .techConstanceWhite,
+        themeProfileButtonBackground: .techConstanceGreen,
+        themeProfileText: .techConstanceWhite,
+        themeProfileBackgroundNotSelected: .techConstanceWhite //nao precisa criar asset
     )
         
     

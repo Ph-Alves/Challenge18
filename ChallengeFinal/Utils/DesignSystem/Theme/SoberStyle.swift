@@ -25,29 +25,71 @@ struct SoberStyle: ThemeStyleProtocol {
         text4: .custom("SpecialGothic-Bold", size: 36, relativeTo: .title))
 
     
+    // MARK: - Cores
     let colors = ColorPalette(
-        backgroundPrimary: .soberBackgroundPrimary,
-        backgroundInverse: .soberBackgroundInverse,
-        fillPrimary: .soberFillPrimary,
-        fillPlaceholder: .soberFillPlaceholder,
-        fillConstantDark: .soberConstantDark,
-        fillConstantLight: .soberConstantLight,
-        textPrimary: .soberTextInverse,
-        textSecondary: .soberTextSecondary,
+        
+        //específico da home:
+        todayWeekStroke: .soberTodayWeekStroke,
+        tomorrowWeekStroke: .soberTomorrowWeekStroke,
+        
+        //comuns para todos:
+        textPrimary: .soberTextPrimary,
         textInverse: .soberTextInverse,
-        strokeDefault: .soberStrokeDefault,
-        strokeSecondary: .soberStrokeSecondary,
-        strokeMuted: .soberStrokeMuted,
-        emotionOtimo: .soberEmotionOtimo,
-        emotionAgradavel: .soberEmotionAgradavel,
-        emotionNeutro: .soberEmotionNeutro,
-        emotionDesagradavel: .soberEmotionDesagradavel,
-        emotionPessimo: .soberEmotionPessimo,
-        emotionBGFill: .soberEmotionBGFill,
-        strokeConstantDark: .soberConstantDark,
-        strokeConstantLight: .soberConstantLight,
-        profileHeaderText: .soberConstantLight
+        background: .soberBackground,
+        textConstantLight: .textConstantLight,
+        
+//        //botoes -- comuns para todos
+//        buttonPrimaryBackground: Color
+//        buttonPrimaryText: Color
+//        buttonSecondaryBackground: Color
+//        buttonSecondaryText: Color
+//        buttonTertiaryText: Color
+        
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        
+        //cores da categoria
+        themeVeryPleasant: .soberVeryPleasant,
+        themePleasant: .soberPleasant,
+        themeNeutral: .soberNeutral,
+        themeVeryUnpleasant: .soberVeryPleasant,
+        themeUnpleasant: .soberUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .soberBackgroundInverse,
+        challengeCardStroke: .soberBackgroundInverse,
+        emotionComponentBackground: .fixed(.soberBackgroundInverse),
+        archivedCardBackground: .fixed(.soberTextInverse),
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .soberTextInverse,
+        feelingsBoardStroke: .soberConstantDark,
+        feelingsBarStroke: .soberTextPrimary,
+        feelingsChallengeCardStroke: .fixed(.soberBackgroundInverse),
+        emotionCardBackground: .fixed(.soberTextInverse),
+        emotionCardText: .soberTextPrimary,
+        emotionCardSelectedBackground: .fixed(.soberBackgroundInverse),
+        emotionCardSelectedText: .soberTextInverse,
+        emotionCardStroke: .fixed(.soberBackgroundInverse),
+        
+        //cores das categorias:
+        themeCognitiveColor: .soberConstantLight,
+        themeSensorialColor: .soberConstantLight,
+        themePhysicalColor: .soberConstantLight,
+        themeSocialColor: .soberConstantLight,
+        
+        //tela de perfil
+        profileInfoBackground: .soberConstantDark,
+        profileInfoText: .soberConstantLight,
+        profileInfoStroke: .popConstantDark,
+        themeProfileButtonBackground: .soberBackgroundInverse,
+        themeProfileText: .soberTextPrimary,
+        themeProfileBackgroundNotSelected: .soberBackground //nao precisa criar asset
     )
+
         
     
     let icons = IconsSet(
