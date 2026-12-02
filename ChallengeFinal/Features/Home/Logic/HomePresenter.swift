@@ -14,7 +14,7 @@ protocol HomePresenterProtocol: AnyObject {
     func presentCategory(_ category: ActivityCategory)
     func presentWeek(days: [(date: Date, humor: Humor?)])
     func presentActivityFlow()
-    func presentPendingRegistration(title: String, completedAt: Date)
+    func presentPendingRegistration(title: String, completedAt: Date, category: ActivityCategory)
     func presentPendingRegistrationDismissed()
     func presentResumeRegistration(category: ActivityCategory, step: ActivityStep)
 }
@@ -75,10 +75,12 @@ final class HomePresenter: HomePresenterProtocol {
         store?.displayActivityFlow()
     }
 
-    // Pop-up de registro pendente: título do desafio e data de conclusão por extenso.
-    func presentPendingRegistration(title: String, completedAt: Date) {
+    // Pop-up de registro pendente: título do desafio, data de conclusão (dd/MM/aaaa) e categoria.
+    func presentPendingRegistration(title: String, completedAt: Date, category: ActivityCategory) {
         store?.displayPendingRegistration(
-            PendingRegistrationViewModel(title: title, completedAt: "concluído em \(Formatters.createdAt(completedAt))")
+            PendingRegistrationViewModel(title: title,
+                                         completedAt: "finalizado em: \(Formatters.shortDate(completedAt))",
+                                         category: category)
         )
     }
 

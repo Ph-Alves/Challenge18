@@ -74,7 +74,7 @@ struct SoberStyle: ThemeStyleProtocol {
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
-        profilePlaceholder: "popProfilePlaceholder",
+        profilePlaceholder: "profilePlaceholder",
         takePicturePlaceholder: "camera",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
@@ -97,4 +97,11 @@ struct SoberStyle: ThemeStyleProtocol {
     
     let profile = ProfileStyle(
         headerBackground: "soberHeaderBackground")
+
+    let dialog = DialogStyle(
+        titleFont: \.title3,
+        uppercasedTitles: false,
+        border: .soberStrokeDefault,
+        cardFill: nil,
+        iconBackground: nil)
 }

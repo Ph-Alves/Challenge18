@@ -22,7 +22,8 @@ struct WeekDay: Hashable {
 // O que o pop-up de "reflita!" mostra, já formatado pelo Presenter.
 struct PendingRegistrationViewModel: Equatable {
     let title: String        // título do desafio concluído
-    let completedAt: String  // "concluído em 01 de dezembro de 2026"
+    let completedAt: String  // "finalizado em: 01/12/2026"
+    let category: ActivityCategory // ícone (e, no pop, a cor) do card do desafio
 }
 
 // MARK: - Protocol

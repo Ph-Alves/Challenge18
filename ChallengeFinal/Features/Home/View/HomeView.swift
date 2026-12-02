@@ -118,6 +118,9 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.vertical)
+        // Ocupa a tela toda: o overlay abaixo herda este tamanho. Sem isso o VStack fica só
+        // da largura do conteúdo e o blur do pop-up vira uma faixa no meio.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Pop-up de registro pendente: desafio concluído sem humor/foto (app fechado no meio).
         .overlay {
             if let pending = store.pendingRegistration {
@@ -130,6 +133,9 @@ struct HomeView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: store.pendingRegistration)
+        // O overlay não cobre a tab bar (ela fica fora da Home): escondemos enquanto o pop-up
+        // está aberto, para ele ficar no meio da tela com o blur ocupando tudo.
+        .toolbarVisibility(store.pendingRegistration == nil ? .automatic : .hidden, for: .tabBar)
         .onAppear() {
             // Prepara o array da semana atual (vai ser util quando tivemos o humor sendo registrado)
             interactor.getCurrentWeek()

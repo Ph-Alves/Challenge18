@@ -30,7 +30,7 @@ enum ActivityBuilder {
         // Abre, para e cancela a Live Activity (Dynamic Island). O grupo da atividade
         // (`currentCategory`) vai para o Interactor, que o repassa à ilha.
         let liveActivity = WidgetWorker()
-        
+        let reminderScheduler = ReminderSchedulerWorker.make(context: context)
         
         let interactor = ActivityInteractor(
             presenter: presenter,
@@ -42,7 +42,9 @@ enum ActivityBuilder {
             share: ShareWorker(),
             timer: timer,
             liveActivity: liveActivity,
-            currentCategory: currentCategory
+            currentCategory: currentCategory,
+            reminderScheduler: reminderScheduler
+            
         )
         
         // Reflita! (pop-up da Home): retoma o registro de um desafio já concluído.
