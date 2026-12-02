@@ -37,68 +37,92 @@ struct ChallengeCircle: View {
     // (os assets do Pop são bem maiores que os do Sober e estouravam a tela)
     static let closedIconSize: CGFloat = 346
     
-    private var rotationEffect: Angle {
-        switch category {
-        case .cognitive:
-            return Angle(degrees: -8)
-        case .physical, .sensorial, .social:
-            return Angle()
-        }
+    // Ajustes do círculo aberto vêm do tema (arte, posição do texto) e da categoria (rotação, offset, largura, cor)
+    private var circleStyle: ChallengeCircleStyle {
+        designSystem.style.challengeCircle
     }
-    
-    private var textLayout: CGSize {
-        switch category {
-        case .cognitive:
-            return CGSize(width: -50, height: 20)
-        case .physical:
-            return CGSize(width: 0, height: 0)
-        case .sensorial:
-            return CGSize(width: 30, height: -35)
-        case .social:
-            return CGSize(width: 60, height: -70)
-        }
+
+    private var layout: ChallengeCircleStyle.CategoryLayout {
+        circleStyle.layout(for: category)
     }
-    
+
+    // O tema só muda o tamanho fechado no fluxo padrão; o carrossel da Home segue o tamanho fixo
+    private var closedSide: CGFloat {
+        size ?? (variant == .standard ? circleStyle.closedIconSize : nil) ?? Self.closedIconSize
+    }
+
     private var textColor: Color {
-        switch category {
-        case .cognitive:
-            return designSystem.style.colors.textInverse
-        case .physical, .sensorial, .social:
-            return designSystem.style.colors.textPrimary
-        }
-    }
-    
-    private var textWidth: CGFloat {
-        switch category {
-        case .physical:
-            return 216
-        case .cognitive, .sensorial, .social:
-            return 224
-        }
+        layout.usesInverseText ? designSystem.style.colors.textInverse : designSystem.style.colors.textPrimary
     }
 
     // MARK: - View
     var body: some View {
         ZStack(alignment: .center) {
             if isOpen {
-                Image(category.defaultOpen)
-                    .rotationEffect(rotationEffect)
+                openContent
             } else {
                 Image(categoryIcon)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: size ?? Self.closedIconSize, height: size ?? Self.closedIconSize)
-            }
-            
-            if let text, isOpen {
-                Text(text)
-                    .font(designSystem.style.typography.text1)
-                    .foregroundStyle(textColor)
-                    .frame(maxWidth: textWidth)
-                    .multilineTextAlignment(.center)
-                    .offset(textLayout)
+                    .frame(width: closedSide, height: closedSide)
             }
         }
+    }
+
+    // MARK: - Aberto
+    @ViewBuilder
+    private var openContent: some View {
+        switch circleStyle.textPlacement {
+        case .overlay:
+            ZStack(alignment: .center) {
+                openArt
+
+                if let text {
+                    challengeText(text)
+                        .offset(layout.textOffset)
+                }
+            }
+        case .below(let spacing):
+            VStack(spacing: spacing) {
+                openArt
+
+                if let text {
+                    challengeText(text)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var openArt: some View {
+        switch circleStyle.openArt {
+        case .distinct:
+            if let width = layout.openArtWidth {
+                Image(category.defaultOpen)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: width)
+                    .rotationEffect(layout.rotation)
+            } else {
+                Image(category.defaultOpen)
+                    .rotationEffect(layout.rotation)
+            }
+        case .sameAsClosed(let scale):
+            let side = (size ?? Self.closedIconSize) * scale
+            Image(category.defaultClosed)
+                .resizable()
+                .scaledToFit()
+                .frame(width: side, height: side)
+                .rotationEffect(layout.rotation)
+        }
+    }
+
+    private func challengeText(_ text: String) -> some View {
+        Text(text)
+            .font(designSystem.style.typography.text1)
+            .foregroundStyle(textColor)
+            .frame(maxWidth: layout.textWidth)
+            .multilineTextAlignment(.center)
     }
 }
 
@@ -106,11 +130,25 @@ struct ChallengeCircle: View {
 #Preview("aberto") {
     // A arte do círculo aberto tem tamanho fixo (maior que a tela); no app ela é posicionada pela
     // ChallengeDisplayView. Aqui reduzimos só para a arte inteira caber no preview.
+//    DesignSystem.shared.currentTheme = .pop
     ChallengeCircle(category: .cognitive, text: "faça o seu cárdio sem abrir redes sociais", isOpen: true)
         .environment(DesignSystem.shared)
 }
 
 #Preview("fechado") {
+//    DesignSystem.shared.currentTheme = .pop
     ChallengeCircle(category: .sensorial, text: nil, isOpen: false, size: 240)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("aberto - tech nature") {
+    DesignSystem.shared.currentTheme = .techNature
+    return ChallengeCircle(category: .physical, text: "faça o seu cárdio sem abrir redes sociais", isOpen: true)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("aberto - pop") {
+    DesignSystem.shared.currentTheme = .pop
+    return ChallengeCircle(category: .social, text: "faça o seu cárdio sem abrir redes sociais", isOpen: true)
         .environment(DesignSystem.shared)
 }

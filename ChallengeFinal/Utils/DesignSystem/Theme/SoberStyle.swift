@@ -82,6 +82,9 @@ struct SoberStyle: ThemeStyleProtocol {
         playIcon: "play.fill", handIcon: "handIcon")
 
     
+    let challengeCircle = ChallengeCircleStyle.standard
+    let challengeDisplay = ChallengeDisplayStyle.standard
+
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",
         backgroundAsset: "wheelBackground")

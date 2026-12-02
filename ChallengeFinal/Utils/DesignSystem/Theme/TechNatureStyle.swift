@@ -81,6 +81,14 @@ struct TechNatureStyle: ThemeStyleProtocol {
         challengeTab: .system(base: "camera.macro.circle", selected:"camera.macro.circle.fill"),
         playIcon: "play.fill", handIcon: "handIcon")
     
+    // Sem arte aberta: a mesma flor, reduzida, com o texto abaixo.
+    // TODO: calibrar a escala (única por enquanto; no design varia de uma flor para outra)
+    let challengeCircle = ChallengeCircleStyle(
+        openArt: .sameAsClosed(scale: 0.55),
+        textPlacement: .below(spacing: 16),
+        categories: [:])
+    let challengeDisplay = ChallengeDisplayStyle.techNature
+
     let humorWheel = HumorWheelStyle(
         pointerAsset: "techWheelArrow",
         backgroundAsset: nil)

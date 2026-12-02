@@ -102,6 +102,10 @@ struct PopStyle: ThemeStyleProtocol {
         playIcon: "play.fill",
         handIcon: "handIcon")
 
+    // MARK: - ChallengeCircle
+    let challengeCircle = ChallengeCircleStyle.pop
+    let challengeDisplay = ChallengeDisplayStyle.pop
+
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",
