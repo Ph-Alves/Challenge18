@@ -129,7 +129,7 @@ struct PopStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "popProfilePlaceholder",
         takePicturePlaceholder: "popPhotoPlaceholder",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         

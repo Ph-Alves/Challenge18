@@ -119,7 +119,7 @@ struct SoberStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "profilePlaceholder",
         takePicturePlaceholder: "camera",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),

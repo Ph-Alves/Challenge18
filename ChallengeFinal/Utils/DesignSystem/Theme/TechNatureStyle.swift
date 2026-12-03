@@ -118,7 +118,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "techProfilePlaceholder",
         takePicturePlaceholder: "techCameraPlaceholder",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         challengeTab: .system(base: "camera.macro.circle", selected:"camera.macro.circle.fill"),
