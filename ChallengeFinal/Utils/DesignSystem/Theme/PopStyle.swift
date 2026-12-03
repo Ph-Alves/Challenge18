@@ -94,7 +94,7 @@ struct PopStyle: ThemeStyleProtocol {
         takePicturePlaceholder: "popPhotoPlaceholder",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         
         //tabBar
         challengeTab: .system(base: "dice", selected: "dice.fill"),

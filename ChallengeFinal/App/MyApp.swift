@@ -25,6 +25,13 @@ import SwiftData
         let worker = PhoneConnectivityWorker(importer: WatchActivityImporter(context: container.mainContext))
         worker.activate()
         phoneConnectivity = worker
+        
+        // Ao abrir o app, encerra qualquer Live Activity ÓRFÃ (sem cronômetro salvo para voltar a ela).
+        // Se há um cronômetro em andamento salvo, a ilha é dele: a Home abre direto em "em andamento"
+        // e o Interactor reassume a ilha.
+        if RunningTimerSnapshot.load() == nil {
+            Task { await WidgetWorker().cancelLiveActivity() }
+        }
     }
 
     var body: some Scene {

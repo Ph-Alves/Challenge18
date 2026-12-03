@@ -51,7 +51,8 @@ struct InProgressView: View {
                 secondOptionText: "encerrar",
                 firstAction: pauseAction,   // antes: { isCancelAlertPresented = true }
                 secondAction: finishAction,
-                firstIcon: isPaused ? designSystem.style.icons.playIcon : designSystem.style.icons.pauseIcon
+                firstIcon: isPaused ? designSystem.style.icons.playIcon : designSystem.style.icons.pauseIcon,
+                firstIconType: .sf
             )
                 .padding(. top, 86)
                 .padding(.horizontal, 22)
