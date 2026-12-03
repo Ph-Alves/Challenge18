@@ -8,8 +8,9 @@
 import Foundation
 import SwiftUI
 
-/// Como o `ChallengeCircle` aberto é montado em cada tema.
+/// Como o `ChallengeCircle` é montado em cada tema.
 /// Os assets continuam no `IconsSet`; aqui ficam só os ajustes visuais.
+/// Nenhum valor tem padrão: cada tema preenche todos.
 struct ChallengeCircleStyle {
 
     /// De onde vem a arte do círculo aberto.
@@ -26,43 +27,20 @@ struct ChallengeCircleStyle {
 
     /// Ajuste de uma categoria dentro do tema.
     struct CategoryLayout {
-        var rotation: Angle = Angle()
-        var textOffset: CGSize = .zero
-        var textWidth: CGFloat = 224
-        var usesInverseText: Bool = false   // true = `textInverse`, false = `textPrimary`
-        var openArtWidth: CGFloat? = nil    // largura da arte aberta (`.distinct`); nil = tamanho natural do PNG
+        let rotation: Angle
+        let textOffset: CGSize
+        let textWidth: CGFloat
+        let usesInverseText: Bool           // true = `textInverse`, false = `textPrimary`
+        let openArtWidth: CGFloat?          // largura da arte aberta (`.distinct`); nil = tamanho natural do PNG
     }
 
     let openArt: OpenArt
     let textPlacement: TextPlacement
-    let categories: [ActivityCategory: CategoryLayout]
-    var closedIconSize: CGFloat? = nil      // nil = `ChallengeCircle.closedIconSize`
+    let categories: CategoryValues<CategoryLayout>
+    /// Lado do círculo fechado, em pt.
+    let closedIconSize: CGFloat
 
     func layout(for category: ActivityCategory) -> CategoryLayout {
-        categories[category] ?? CategoryLayout()
+        categories[category]
     }
-
-    /// Valores calibrados para o Sober (arte aberta própria, texto sobre a arte).
-    static let standard = ChallengeCircleStyle(
-        openArt: .distinct,
-        textPlacement: .overlay,
-        categories: [
-            .cognitive: CategoryLayout(rotation: Angle(degrees: -8), textOffset: CGSize(width: -50, height: 20), usesInverseText: true),
-            .physical: CategoryLayout(textWidth: 216),
-            .sensorial: CategoryLayout(textOffset: CGSize(width: 30, height: -35)),
-            .social: CategoryLayout(textOffset: CGSize(width: 60, height: -70))
-        ])
-
-    /// Valores tirados das telas do Pop no Figma (arte aberta redimensionada, texto sobre a arte).
-    /// Offsets medidos a partir do centro da arte; a largura da lâmpada é estimada (o Figma não mostra a medida).
-    static let pop = ChallengeCircleStyle(
-        openArt: .distinct,
-        textPlacement: .overlay,
-        categories: [
-            .cognitive: CategoryLayout(textOffset: CGSize(width: -3, height: 0), openArtWidth: 371),
-            .physical: CategoryLayout(textOffset: CGSize(width: 0, height: 149), openArtWidth: 331),
-            .sensorial: CategoryLayout(textOffset: CGSize(width: 0, height: -29), openArtWidth: 355),
-            .social: CategoryLayout(textOffset: CGSize(width: 0, height: 33), openArtWidth: 331)
-        ],
-        closedIconSize: 311)
 }

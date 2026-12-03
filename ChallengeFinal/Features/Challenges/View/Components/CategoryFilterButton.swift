@@ -19,7 +19,8 @@ struct CategoryFilterButton: View {
             VStack(spacing: 6) {
                 Image(category.defaultClosed)
                     .resizable()
-                    .frame(width: 63, height: 63)
+                    .scaledToFit()
+                    .frame(width: designSystem.style.layout.challenges.filterIconSize, height: designSystem.style.layout.challenges.filterIconSize)
 
                 Text(category.text)
                     .font(designSystem.style.typography.text3)

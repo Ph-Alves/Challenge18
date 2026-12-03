@@ -39,7 +39,7 @@ struct ChallengeCircle: View {
     
     // Ajustes do círculo aberto vêm do tema (arte, posição do texto) e da categoria (rotação, offset, largura, cor)
     private var circleStyle: ChallengeCircleStyle {
-        designSystem.style.challengeCircle
+        designSystem.style.layout.circle
     }
 
     private var layout: ChallengeCircleStyle.CategoryLayout {
@@ -48,7 +48,7 @@ struct ChallengeCircle: View {
 
     // O tema só muda o tamanho fechado no fluxo padrão; o carrossel da Home segue o tamanho fixo
     private var closedSide: CGFloat {
-        size ?? (variant == .standard ? circleStyle.closedIconSize : nil) ?? Self.closedIconSize
+        size ?? (variant == .standard ? circleStyle.closedIconSize : Self.closedIconSize)
     }
 
     private var textColor: Color {

@@ -172,7 +172,7 @@ struct SummaryView: View {
     // MARK: - Foto + humor
     
     private var photoCard: some View {
-        PhotoCard(photo: photo, height: 260)
+        PhotoCard(photo: photo, height: 260, placeholderSize: designSystem.style.layout.challenges.summaryPlaceholderSize)
 //            .frame(width: 160)
             .overlay(alignment: .bottomTrailing) {
                 if let humor {

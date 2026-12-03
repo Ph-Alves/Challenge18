@@ -32,7 +32,7 @@ struct ChallengeDisplayView: View {
 
     /// valor do offset da imagem, definido pelo tema e pela categoria
     var imageOffset: CGSize {
-        designSystem.style.challengeDisplay.circleOffset(for: currentCategory)
+        designSystem.style.layout.challengeDisplay.circleOffset(for: currentCategory)
     }
 
     // MARK: - Estado interno (só de animação)
@@ -69,7 +69,7 @@ struct ChallengeDisplayView: View {
                         })
                         .padding(.horizontal, 47)
                     }
-                    .padding(.bottom, designSystem.style.challengeDisplay.actionsBottomPadding)
+                    .padding(.bottom, designSystem.style.layout.challengeDisplay.actionsBottomPadding)
                     .opacity(showActions ? 1 : 0)
                     .offset(y: showActions ? 0 : 20)
                     // Invisível não pode receber toque.

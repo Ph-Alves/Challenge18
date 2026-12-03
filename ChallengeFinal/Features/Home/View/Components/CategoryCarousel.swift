@@ -17,17 +17,16 @@ import SwiftUI
 // como os slots passam a mostrar as categorias novas, o resultado visual é idêntico (sem "pulo").
 struct CategoryCarousel: View {
     // MARK: - Variables
+    @Environment(DesignSystem.self) private var designSystem
+
     let current: ActivityCategory
     let slide: CGFloat
     let onTapCenter: () -> Void
 
-    // Largura do círculo central (lida da própria view, para não depender do tamanho da tela)
-    @State private var circleWidth: CGFloat = 0
-
     // Tamanho dos vizinhos em relação ao círculo central
     private let sideScale: CGFloat = 0.6
-    // Distância entre os centros de dois slots, em frações da largura do círculo central
-    private let spacingRatio: CGFloat = 0.63
+    // Distância entre os centros de dois slots, em pt (vem do tema)
+    private var slotDistance: CGFloat { designSystem.style.layout.homeCarousel.slotDistance }
     // Tamanho fixo de cada círculo: o layout não depende mais do tamanho do PNG do tema
     private let circleSize: CGFloat = ChallengeCircle.closedIconSize
 
@@ -41,7 +40,6 @@ struct CategoryCarousel: View {
         }
         // Limita o espaço que o carrossel ocupa na tela (sem isso ele assume o tamanho do maior asset)
         .frame(width: circleSize, height: circleSize)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { circleWidth = $0 }
     }
 
     // MARK: - Private Functions
@@ -55,8 +53,18 @@ struct CategoryCarousel: View {
         ChallengeCircle(category: current.shifted(by: slot), text: nil, isOpen: false, variant: .homeCarousel)
             // O frame vem ANTES do scaleEffect: scaleEffect só muda o desenho, não o layout
             .frame(width: circleSize, height: circleSize)
+            // O nome da categoria entra antes do scaleEffect para encolher junto com o card
+            .overlay {
+                if let textBottomInset = designSystem.style.layout.homeCarousel.textBottomInset {
+                    CategoryText(category: current.shifted(by: slot))
+                        .font(designSystem.style.typography.title3)
+                        .foregroundStyle(designSystem.style.colors.textInverse)
+                        .lineLimit(1)
+                        .offset(y: circleSize / 2 - textBottomInset)
+                }
+            }
             .scaleEffect(scale)
-            .offset(x: position * spacingRatio * circleWidth)
+            .offset(x: position * slotDistance)
             .onTapGesture {
                 // Só o círculo central inicia a atividade
                 if slot == 0 { onTapCenter() }
@@ -65,7 +73,20 @@ struct CategoryCarousel: View {
 }
 
 // MARK: - Preview
-#Preview {
-    CategoryCarousel(current: .physical, slide: 0, onTapCenter: {})
+#Preview("Sober") {
+    DesignSystem.shared.currentTheme = .sober
+    return CategoryCarousel(current: .physical, slide: 0, onTapCenter: {})
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Pop") {
+    DesignSystem.shared.currentTheme = .pop
+    return CategoryCarousel(current: .cognitive, slide: 0, onTapCenter: {})
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Tech Nature") {
+    DesignSystem.shared.currentTheme = .techNature
+    return CategoryCarousel(current: .cognitive, slide: 0, onTapCenter: {})
         .environment(DesignSystem.shared)
 }

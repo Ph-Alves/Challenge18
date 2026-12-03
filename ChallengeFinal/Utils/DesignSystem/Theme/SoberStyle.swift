@@ -82,8 +82,26 @@ struct SoberStyle: ThemeStyleProtocol {
         playIcon: "play.fill", handIcon: "handIcon")
 
     
-    let challengeCircle = ChallengeCircleStyle.standard
-    let challengeDisplay = ChallengeDisplayStyle.standard
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        circle: ChallengeCircleStyle(
+            openArt: .distinct,
+            textPlacement: .overlay,
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: .zero, textWidth: 216, usesInverseText: false, openArtWidth: nil),
+                cognitive: .init(rotation: Angle(degrees: -8), textOffset: CGSize(width: -50, height: 20), textWidth: 224, usesInverseText: true, openArtWidth: nil),
+                sensorial: .init(rotation: Angle(), textOffset: CGSize(width: 30, height: -35), textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                social: .init(rotation: Angle(), textOffset: CGSize(width: 60, height: -70), textWidth: 224, usesInverseText: false, openArtWidth: nil)),
+            closedIconSize: 346),
+        homeCarousel: HomeCarouselStyle(slotDistance: 218, textBottomInset: nil),
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -135),
+                cognitive: CGSize(width: 0, height: -120),
+                sensorial: CGSize(width: -30, height: -105),
+                social: CGSize(width: 0, height: -120)),
+            actionsBottomPadding: 184),
+        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil))
 
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",
