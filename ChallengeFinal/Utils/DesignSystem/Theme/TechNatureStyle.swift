@@ -38,12 +38,13 @@ struct TechNatureStyle: ThemeStyleProtocol {
         background: .techConstanceWhite,
         textConstantLight: .textConstantLight,
         
-//        //botoes -- comuns para todos
-//        buttonPrimaryBackground: Color
-//        buttonPrimaryText: Color
-//        buttonSecondaryBackground: Color
-//        buttonSecondaryText: Color
-//        buttonTertiaryText: Color
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .techConstanceGreen,
+        buttonPrimaryText: .techTextInverse,
+        buttonSecondaryBackground: .techConstanceWhite,
+        buttonSecondaryText: .techConstanceGreen,
+        buttonSecondaryStroke: .techConstanceGreen,
+        buttonTertiaryText: .techConstanceGreen,
         
         //específico para a tela de sortear desafio:
         confirmChallengeStroke: .categoryColor,
@@ -111,7 +112,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         
         placeholderCheckIcon: "techCheckIconPlaceholder",
         photoPlaceholder: "techPhotoPlaceholder",
-        archivedChallengeIcon: "archiveIcon",
+        archivedChallengeIcon: "techArchiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
         retryIcon: (base: "retryIcon", card: "retryIconCard"),

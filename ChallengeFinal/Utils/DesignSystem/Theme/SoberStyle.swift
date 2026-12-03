@@ -38,12 +38,13 @@ struct SoberStyle: ThemeStyleProtocol {
         background: .soberBackground,
         textConstantLight: .textConstantLight,
         
-//        //botoes -- comuns para todos
-//        buttonPrimaryBackground: Color
-//        buttonPrimaryText: Color
-//        buttonSecondaryBackground: Color
-//        buttonSecondaryText: Color
-//        buttonTertiaryText: Color
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .soberBackgroundInverse,
+        buttonPrimaryText: .soberTextInverse,
+        buttonSecondaryBackground: .soberBackground,
+        buttonSecondaryText: .soberTextPrimary,
+        buttonSecondaryStroke: .soberTextPrimary,
+        buttonTertiaryText: .soberTextPrimary,
         
         //específico para a tela de sortear desafio:
         confirmChallengeStroke: .categoryColor,
@@ -56,7 +57,7 @@ struct SoberStyle: ThemeStyleProtocol {
         themeVeryPleasant: .soberVeryPleasant,
         themePleasant: .soberPleasant,
         themeNeutral: .soberNeutral,
-        themeVeryUnpleasant: .soberVeryPleasant,
+        themeVeryUnpleasant: .soberVeryUnpleasant,
         themeUnpleasant: .soberUnpleasant,
         
         //tela de desafios

@@ -22,12 +22,13 @@ struct ColorPalette {
      let textConstantLight: Color
      
      
-//     //botoes -- comuns para todos
-//     let buttonPrimaryBackground: Color
-//     let buttonPrimaryText: Color
-//     let buttonSecondaryBackground: Color
-//     let buttonSecondaryText: Color
-//     let buttonTertiaryText: Color
+     //botoes -- comuns para todos
+     let buttonPrimaryBackground: Color
+     let buttonPrimaryText: Color
+     let buttonSecondaryBackground: Color
+     let buttonSecondaryText: Color
+     let buttonSecondaryStroke: Color
+     let buttonTertiaryText: Color      // o .tertiary não tem fundo (clear)
      
      
      //específico para a tela de sortear desafio:

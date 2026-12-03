@@ -45,12 +45,13 @@ struct PopStyle: ThemeStyleProtocol {
         background: .popConstantDark,
         textConstantLight: .textConstantLight,
         
-//        //botoes -- comuns para todos
-//        buttonPrimaryBackground: Color
-//        buttonPrimaryText: Color
-//        buttonSecondaryBackground: Color
-//        buttonSecondaryText: Color
-//        buttonTertiaryText: Color
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .popConstantLight,
+        buttonPrimaryText: .popConstantDark,
+        buttonSecondaryBackground: .popConstantDark,
+        buttonSecondaryText: .popConstantLight,
+        buttonSecondaryStroke: .popConstantLight,
+        buttonTertiaryText: .popConstantLight,
         
         //específico para a tela de sortear desafio:
         confirmChallengeStroke: .categoryColor,
@@ -122,7 +123,7 @@ struct PopStyle: ThemeStyleProtocol {
         placeholderCheckIcon: "popCheckIconPlaceholder",
         photoPlaceholder: "popPhotoPlaceholder",
         
-        archivedChallengeIcon: "archiveIcon",
+        archivedChallengeIcon: "popArchiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
         retryIcon: (base: "retryIcon", card: "retryIconCard"),

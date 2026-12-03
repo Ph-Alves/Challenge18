@@ -31,9 +31,9 @@ struct CustomButtonComponent: View {
     private var backgroundColor: Color {
         switch type {
         case .primary:
-            return designSystem.style.colors.background
+            return designSystem.style.colors.buttonPrimaryBackground
         case .secondary:
-            return Color.clear
+            return designSystem.style.colors.buttonSecondaryBackground
         case .tertiary:
             return Color.clear
 
@@ -43,8 +43,10 @@ struct CustomButtonComponent: View {
     private var borderColor: Color {
         switch type {
         case .secondary:
-            return designSystem.style.colors.feelingsBarStroke
-        case .primary, .tertiary:
+            return designSystem.style.colors.buttonSecondaryStroke
+        case .primary:
+            return designSystem.style.colors.buttonPrimaryBackground
+        case .tertiary:
             return .clear
         }
     }
@@ -53,9 +55,11 @@ struct CustomButtonComponent: View {
         
         switch type {
         case .primary:
-            return designSystem.style.colors.textInverse
-        case .secondary, .tertiary:
-            return designSystem.style.colors.textPrimary
+            return designSystem.style.colors.buttonPrimaryText
+        case .secondary:
+            return designSystem.style.colors.buttonSecondaryText
+        case .tertiary:
+            return designSystem.style.colors.buttonTertiaryText
         }
         
     }
