@@ -77,13 +77,13 @@ struct CameraView: View {
             Text(errorMessage ?? "")
         }
         // A barra de status branca combina com o fundo preto.
-        .preferredColorScheme(.dark)
-    }
+        .environment(\.colorScheme, .dark)
+        .statusBarHidden(true)    }
 
     // MARK: - Barra de cima
 
     /// Botão de fechar.
-    /// ⚠️ Não está no protótipo, mas a `fullScreenCover` não fecha com gesto:
+    /// Não está no protótipo, mas a `fullScreenCover` não fecha com gesto:
     /// sem ele, o usuário fica preso na câmera. Vale alinhar com o design.
     private var topBar: some View {
         HStack {
