@@ -13,6 +13,8 @@ import SwiftUI
 /// Não conhece o Interactor nem a Store: recebe o que mostrar e avisa os toques
 /// por closures, que a `ActivityView` liga ao Interactor.
 struct ChallengeDisplayView: View {
+    
+    @Environment(DesignSystem.self) private var designSystem
 
     // MARK: - Variables
     /// Categoria atual
@@ -28,20 +30,11 @@ struct ChallengeDisplayView: View {
     /// "Outra opção": pede um novo desafio.
     let refuseAction: () -> Void
 
-    /// valor do offset da imagem
+    /// valor do offset da imagem, definido pelo tema e pela categoria
     var imageOffset: CGSize {
-        switch currentCategory {
-        case .physical:
-            return CGSize(width: 0, height: -135)
-        case .cognitive:
-            return CGSize(width: 0, height: -120)
-        case .sensorial:
-            return CGSize(width: -30, height: -105)
-        case .social:
-            return CGSize(width: 0, height: -120)
-        }
+        designSystem.style.layout.challengeDisplay.circleOffset(for: currentCategory)
     }
-    
+
     // MARK: - Estado interno (só de animação)
     /// O círculo sobe para abrir espaço para o diálogo embaixo.
     @State private var elevateCircle = false
@@ -76,7 +69,7 @@ struct ChallengeDisplayView: View {
                         })
                         .padding(.horizontal, 47)
                     }
-                    .padding(.bottom, 184)
+                    .padding(.bottom, designSystem.style.layout.challengeDisplay.actionsBottomPadding)
                     .opacity(showActions ? 1 : 0)
                     .offset(y: showActions ? 0 : 20)
                     // Invisível não pode receber toque.

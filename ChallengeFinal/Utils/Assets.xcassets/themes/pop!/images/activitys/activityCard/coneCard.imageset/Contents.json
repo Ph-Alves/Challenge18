@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "coneCard.png",
+      "filename" : "Category=Movimento.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "light"
         }
       ],
-      "filename" : "coneCard 1.png",
+      "filename" : "Category=Movimento 1.png",
       "idiom" : "universal"
     },
     {
@@ -21,7 +21,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "coneCard 2.png",
+      "filename" : "Category=Movimento 2.png",
       "idiom" : "universal"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "diceCard.png",
+      "filename" : "Category=Mente.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "light"
         }
       ],
-      "filename" : "diceCard 1.png",
+      "filename" : "Category=Mente 1.png",
       "idiom" : "universal"
     },
     {
@@ -21,7 +21,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "diceCard 2.png",
+      "filename" : "Category=Mente 2.png",
       "idiom" : "universal"
     }
   ],
