@@ -198,13 +198,19 @@ struct ActivityView: View {
                 .transition(.opacity)
             // Depois de aceitar: "iniciar" segue para `.inProgress`; "cancelar" gera outro desafio.
             } else {
-                ChallengeAcceptedView(
+                ChallengeAcceptedView (
                     challengeTitle: title,
                     challengeSubTitle: subtitle,
                     challengeDescription: description, challengeIcon: currentCategory.activityFlowCard,
                     category: currentCategory,
-                    startAction: { interactor.startActivity() },
-                    cancelAction: { interactor.reroll(for: currentCategory) }
+                    startAction: {
+                        interactor.startActivity()
+                        // Guarda o cronômetro (com os textos) para voltar a ele se o app for fechado.
+                        interactor.cacheRunningTimer(title: title, subtitle: subtitle, description: description)
+                    },
+                    cancelAction: { interactor.reroll(for: currentCategory)
+                    
+                    }
                 )
             }
         }

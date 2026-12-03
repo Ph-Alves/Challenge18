@@ -20,7 +20,17 @@ protocol WidgetWorkerProtocol {
     func cancelLiveActivity() async
     func pauseLiveActivity(elapsed: TimeInterval) async
     func resumeLiveActivity(startDate: Date) async
+    /// Reassume uma ilha que já existia (app fechado e reaberto). Devolve o estado dela, ou `nil` se não há ilha ativa.
+    func adoptRunningActivity() -> RunningLiveActivityState?
     
+}
+
+/// Estado de uma ilha que já estava na tela quando o app abriu. A ilha é a fonte da verdade do tempo:
+/// o botão dela pode ter pausado ou retomado com o app fechado.
+struct RunningLiveActivityState {
+    let startTime: Date
+    let isRunning: Bool
+    let elapsedSeconds: Int
 }
 
 // MARK: - WidgetWorker
@@ -94,6 +104,18 @@ final class WidgetWorker: WidgetWorkerProtocol {
             elapsedSeconds: 0
         )
         await activity.update(ActivityContent(state: state, staleDate: nil))
+    }
+    
+    /// O app foi reaberto com a ilha ainda na tela: guarda a referência dela para pausar, retomar e
+    /// encerrar voltarem a funcionar, e devolve o estado atual para o Interactor restaurar o cronômetro.
+    func adoptRunningActivity() -> RunningLiveActivityState? {
+        guard let existing = ActivityKit.Activity<ChallengeFinalWidgetAttributes>.activities
+            .first(where: { $0.activityState == .active }) else { return nil }
+        activity = existing
+        let state = existing.content.state
+        return RunningLiveActivityState(startTime: state.startTime,
+                                        isRunning: state.isRunning,
+                                        elapsedSeconds: state.elapsedSeconds)
     }
     
     /// Terminou a atividade: atualiza a ilha para "parado" com o tempo final (`elapsed`)

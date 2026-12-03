@@ -72,7 +72,9 @@ protocol ActivityInteractorProtocol: AnyObject {
     func resumeTimer()
     func togglePause()
 
-
+    /// Guarda o cronômetro em andamento (com os textos do desafio) para voltar a ele se o app for fechado.
+    func cacheRunningTimer(title: String, subtitle: String, description: String)
+    
     // MARK: Step .draw
     func detectMotion(for category: ActivityCategory)
     func finishDetection()
@@ -97,6 +99,8 @@ protocol ActivityInteractorProtocol: AnyObject {
     func dismissAlerts()
     func cacheData(title: String, subtitle: String, description: String)
 
+   
+    
     // MARK: Step .summary
     func loadSummary(title: String?, subtitle: String?, description: String?, challengeIcon: String)
     func shareStory(_ image: UIImage?)
@@ -192,6 +196,10 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     var timerElapsed: TimeInterval = 0
     
     var isTimerPaused = false
+    
+    /// Textos do desafio em andamento. Só existem enquanto o cronômetro vale; são o que vai para o
+    /// `RunningTimerSnapshot`. `nil` = não há cronômetro para guardar.
+    var runningTexts: (title: String, subtitle: String, description: String)?
 
 
     /// O Task que escuta os ticks do worker. Fica guardado para poder ser cancelado.
@@ -286,6 +294,9 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     /// step `.photo` (Coordinator). Se não há snapshot, ele expirou ou a atividade
     /// não existe mais, não faz nada.
     func restoreData() {
+        // Cronômetro em andamento (app fechado com a atividade rodando) tem prioridade.
+        if restoreRunningTimer() { return }
+        
         defer { defaults.removeObject(forKey: TemporaryData.key) }
 
         guard let snapshot = TemporaryData.load(from: defaults) else { return }
@@ -318,14 +329,105 @@ final class ActivityInteractor: ActivityInteractorProtocol {
             print("Erro ao restaurar o estado: \(error.localizedDescription)")
         }
     }
+    
+    // MARK: - Cronômetro em andamento (force close)
+    
+    /// Chamado pela View logo depois de `startActivity()`: só ela (via Store) tem os textos do desafio.
+    func cacheRunningTimer(title: String, subtitle: String, description: String) {
+        runningTexts = (title, subtitle, description)
+        saveRunningTimer()
+    }
+    
+    /// Grava o estado atual do cronômetro. Sem textos (cronômetro não iniciado pela tela) não faz nada.
+    private func saveRunningTimer() {
+        guard let texts = runningTexts else { return }
+        
+        let snapshot = RunningTimerSnapshot(
+            category: category,
+            title: texts.title,
+            subtitle: texts.subtitle,
+            description: texts.description,
+            startDate: timerStartDate ?? Date(),
+            elapsed: timerElapsed,
+            isPaused: isTimerPaused,
+            savedAt: Date()
+        )
+        
+        do {
+            defaults.set(try JSONEncoder().encode(snapshot), forKey: RunningTimerSnapshot.key)
+        } catch {
+            print("Erro ao salvar o cronômetro em andamento: \(error.localizedDescription)")
+        }
+    }
+    
+    /// O cronômetro acabou (encerrou ou cancelou): nada mais para restaurar.
+    private func clearRunningTimer() {
+        runningTexts = nil
+        defaults.removeObject(forKey: RunningTimerSnapshot.key)
+    }
 
+    /// Devolve o cronômetro ao estado em que o app foi fechado. `true` se havia o que restaurar.
+    ///
+    /// A ilha, se ainda existir, é a fonte da verdade do tempo (o botão dela pode ter pausado ou
+    /// retomado com o app fechado). Se ela sumiu, usa a foto do disco e recria a ilha.
+    private func restoreRunningTimer() -> Bool {
+        guard let snapshot = RunningTimerSnapshot.load(from: defaults),
+              snapshot.category == category else { return false }
+        
+        var startDate = snapshot.startDate
+        var elapsed = snapshot.elapsed
+        var paused = snapshot.isPaused
+        
+        let island = liveActivity.adoptRunningActivity()
+        if let island {
+            startDate = island.startTime
+            elapsed = TimeInterval(island.elapsedSeconds)
+            paused = !island.isRunning
+        }
+        
+        runningTexts = (snapshot.title, snapshot.subtitle, snapshot.description)
+        timerElapsed = elapsed
+        isTimerPaused = paused
+        // Pausado, o início fica `nil` (como no `pauseTimer`): o tempo é `timerElapsed`.
+        timerStartDate = paused ? nil : startDate
+        
+        presenter.presentRestoredChallenge(title: snapshot.title, subtitle: snapshot.subtitle, description: snapshot.description)
+        presenter.presentPaused(paused)
+        presenter.presentTime(currentElapsed())
+        
+        startObservingPauseButton()
+        if !paused { startTicks() }
+        
+        // A ilha sumiu (dispensada ou encerrada pelo sistema): recria com o mesmo tempo.
+        if island == nil {
+            Task { [liveActivity, category] in
+                await liveActivity.startLiveActivity(name: category.text, startDate: startDate)
+                if paused { await liveActivity.pauseLiveActivity(elapsed: elapsed) }
+            }
+        }
+        
+        saveRunningTimer()
+        return true
+    }
+    
+    /// Ticks de 1 segundo que mandam a tela atualizar o tempo.
+    private func startTicks() {
+        timerTask?.cancel()
+        timerTask = Task { [weak self] in
+            guard let ticks = self?.timer.ticks() else { return }
+            for await _ in ticks {
+                guard let self else { return }
+                presenter.presentTime(currentElapsed())
+            }
+        }
+    }
     // MARK: - Navigation
     //
     // Por enquanto só pedem ao Presenter para trocar de step.
     // A regra de cada step (sorteio, tempo, humor...) fica nas seções abaixo.
 
     /// Aceitou o desafio sorteado: continua no step `.challenge`,
-    /// que passa a mostrar a tela de desafio aceito.
+    /// que passa a mostrar a tela de desafio aceitoc.
     func acceptActivity() {
         presenter.presentAcceptedActivity()
     }
@@ -448,6 +550,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     
     /// Escuta o botão da Live Activity enquanto o cronômetro existe.
     private func startObservingPauseButton() {
+        // Avisa ao botão da ilha que há um Interactor vivo para tratar o toque (senão ele alterna direto na ilha).
+        PauseButtonRouting.listener = self
         pauseObserverTask?.cancel()
         pauseObserverTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .toggleTimerPause) {
@@ -474,6 +578,7 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         timerStartDate = nil
         
         Task { await liveActivity.pauseLiveActivity(elapsed: timerElapsed) }
+        saveRunningTimer()
     }
     
     /// Retoma: desloca o início para que "agora - início" continue igual ao tempo acumulado.
@@ -487,7 +592,7 @@ final class ActivityInteractor: ActivityInteractorProtocol {
 
         
         Task { await liveActivity.resumeLiveActivity(startDate: startDate) }
-        
+        saveRunningTimer()
         timerTask = Task { [weak self] in
             guard let ticks = self?.timer.ticks() else { return }
             for await _ in ticks {
@@ -509,7 +614,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
 
         // A ilha passa a mostrar o tempo final (parado) e some depois de alguns segundos.
         Task { await liveActivity.stopLiveActivity(elapsed: timerElapsed)}
-
+        // O cronômetro acabou: não há mais o que restaurar se o app for fechado.
+        clearRunningTimer()
         generateAchievement()
     }
 
@@ -561,6 +667,7 @@ final class ActivityInteractor: ActivityInteractorProtocol {
 
         // Encerra a ilha na hora, sem mostrar o tempo (nada foi concluído).
         Task { await liveActivity.cancelLiveActivity()}
+        clearRunningTimer()
     }
 
     /// Quanto tempo já passou desde `timerStartDate`, em segundos.

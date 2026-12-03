@@ -120,7 +120,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         takePicturePlaceholder: "techCameraPlaceholder",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         challengeTab: .system(base: "camera.macro.circle", selected:"camera.macro.circle.fill"),
         playIcon: "play.fill", handIcon: "handIcon")
     

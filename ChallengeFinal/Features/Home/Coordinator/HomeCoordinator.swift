@@ -32,11 +32,14 @@ final class HomeCoordinator: HomeRouting {
     // ja que esse valor atualiza enquanto renderiza a view no startHome()
     @ObservationIgnored var cached: HomeView?
 
-    // Se o app foi encerrado no meio do fluxo (ex.: ida aos Ajustes), já nasce na Activity.
-    // O fluxo já nasce no step salvo; o `restoreData()` do ActivityBuilder devolve os dados.
+    // Se o app foi encerrado no meio do fluxo (ida aos Ajustes, ou force close com o cronômetro
+    // rodando), já nasce na Activity. O `restoreData()` do ActivityBuilder devolve os dados.
     init(defaults: UserDefaults = .standard) {
         if let snapshot = TemporaryData.load(from: defaults) {
             resumeActivityFlow(category: snapshot.category, step: snapshot.step)
+        } else if let running = RunningTimerSnapshot.load(from: defaults) {
+            // App fechado à força com o cronômetro rodando: volta direto para "em andamento".
+            resumeActivityFlow(category: running.category, step: .inProgress)
         }
     }
 
