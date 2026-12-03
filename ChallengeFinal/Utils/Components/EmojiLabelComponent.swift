@@ -13,32 +13,60 @@ struct EmojiLabelComponent: View {
 
     var humor: Humor
     var highlighted: Bool = false
-    
+
+    /// Tamanho e forma do selo destacado vêm do tema; o modo normal segue fixo.
+    private var badge: HumorBadgeStyle { designSystem.style.layout.humorBadge }
+
+    private var showsLabel: Bool { !highlighted || badge.showsLabel }
+    private var showsBackground: Bool { highlighted && badge.hasBackground }
+    private var usesHumorBackground: Bool { highlighted && badge.usesHumorBackground }
+
+    private var backgroundColor: Color {
+        usesHumorBackground
+            ? designSystem.style.colors.resolve(designSystem.style.colors.emotionCardBackground, for: humor)
+            : designSystem.style.colors.background
+    }
+
+    /// Sobre o fundo na cor do humor o ícone é a versão branca.
+    private var iconName: String {
+        let icons = designSystem.style.icons.feelingIcons[humor]
+        return (usesHumorBackground ? icons?.white : icons?.base) ?? ""
+    }
+
+    /// A altura é flexível (o texto acompanha o Dynamic Type), então só há tamanhos mínimos.
+    private var backgroundShape: UnevenRoundedRectangle {
+        let top = highlighted ? badge.topCornerRadius : 12
+        let bottom = highlighted ? badge.bottomCornerRadius : 12
+        return UnevenRoundedRectangle(topLeadingRadius: top, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: top)
+    }
+
     var body: some View {
         VStack(spacing: 6) {
-            Image(designSystem.style.icons.feelingIcons[humor]?.base ?? "")
+            Image(iconName)
                 .resizable()
                 .scaledToFit()
-                .frame(width: highlighted ? 63: 81)
-            
-            Text(humor.displayName)
-                .foregroundStyle(designSystem.style.colors.textPrimary)
-                .font(highlighted ? designSystem.style.typography.text3 : designSystem.style.typography.subtitle2)
-                .fontWeight(.semibold)
-                .multilineTextAlignment(.center)
+                .frame(width: highlighted ? badge.imageWidth : 81)
+
+            if showsLabel {
+                Text(humor.displayName)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                    .font(highlighted ? designSystem.style.typography.text3 : designSystem.style.typography.subtitle2)
+                    .fontWeight(.semibold)
+                    .multilineTextAlignment(.center)
+            }
         }
         .padding(.top, 8)
         .padding(.bottom, 8)
         .padding(.horizontal, 8)
-        .frame(minWidth: 94)
+        .frame(minWidth: highlighted ? badge.minWidth : 94, minHeight: highlighted ? badge.minHeight : nil)
         .background {
-            RoundedRectangle(cornerRadius: 12)
-                .fill(highlighted ? designSystem.style.colors.background : Color.clear)
+            backgroundShape
+                .fill(showsBackground ? backgroundColor : Color.clear)
         }
         .overlay {
-            RoundedRectangle(cornerRadius: 8)
+            backgroundShape
                 .stroke(
-                    highlighted ? designSystem.style.colors.background : Color.clear,
+                    showsBackground ? backgroundColor : Color.clear,
                     lineWidth: 1.5
                 )
         }

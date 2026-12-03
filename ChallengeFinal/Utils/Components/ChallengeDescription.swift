@@ -24,6 +24,7 @@ struct ChallengeDescription: View {
             HStack{
                 Image(challengeIcon)
                     .resizable()
+                    .scaledToFit()
                     .frame(width: 64, height: 64)
 
                 
@@ -74,4 +75,27 @@ struct ChallengeDescription: View {
         ChallengeDescription(challengeIcon: ActivityCategory.social.activityFlowCard, challengeTitle: "faça o seu cárdio", challengeSubTitle: "Menos distracao, mais foco", challengeDescription: "jeifjciejceijciecowdcinoicnedincicainispaimdcpamoinsmdinaindainidsiw", category: .social)
     }
     .environment(designSystem)
+}
+
+// O tema precisa ser definido antes de montar a view: o `activityFlowCard` lê o tema na hora.
+@MainActor
+private func descriptionPreview(theme: Theme, category: ActivityCategory) -> some View {
+    DesignSystem.shared.currentTheme = theme
+    return ChallengeDescription(
+        challengeIcon: category.activityFlowCard,
+        challengeTitle: "faça o seu cárdio",
+        challengeSubTitle: "Menos distracao, mais foco",
+        challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.",
+        category: category)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(DesignSystem.shared.style.colors.background)
+    .environment(DesignSystem.shared)
+}
+
+#Preview("Pop") {
+    descriptionPreview(theme: .pop, category: .sensorial)
+}
+
+#Preview("Tech Nature") {
+    descriptionPreview(theme: .techNature, category: .social)
 }

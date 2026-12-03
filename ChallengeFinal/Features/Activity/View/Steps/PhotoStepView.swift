@@ -96,6 +96,7 @@ struct PhotoStepView: View {
             if !hasPhoto {
                 Image(designSystem.style.icons.takePicturePlaceholder)
                     .resizable()
+                    .scaledToFit()
                     .frame(width: 145, height: 94.45)
                     .padding(.bottom, 21)
             }
@@ -173,7 +174,8 @@ struct PhotoStepView: View {
 // MARK: - Previews
 
 #Preview("Sem foto") {
-    PhotoStepView(
+    DesignSystem.shared.currentTheme = .techNature
+    return PhotoStepView(
         photo: nil,
         onTakePhoto: { print("tirar foto") },
         onGalleryItemSelected: { _ in print("galeria") },

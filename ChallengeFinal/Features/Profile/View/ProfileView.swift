@@ -187,7 +187,28 @@ private final class ProfileInteractorPreview: ProfileInteractorProtocol {
     }
 }
 
-#Preview {
+#Preview("Sober") {
+    DesignSystem.shared.currentTheme = .sober
+    let store = ProfileStore()
+    store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
+                        levelSubtitle: "07 dias priorizando seu bem estar :)")
+
+    return ProfileView(interactor: ProfileInteractorPreview(store: store), store: store)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Pop") {
+    DesignSystem.shared.currentTheme = .pop
+    let store = ProfileStore()
+    store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
+                        levelSubtitle: "07 dias priorizando seu bem estar :)")
+
+    return ProfileView(interactor: ProfileInteractorPreview(store: store), store: store)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Tech") {
+    DesignSystem.shared.currentTheme = .techNature
     let store = ProfileStore()
     store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
                         levelSubtitle: "07 dias priorizando seu bem estar :)")

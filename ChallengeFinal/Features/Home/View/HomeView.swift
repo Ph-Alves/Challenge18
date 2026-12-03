@@ -96,9 +96,11 @@ struct HomeView: View {
                         }
                 )
                 
-                // Texto da respectiva categoria
-                CategoryText(category: store.currentCategory)
-                    .font(designSystem.currentTheme.style.typography.title3)
+                // Texto da respectiva categoria (nos temas com texto dentro do card, ele fica no carrossel)
+                if designSystem.style.layout.homeCarousel.textBottomInset == nil {
+                    CategoryText(category: store.currentCategory)
+                        .font(designSystem.currentTheme.style.typography.title3)
+                }
             }
             
             Spacer()

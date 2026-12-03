@@ -17,7 +17,7 @@ struct RegisteredActivityCard: View {
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             VStack(alignment: .leading, spacing: 12) {
-                PhotoCard(photo: photo, height: 120, cornerRadius: 16)
+                PhotoCard(photo: photo, height: 120, cornerRadius: 16, placeholderSize: designSystem.style.layout.challenges.cardPlaceholderSize)
                     .padding(.top, 10)
 
                 Text(title)
