@@ -77,7 +77,7 @@ struct SoberStyle: ThemeStyleProtocol {
         takePicturePlaceholder: "camera",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
 

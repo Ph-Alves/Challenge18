@@ -28,6 +28,7 @@ struct ActionDialogComponent: View {
     
     var firstIcon: String? = nil
     var secondIcon: String? = nil
+    var firstIconType: IconType = .asset
     
     var body: some View {
         VStack(spacing: 22) {
@@ -41,6 +42,7 @@ struct ActionDialogComponent: View {
                 CustomButtonComponent(
                     title: firstOptionText,
                     icon: firstIcon,
+                    iconType: firstIconType,
                     type: .secondary,
                     action: firstAction
                 )

@@ -77,6 +77,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Utils/Connectivity/WatchActivityPayload.swift,
+			);
+			target = 000000000000000100000000 /* ChallengeFinal */;
+		};
 		4BA513CB30911174000F1A68 /* Exceptions for "ChallengeFinalWidget" folder in "ChallengeFinal" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -96,13 +103,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-			);
-			target = 000000000000000100000000 /* ChallengeFinal */;
-		};
-		EFB11F4F30B8A4AD009CA8BE /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Utils/Connectivity/WatchActivityPayload.swift,
 			);
 			target = 000000000000000100000000 /* ChallengeFinal */;
 		};
@@ -134,7 +134,7 @@
 		EFFB3A7030AF7EE00050E026 /* ChallengeFinalWatch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				EFB11F4F30B8A4AD009CA8BE /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */,
+				4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */,
 			);
 			path = "ChallengeFinalWatch App";
 			sourceTree = "<group>";

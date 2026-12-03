@@ -144,6 +144,60 @@ struct BuilderTests {
         }
     }
 
+    // MARK: - Home reabre o cronômetro em andamento (force close)
+
+    private func saveRunningSnapshot(in defaults: UserDefaults,
+                                     category: ActivityCategory = .cognitive,
+                                     savedAt: Date = Date()) throws {
+        let snapshot = RunningTimerSnapshot(category: category, title: "t", subtitle: "s", description: "d",
+                                            startDate: Date().addingTimeInterval(-30), elapsed: 0,
+                                            isPaused: false, savedAt: savedAt)
+        defaults.set(try JSONEncoder().encode(snapshot), forKey: RunningTimerSnapshot.key)
+    }
+
+    @Test func testingHomeCoordinatorStartsInProgressWhenThereIsARunningTimer() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(in: defaults, category: .social)
+
+        let coordinator = HomeCoordinator(defaults: defaults)
+
+        guard case .activity(let flow) = coordinator.step else {
+            Issue.record("Esperava começar no step .activity com um cronômetro em andamento")
+            return
+        }
+        // O fluxo nasce direto em "em andamento", sem passar pelo sorteio.
+        #expect(flow.step == .inProgress)
+        // A Home só espia: o registro continua, porque o cronômetro continua.
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) != nil)
+    }
+
+    // Se existirem os dois, o da câmera vence (comportamento que já existia).
+    @Test func testingHomeCoordinatorPrefersTheCameraSnapshotOverTheRunningTimer() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveSnapshot(in: defaults)
+        try saveRunningSnapshot(in: defaults)
+
+        let coordinator = HomeCoordinator(defaults: defaults)
+
+        guard case .activity(let flow) = coordinator.step else {
+            Issue.record("Esperava começar no step .activity")
+            return
+        }
+        #expect(flow.step == .photo)
+    }
+
+    @Test func testingHomeCoordinatorIgnoresAnExpiredRunningTimer() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(in: defaults,
+                                savedAt: Date().addingTimeInterval(-RunningTimerSnapshot.lifetime - 1))
+
+        let coordinator = HomeCoordinator(defaults: defaults)
+
+        if case .home = coordinator.step {} else {
+            Issue.record("Esperava começar no step .home com o cronômetro expirado")
+        }
+    }
+
 
     // MARK: - Feelings
 
