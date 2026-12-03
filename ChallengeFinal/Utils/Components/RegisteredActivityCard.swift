@@ -25,10 +25,9 @@ struct RegisteredActivityCard: View {
                     .font(designSystem.style.typography.text3)
                     .foregroundStyle(designSystem.style.colors.textPrimary)
                     .padding(.leading, 2)
-                    .padding(.bottom, 12)
                     .padding(.trailing, humor == nil ? 0 : 30)
             }
-            .padding(.horizontal, 12)
+            .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 16)
                     .fill(designSystem.style.colors.background)
