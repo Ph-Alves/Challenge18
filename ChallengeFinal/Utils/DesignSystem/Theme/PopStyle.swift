@@ -184,7 +184,9 @@ struct PopStyle: ThemeStyleProtocol {
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
         pointerAsset: "popWheelarrow",
-        backgroundAsset: nil)
+        backgroundAsset: nil,
+        showsHumorGradient: true,
+        segmentBorderWidth: 4)
 
     // MARK: - Perfil
     let profile = ProfileStyle(
