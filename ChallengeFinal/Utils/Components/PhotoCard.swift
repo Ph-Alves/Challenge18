@@ -30,6 +30,9 @@ struct PhotoCard: View {
     /// Arredondamento dos cantos.
     var cornerRadius: CGFloat = 26
 
+    /// Tamanho do placeholder (estado sem foto). `nil` = preenche o card. Vem do tema, por quem usa o card.
+    var placeholderSize: CGSize? = nil
+
     var body: some View {
         content
             .frame(maxWidth: .infinity)
@@ -45,9 +48,15 @@ struct PhotoCard: View {
                 .resizable()
                 .scaledToFill()
         } else {
-            Image(designSystem.style.icons.photoPlaceholder)
+            let placeholder = Image(designSystem.style.icons.photoPlaceholder)
                 .resizable()
                 .scaledToFit()
+
+            if let placeholderSize {
+                placeholder.frame(width: placeholderSize.width, height: placeholderSize.height)
+            } else {
+                placeholder
+            }
         }
     }
 }

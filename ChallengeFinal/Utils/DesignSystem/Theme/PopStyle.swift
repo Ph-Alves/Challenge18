@@ -129,7 +129,7 @@ struct PopStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "popProfilePlaceholder",
         takePicturePlaceholder: "popPhotoPlaceholder",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         
@@ -138,6 +138,48 @@ struct PopStyle: ThemeStyleProtocol {
         
         playIcon: "play.fill",
         handIcon: "handIcon")
+
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        // Valores tirados das telas do Pop no Figma (arte aberta redimensionada, texto sobre a arte).
+        // Offsets medidos a partir do centro da arte; a largura da lâmpada é estimada.
+        circle: ChallengeCircleStyle(
+            openArt: .distinct,
+            textPlacement: .overlay,
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: 149), textWidth: 224, usesInverseText: false, openArtWidth: 331),
+                cognitive: .init(rotation: Angle(), textOffset: CGSize(width: -3, height: 0), textWidth: 224, usesInverseText: false, openArtWidth: 371),
+                sensorial: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: -29), textWidth: 224, usesInverseText: false, openArtWidth: 355),
+                social: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: 33), textWidth: 224, usesInverseText: false, openArtWidth: 331)),
+            closedIconSize: 311),
+        // 30 pt entre os cards (260x347, centro a 0,8 e lateral a 0,4 de um frame de 346).
+        // Texto no centro da faixa pintada na base do card
+        homeCarousel: HomeCarouselStyle(slotDistance: 185.5, textBottomInset: 34),
+        // TODO: valores estimados a olho pelas telas do Figma; conferir no app
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -200),
+                cognitive: CGSize(width: 0, height: -157),
+                sensorial: CGSize(width: 0, height: -120),
+                social: CGSize(width: 0, height: -170)),
+            actionsBottomPadding: 184),
+        // Ícones de categoria dos filtros: 67x67; celular do estado sem foto (Figma)
+        challenges: ChallengesStyle(
+            filterIconSize: 67,
+            cardPlaceholderSize: CGSize(width: 96, height: 85),
+            summaryPlaceholderSize: CGSize(width: 218, height: 193)),
+        // Só a imagem do humor (a estrela), sem texto nem fundo.
+        humorBadge: HumorBadgeStyle(
+            showsLabel: false,
+            hasBackground: false,
+            usesHumorBackground: false,
+            imageWidth: 70,
+            minWidth: 0,
+            minHeight: 0,
+            topCornerRadius: 0,
+            bottomCornerRadius: 0,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 25, height: -29)),
+            withoutPhoto: .init(alignment: .topTrailing, offset: CGSize(width: -52, height: 30))))
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(

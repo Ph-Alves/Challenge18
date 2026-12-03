@@ -12,27 +12,6 @@ enum SummaryStyle {
     case display
 }
 
-enum HumorBadgePosition {
-    /// Canto superior direito, "vazando" para fora do card
-    case topHumorPosition
-    /// Canto inferior direito, dentro do card
-    case bottomHumorPosition
-
-    var alignment: Alignment {
-        switch self {
-        case .topHumorPosition: return .bottomTrailing
-        case .bottomHumorPosition:    return .topTrailing
-        }
-    }
-
-    var offset: CGSize {
-        switch self {
-        case .topHumorPosition: return CGSize(width: 18, height: -180)
-        case .bottomHumorPosition: return CGSize(width: -40, height: 0)
-        }
-    }
-}
-
 struct SummaryView: View {
     
     //MARK: Design System
@@ -58,13 +37,10 @@ struct SummaryView: View {
         return .withPhoto
     }
     
-    /// Com foto o humor sobe para o canto superior direito.
-    /// Nos outros casos ele fica no canto inferior direito.
-    private var humorPosition: HumorBadgePosition {
-        guard displayState == .withPhoto else {
-            return .bottomHumorPosition
-        }
-        return .topHumorPosition
+    /// Onde o selo de humor fica: o tema define a posição com foto e a posição sem foto.
+    private var humorPlacement: HumorBadgeStyle.Placement {
+        let badge = designSystem.style.layout.humorBadge
+        return photo == nil ? badge.withoutPhoto : badge.withPhoto
     }
     
     /// Sheet de escolha do estilo do story.
@@ -176,12 +152,12 @@ struct SummaryView: View {
     // MARK: - Foto + humor
     
     private var photoCard: some View {
-        PhotoCard(photo: photo, height: 260)
+        PhotoCard(photo: photo, height: 260, placeholderSize: designSystem.style.layout.challenges.summaryPlaceholderSize)
 //            .frame(width: 160)
-            .overlay(alignment: .bottomTrailing) {
+            .overlay(alignment: humorPlacement.alignment) {
                 if let humor {
                     EmojiLabelComponent(humor: humor, highlighted: true)
-                        .offset(humorPosition.offset)
+                        .offset(humorPlacement.offset)
                 }
             }
     }
@@ -306,3 +282,26 @@ struct SummaryView: View {
     )
     .environment(DesignSystem.shared)
 }
+
+// MARK: - Previews por tema (o tema precisa ser definido antes de montar a view)
+@MainActor
+private func summaryPreview(theme: Theme, withPhoto: Bool) -> some View {
+    DesignSystem.shared.currentTheme = theme
+    return SummaryView(
+        style: .display,
+        category: .physical,
+        createdAt: "9 de outubro de 2026",
+        title: "mestre offline",
+        description: "você passou 1h se exercitando sem entrar em nenhuma rede social",
+        photo: withPhoto ? Image(systemName: "photo") : nil,
+        humor: .veryPleasant,
+        onFinish: {},
+        onShare: { _ in }
+    )
+    .environment(DesignSystem.shared)
+}
+
+#Preview("Pop com foto") { summaryPreview(theme: .pop, withPhoto: true) }
+#Preview("Pop sem foto") { summaryPreview(theme: .pop, withPhoto: false) }
+#Preview("Tech Nature com foto") { summaryPreview(theme: .techNature, withPhoto: true) }
+#Preview("Tech Nature sem foto") { summaryPreview(theme: .techNature, withPhoto: false) }

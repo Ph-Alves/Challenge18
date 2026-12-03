@@ -118,12 +118,53 @@ struct TechNatureStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "techProfilePlaceholder",
         takePicturePlaceholder: "techCameraPlaceholder",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         challengeTab: .system(base: "camera.macro.circle", selected:"camera.macro.circle.fill"),
         playIcon: "play.fill", handIcon: "handIcon")
     
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        // Sem arte aberta: a mesma flor, reduzida, com o texto abaixo (sem rotação nem deslocamento).
+        // TODO: calibrar a escala (única por enquanto; no design varia de uma flor para outra)
+        circle: ChallengeCircleStyle(
+            openArt: .sameAsClosed(scale: 0.55),
+            textPlacement: .below(spacing: 16),
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: .zero, textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                cognitive: .init(rotation: Angle(), textOffset: .zero, textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                sensorial: .init(rotation: Angle(), textOffset: .zero, textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                social: .init(rotation: Angle(), textOffset: .zero, textWidth: 224, usesInverseText: false, openArtWidth: nil)),
+            closedIconSize: 346),
+        // 43 pt entre os cards (221x311 visíveis, centro a 0,8 e lateral a 0,4 de um frame de 346).
+        // Texto no centro da faixa abaixo do divisor (y de 272 a 311 em 311)
+        homeCarousel: HomeCarouselStyle(slotDistance: 190.5, textBottomInset: 22.5),
+        // TODO: valor único estimado a olho pelas telas do Figma; conferir no app
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -210),
+                cognitive: CGSize(width: 0, height: -210),
+                sensorial: CGSize(width: 0, height: -210),
+                social: CGSize(width: 0, height: -210)),
+            actionsBottomPadding: 225),
+        challenges: ChallengesStyle(
+            filterIconSize: 63,
+            cardPlaceholderSize: nil,
+            summaryPlaceholderSize: CGSize(width: 182, height: 190)),
+        // Selo em arco 107x111 (altura flexível).
+        humorBadge: HumorBadgeStyle(
+            showsLabel: true,
+            hasBackground: true,
+            usesHumorBackground: true,
+            imageWidth: 61,
+            minWidth: 107,
+            minHeight: 111,
+            topCornerRadius: 53,
+            bottomCornerRadius: 12,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 16, height: -35)),
+            withoutPhoto: .init(alignment: .bottomLeading, offset: CGSize(width: 30, height: 10))))
+
     let humorWheel = HumorWheelStyle(
         pointerAsset: "techWheelArrow",
         backgroundAsset: nil)

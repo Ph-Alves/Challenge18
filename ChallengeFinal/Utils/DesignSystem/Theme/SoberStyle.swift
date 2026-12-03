@@ -119,13 +119,46 @@ struct SoberStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "profilePlaceholder",
         takePicturePlaceholder: "camera",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
         pauseIcon: "pause.fill",
         challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
 
     
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        circle: ChallengeCircleStyle(
+            openArt: .distinct,
+            textPlacement: .overlay,
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: .zero, textWidth: 216, usesInverseText: false, openArtWidth: nil),
+                cognitive: .init(rotation: Angle(degrees: -8), textOffset: CGSize(width: -50, height: 20), textWidth: 224, usesInverseText: true, openArtWidth: nil),
+                sensorial: .init(rotation: Angle(), textOffset: CGSize(width: 30, height: -35), textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                social: .init(rotation: Angle(), textOffset: CGSize(width: 60, height: -70), textWidth: 224, usesInverseText: false, openArtWidth: nil)),
+            closedIconSize: 346),
+        homeCarousel: HomeCarouselStyle(slotDistance: 218, textBottomInset: nil),
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -135),
+                cognitive: CGSize(width: 0, height: -120),
+                sensorial: CGSize(width: -30, height: -105),
+                social: CGSize(width: 0, height: -120)),
+            actionsBottomPadding: 184),
+        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil),
+        // Selo 94x92 (altura flexível). Com foto: canto superior direito, vazando 20 pt para cima e 18 para a direita
+        humorBadge: HumorBadgeStyle(
+            showsLabel: true,
+            hasBackground: true,
+            usesHumorBackground: false,
+            imageWidth: 63,
+            minWidth: 94,
+            minHeight: 92,
+            topCornerRadius: 12,
+            bottomCornerRadius: 12,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 18, height: -20)),
+            withoutPhoto: .init(alignment: .bottomTrailing, offset: CGSize(width: -40, height: 0))))
+
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",
         backgroundAsset: "wheelBackground")
