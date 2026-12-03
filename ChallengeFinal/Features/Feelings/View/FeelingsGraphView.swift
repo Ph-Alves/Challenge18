@@ -56,7 +56,7 @@ struct FeelingsGraphView: View {
                             ZStack(alignment: .bottom) {
                                 let height = barHeight * fraction
                                 Capsule()
-                                    .fill(.gray)
+                                    .fill(designSystem.currentTheme.style.colors.resolve(.emotionColor, for: emotion))
                                     .frame(height: height)
                                 
                                 Capsule()
