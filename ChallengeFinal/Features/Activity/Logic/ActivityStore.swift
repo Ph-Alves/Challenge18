@@ -81,7 +81,7 @@ final class ActivityStore: ActivityStoreProtocol {
     //MARK: Step .Humor
     
     /// Humor registrado
-    private(set) var humor: Humor = .veryPleasant
+    private(set) var humor: Humor = .initial
     
     // MARK: Step .photo
     

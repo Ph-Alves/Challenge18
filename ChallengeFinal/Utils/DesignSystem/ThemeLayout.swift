@@ -52,4 +52,6 @@ struct ChallengesStyle {
     let cardPlaceholderSize: CGSize?
     /// Tamanho do placeholder do `PhotoCard` sem foto, no resumo. `nil` = preenche o card.
     let summaryPlaceholderSize: CGSize?
+    /// Espessura da borda na cor do humor em volta da foto do resumo. `0` = sem borda.
+    let summaryPhotoStrokeWidth: CGFloat
 }
