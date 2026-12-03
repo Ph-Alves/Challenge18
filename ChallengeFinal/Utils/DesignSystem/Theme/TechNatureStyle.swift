@@ -148,7 +148,22 @@ struct TechNatureStyle: ThemeStyleProtocol {
                 sensorial: CGSize(width: 0, height: -210),
                 social: CGSize(width: 0, height: -210)),
             actionsBottomPadding: 225),
-        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil))
+        challenges: ChallengesStyle(
+            filterIconSize: 63,
+            cardPlaceholderSize: nil,
+            summaryPlaceholderSize: CGSize(width: 182, height: 190)),
+        // Selo em arco 107x111 (altura flexível).
+        humorBadge: HumorBadgeStyle(
+            showsLabel: true,
+            hasBackground: true,
+            usesHumorBackground: true,
+            imageWidth: 61,
+            minWidth: 107,
+            minHeight: 111,
+            topCornerRadius: 53,
+            bottomCornerRadius: 12,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 16, height: -35)),
+            withoutPhoto: .init(alignment: .bottomLeading, offset: CGSize(width: 30, height: 10))))
 
     let humorWheel = HumorWheelStyle(
         pointerAsset: "techWheelArrow",

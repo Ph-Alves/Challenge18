@@ -15,6 +15,7 @@ struct ThemeLayout {
     let homeCarousel: HomeCarouselStyle
     let challengeDisplay: ChallengeDisplayStyle
     let challenges: ChallengesStyle
+    let humorBadge: HumorBadgeStyle
 }
 
 /// Um valor para cada categoria. Sem dicionário: esquecer uma categoria vira erro de compilação.

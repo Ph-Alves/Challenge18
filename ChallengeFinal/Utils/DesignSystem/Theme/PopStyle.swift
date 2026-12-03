@@ -167,7 +167,19 @@ struct PopStyle: ThemeStyleProtocol {
         challenges: ChallengesStyle(
             filterIconSize: 67,
             cardPlaceholderSize: CGSize(width: 96, height: 85),
-            summaryPlaceholderSize: CGSize(width: 218, height: 193)))
+            summaryPlaceholderSize: CGSize(width: 218, height: 193)),
+        // Só a imagem do humor (a estrela), sem texto nem fundo.
+        humorBadge: HumorBadgeStyle(
+            showsLabel: false,
+            hasBackground: false,
+            usesHumorBackground: false,
+            imageWidth: 70,
+            minWidth: 0,
+            minHeight: 0,
+            topCornerRadius: 0,
+            bottomCornerRadius: 0,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 25, height: -29)),
+            withoutPhoto: .init(alignment: .topTrailing, offset: CGSize(width: -52, height: 30))))
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
