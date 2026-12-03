@@ -152,7 +152,7 @@ struct SummaryView: View {
     // MARK: - Foto + humor
     
     private var photoCard: some View {
-        PhotoCard(photo: photo, height: 260, placeholderSize: designSystem.style.layout.challenges.summaryPlaceholderSize)
+        PhotoCard(photo: photo, humor: humor, kind: .summary, height: 260, placeholderSize: designSystem.style.layout.challenges.summaryPlaceholderSize)
 //            .frame(width: 160)
             .overlay(alignment: humorPlacement.alignment) {
                 if let humor {
@@ -224,7 +224,8 @@ struct SummaryView: View {
 }
     
 #Preview("display com foto") {
-    SummaryView(
+    DesignSystem.shared.currentTheme = .pop
+    return SummaryView(
         style: .display,
         category: .physical,
         createdAt: "9 de outubro de 2026",
@@ -239,7 +240,8 @@ struct SummaryView: View {
 }
 
 #Preview("display sem foto") {
-    SummaryView(
+    DesignSystem.shared.currentTheme = .pop
+    return SummaryView(
         style: .display,
         category: .physical,
         createdAt: "9 de outubro de 2026",
@@ -254,7 +256,8 @@ struct SummaryView: View {
 }
 
 #Preview("activity com foto") {
-    SummaryView(
+    DesignSystem.shared.currentTheme = .pop
+    return SummaryView(
         style: .activity,
         category: .physical,
         createdAt: "9 de outubro de 2026",
@@ -269,7 +272,8 @@ struct SummaryView: View {
 }
 
 #Preview("activity sem foto") {
-    SummaryView(
+    DesignSystem.shared.currentTheme = .pop
+    return SummaryView(
         style: .activity,
         category: .physical,
         createdAt: "9 de outubro de 2026",
