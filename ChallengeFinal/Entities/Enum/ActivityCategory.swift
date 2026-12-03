@@ -6,6 +6,8 @@
 //
 
 // MARK: - Tipo de grupo
+import Foundation
+
 enum ActivityCategory: String, Codable, CaseIterable {
     case physical
     case cognitive
@@ -42,28 +44,19 @@ enum ActivityCategory: String, Codable, CaseIterable {
     
     var description: String {
         switch self {
-        case .physical:
-            return "desafios que colocam seu corpo para se mexer"
-        case .cognitive:
-            return "desafios que fazem você pensar por conta própria"
-        case .sensorial:
-            return "desafios que diminuem os estímulos do seu dia"
-        case .social:
-            return "desafios que te aproximam das pessoas"
-
+        case .physical:  String(localized: "desafios que colocam seu corpo para se mexer")
+        case .cognitive: String(localized: "desafios que fazem você pensar por conta própria")
+        case .sensorial: String(localized: "desafios que diminuem os estímulos do seu dia")
+        case .social:    String(localized: "desafios que te aproximam das pessoas")
         }
     }
 
     var text: String {
         switch self {
-        case .cognitive:
-            return "mente"
-        case .physical:
-            return "movimento"
-        case .sensorial:
-            return "sensorial"
-        case .social:
-            return "conexão"
+        case .cognitive: String(localized: "mente")
+        case .physical:  String(localized: "movimento")
+        case .sensorial: String(localized: "sensorial")
+        case .social:    String(localized: "conexão")
         }
     }
 }

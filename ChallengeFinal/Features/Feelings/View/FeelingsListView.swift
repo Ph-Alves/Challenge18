@@ -47,7 +47,7 @@ struct FeelingsListView: View {
                         .resizable()
                         .frame(width: 27, height: 27)
                     
-                    Text(humor.rawValue)
+                    Text(humor.displayName)
                         .font(designSystem.currentTheme.style.typography.subtitle1)
                         .bold()
                     

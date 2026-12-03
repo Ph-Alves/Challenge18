@@ -32,20 +32,20 @@ struct PhotoStepView: View {
         photo != nil
     }
 
-    private var captureButtonTitle: String {
+    private var captureButtonTitle: LocalizedStringKey {
         hasPhoto ? "tirar outra foto" : "tire uma foto!"
     }
 
-    private var continueButtonTitle: String {
+    private var continueButtonTitle: LocalizedStringKey {
         hasPhoto ? "continuar" : "continuar sem foto"
     }
     
-    private var title: String {
+    private var title: LocalizedStringKey {
         hasPhoto ? "ótimo take!" : "sorria! você será\n fotografado :)"
     }
     
-    private var description: String {
-        hasPhoto ? "mais um desafio, mais uma memória\n pra guardar. bora continuar?" : "fotos ajudam a recordar mais um\n desafio completo, tire a sua!"
+    private var description: LocalizedStringKey {
+        hasPhoto ? "mais um desafio, mais uma memória\n pra guardar. bora continuar?" : "fotos ajudam a recordar mais um\n desafio completo, tire a sua!"
     }
     
     private var contentSpacing: CGFloat {
