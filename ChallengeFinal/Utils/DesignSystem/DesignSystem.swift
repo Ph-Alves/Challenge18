@@ -30,6 +30,19 @@ final class DesignSystem {
     }
 }
 
+#if DEBUG
+extension DesignSystem {
+    /// Instância isolada para Previews: não altera o `shared` nem troca o ícone do app.
+    static func preview(theme: Theme) -> DesignSystem {
+        DesignSystem(currentTheme: theme, appIconWorker: PreviewAppIconWorker())
+    }
+}
+
+private struct PreviewAppIconWorker: AppIconWorkerProtocol {
+    func applyIcon(for theme: Theme) {}
+}
+#endif
+
 extension Theme {
     var style: ThemeStyleProtocol {
         switch self {

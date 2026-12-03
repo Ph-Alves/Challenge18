@@ -68,7 +68,7 @@ struct ChallengeDisplayView: View {
                 // O bloco fica ancorado embaixo, e o diálogo cobre a base da arte como no design.
                 .overlay(alignment: .bottom) {
                     VStack(spacing: 17) {
-                        ActionDialogComponent(title: "gostaria de iniciar esse desafio?", firstOptionText: "Outra opção", secondOptionText: "aceitar", firstAction: refuseAction, secondAction: acceptAction)
+                        ActionDialogComponent(activity: currentCategory, title: Text("gostaria de iniciar esse desafio?"), firstOptionText: "Outra opção", secondOptionText: "aceitar", firstAction: refuseAction, secondAction: acceptAction)
                             .padding(.horizontal, 17)
 
                         CustomButtonComponent(title: "arquivar desafio da lista", icon: "archivebox.fill",iconType: .sf, type: .tertiary, action: {
@@ -116,7 +116,7 @@ struct ChallengeDisplayView: View {
         } message: {
             Text("Sorteie um novo desafio :)")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity) // centraliza na tela toda
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

@@ -38,7 +38,7 @@ struct SettingsView: View {
             }
             .listSectionSpacing(16)
             .scrollContentBackground(.hidden)    // tira o cinza padrão da tela
-            .background(designSystem.style.colors.backgroundPrimary)
+            .background(designSystem.style.colors.background)
             .foregroundStyle(designSystem.style.colors.textPrimary)
             .navigationTitle("configurações")
             .navigationBarTitleDisplayMode(.inline)

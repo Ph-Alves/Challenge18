@@ -126,6 +126,8 @@ struct OnboardingView: View {
             .padding(.horizontal, 58)
             .padding(.vertical)
         }
+        .background(designSystem.style.colors.background.ignoresSafeArea())
+        .foregroundStyle(designSystem.style.colors.textPrimary)
     }
     
     // MARK: - Actions

@@ -48,7 +48,7 @@ struct ChallengesView: View {
         }
         .scrollDismissesKeyboard(.immediately)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(designSystem.style.colors.backgroundPrimary)
+        .background(designSystem.style.colors.background)
         .toolbarVisibility(.hidden, for: .navigationBar)
         .onAppear {
             // Recarrega sempre: um desafio pode ter sido concluído em outra aba.
@@ -174,9 +174,7 @@ struct ChallengesView: View {
                 icon: designSystem.style.icons.archivedChallengeIcon,
                 size: 20,
                 padding: 10,
-                action: { interactor.openArchived() },
-                background: designSystem.style.colors.fillPrimary,
-                
+                action: { interactor.openArchived() }
             )
         }
     }

@@ -50,3 +50,13 @@ struct CategoryFilterButton: View {
     return CategoryFilterButton(category: .cognitive, isSelected: true, action: { print("click") })
         .environment(designSystem)
 }
+
+
+
+#Preview("Tech") {
+    let designSystem = DesignSystem.shared
+    designSystem.currentTheme = .techNature
+
+    return CategoryFilterButton(category: .cognitive, isSelected: true, action: { print("click") })
+        .environment(designSystem)
+}
