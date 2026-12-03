@@ -50,6 +50,7 @@ struct SoberStyle: ThemeStyleProtocol {
         
         //específico para a tela de desafio aceito
         acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .soberTextInverse,
         
         //cores da categoria
         themeVeryPleasant: .soberVeryPleasant,
@@ -76,10 +77,10 @@ struct SoberStyle: ThemeStyleProtocol {
         emotionCardStroke: .fixed(.soberBackgroundInverse),
         
         //cores das categorias:
-        themeCognitiveColor: .soberConstantLight,
-        themeSensorialColor: .soberConstantLight,
-        themePhysicalColor: .soberConstantLight,
-        themeSocialColor: .soberConstantLight,
+        themeCognitiveColor: .soberTextPrimary,
+        themeSensorialColor: .soberTextPrimary,
+        themePhysicalColor: .soberTextPrimary,
+        themeSocialColor: .soberTextPrimary,
         
         //tela de perfil
         profileInfoBackground: .soberConstantDark,

@@ -50,6 +50,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         
         //específico para a tela de desafio aceito
         acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .techConstanceWhite,
         
         //cores da categoria
         themeVeryPleasant: .techVeryPleasant,

@@ -41,10 +41,10 @@ struct ThemeCard: View {
             }
             .frame(width: 80, height: 90)
             // Selecionado: fundo fillPrimary (escuro no claro / claro no escuro), então o texto usa a cor de fundo.
-            .foregroundStyle(isSelected ? colors.backgroundPrimary : colors.textPrimary)
-            .background(isSelected ? colors.fillPrimary : colors.backgroundPrimary)
+            .foregroundStyle(isSelected ? colors.textInverse : colors.textPrimary)
+            .background(isSelected ? colors.textInverse : colors.background)
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.strokeDefault, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.challengeCardStroke, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

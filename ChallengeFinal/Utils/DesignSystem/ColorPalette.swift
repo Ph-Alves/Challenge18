@@ -35,6 +35,7 @@ struct ColorPalette {
      
      //específico para a tela de desafio aceito
      let acceptedCardBackground: CategoryColorRule
+     let AcceptedCardText: Color
      
      //cores da categoria
     let themeVeryPleasant: Color

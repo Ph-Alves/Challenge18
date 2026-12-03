@@ -76,7 +76,7 @@ private struct HeaderCircleButton: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: iconSize, height: iconSize)
-                .foregroundStyle(designSystem.style.colors.fillConstantDark)
+                .foregroundStyle(designSystem.style.colors.iconCircleBackground)
                 .frame(width: buttonSize, height: buttonSize)
                 .contentTransition(.symbolEffect(.replace))
         }

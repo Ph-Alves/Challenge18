@@ -58,16 +58,20 @@ struct FeelingsListView: View {
                     Image(systemName: isSelected ? "chevron.up" : "chevron.down")
                 }
             }
-            .foregroundStyle(isSelected ? colors.textInverse : colors.textPrimary)
+            .foregroundStyle(isSelected ? colors.emotionCardSelectedText : colors.emotionCardText)
             .contentShape(RoundedRectangle(cornerRadius: 12))
             .buttonStyle(.plain)
             .padding(.horizontal, 24)
             .padding(.vertical, 19)
-            .background(isSelected ? colors.backgroundInverse: colors.backgroundPrimary)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(colors.resolve(isSelected ? colors.emotionCardSelectedBackground
+                                                    : colors.emotionCardBackground,
+                                         for: humor))
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(colors.backgroundInverse)
+                    .stroke(colors.resolve(colors.emotionCardStroke, for: humor))
             )
             
             if let activities, isSelected {
@@ -89,7 +93,23 @@ struct FeelingsListView: View {
     }
 }
 
-#Preview {
-    FeelingsListView(feelings: [.unpleasant: [(activity: Activity(category: .cognitive, result: nil, name: "teste", description: "", archived: false), image: nil)]], redirectAction: {_ in})
-        .environment(DesignSystem.shared)
+#if DEBUG
+private let previewFeelings: [Humor: [(activity: Activity, image: Image?)]] = [
+    .unpleasant: [(activity: Activity(category: .cognitive, result: nil, name: "teste", description: "", archived: false), image: nil)]
+]
+
+#Preview("Sober") {
+    FeelingsListView(feelings: previewFeelings, redirectAction: {_ in})
+        .environment(DesignSystem.preview(theme: .sober))
 }
+
+#Preview("Pop") {
+    FeelingsListView(feelings: previewFeelings, redirectAction: {_ in})
+        .environment(DesignSystem.preview(theme: .pop))
+}
+
+#Preview("Tech Nature") {
+    FeelingsListView(feelings: previewFeelings, redirectAction: {_ in})
+        .environment(DesignSystem.preview(theme: .techNature))
+}
+#endif

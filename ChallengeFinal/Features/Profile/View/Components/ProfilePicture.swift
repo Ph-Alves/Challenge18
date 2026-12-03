@@ -20,7 +20,7 @@ struct ProfilePicture: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(colors.fillConstantLight)
+                .fill(colors.textConstantLight)
 
             if isEditing {
                 Image(icons.cameraIcon)
@@ -39,7 +39,7 @@ struct ProfilePicture: View {
         }
         .frame(width: 98, height: 98)
         .clipShape(Circle())
-        .overlay(Circle().stroke(colors.strokeConstantDark, lineWidth: 1))
+        .overlay(Circle().stroke(colors.profileInfoStroke, lineWidth: 1))
         .animation(.easeInOut(duration: 0.2), value: isEditing)
         .accessibilityLabel(isEditing ? "trocar foto" : "foto de perfil")
     }

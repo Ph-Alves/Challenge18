@@ -44,12 +44,10 @@ struct OnboardingPageControl: View {
                 HStack(spacing: 6) {
                     ForEach(0..<numberOfPages, id: \.self) { index in
 
+                        // Todas as bolinhas têm stroke branco; a da página atual é preenchida de branco
                         Circle()
-                            .fill(
-                                currentPage == index
-                                ? designSystem.style.colors.fillPrimary
-                                : designSystem.style.colors.fillPlaceholder
-                            )
+                            .fill(currentPage == index ? designSystem.style.colors.textPrimary : designSystem.style.colors.background)
+                            .stroke(designSystem.style.colors.textPrimary, lineWidth: 1)
                             .frame(width: 8, height: 8)
                     }
                 }

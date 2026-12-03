@@ -15,9 +15,10 @@ struct ChallengesSearchBar: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .font(.title3)
-                .foregroundStyle(designSystem.style.colors.backgroundInverse)
+                .foregroundStyle(designSystem.style.colors.textPrimary)
 
-            TextField("placeholder...", text: $text)
+            TextField("Pesquise...", text: $text)
+                .foregroundStyle(designSystem.style.colors.textPrimary)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -37,8 +38,43 @@ struct ChallengesSearchBar: View {
         .frame(height: 44)
         .background(
             Capsule()
-                .fill(designSystem.style.colors.backgroundPrimary)
-                .shadow(color: designSystem.style.colors.backgroundInverse.opacity(0.12), radius: 8, y: 2)
+                .fill(designSystem.style.colors.background)
+                .shadow(color: designSystem.style.colors.textPrimary.opacity(0.12), radius: 8, y: 2)
         )
     }
 }
+#Preview("Vazio") {
+    @Previewable @State var text = ""
+    ChallengesSearchBar(text: $text)
+        .padding()
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Com texto") {
+    @Previewable @State var text = "caminhada"
+    ChallengesSearchBar(text: $text)
+        .padding()
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Sober") {
+    @Previewable @State var text = "caminhada"
+    ChallengesSearchBar(text: $text)
+        .padding()
+        .environment(DesignSystem.preview(theme: .sober))
+}
+
+#Preview("Pop") {
+    @Previewable @State var text = "caminhada"
+    ChallengesSearchBar(text: $text)
+        .padding()
+        .environment(DesignSystem.preview(theme: .pop))
+}
+
+#Preview("Tech Nature") {
+    @Previewable @State var text = "caminhada"
+    ChallengesSearchBar(text: $text)
+        .padding()
+        .environment(DesignSystem.preview(theme: .techNature))
+}
+

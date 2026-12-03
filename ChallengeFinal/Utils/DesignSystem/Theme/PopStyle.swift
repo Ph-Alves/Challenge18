@@ -57,6 +57,7 @@ struct PopStyle: ThemeStyleProtocol {
         
         //específico para a tela de desafio aceito
         acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .popConstantLight,
         
         //cores da categoria
         themeVeryPleasant: .popVeryPleasant,
@@ -73,7 +74,7 @@ struct PopStyle: ThemeStyleProtocol {
         
         //tela de sentimentos
         feelingsBoardBackground: .popConstantDark,
-        feelingsBoardStroke: .popConstantDark,
+        feelingsBoardStroke: .popConstantLight,
         feelingsBarStroke: .popConstantDark,
         feelingsChallengeCardStroke: .categoryColor,
         emotionCardBackground: .emotionColor,
@@ -139,7 +140,7 @@ struct PopStyle: ThemeStyleProtocol {
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
-        pointerAsset: "wheelArrow",
+        pointerAsset: "popWheelarrow",
         backgroundAsset: nil)
 
     // MARK: - Perfil
