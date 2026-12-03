@@ -28,7 +28,7 @@ struct ProfileNameField: View {
                         .focused(isFocused)
                         .submitLabel(.done)
                         .onSubmit(onSubmit)
-                        .foregroundStyle(colors.textPrimary)
+                        .foregroundStyle(colors.profileInfoText)
 //                        .tint(.pink)
                 } else {
                     Text(name)
@@ -43,13 +43,13 @@ struct ProfileNameField: View {
 
             if isEditing {
                 Image(systemName: "pencil")
-                    .foregroundStyle(colors.textInverse)
+                    .foregroundStyle(colors.profileInfoText)
                     .padding(.trailing, 16)
             }
         }
         .frame(maxWidth: 332)
         .frame(height: 40)
-        .background(colors.background)
+        .background(colors.profileInfoBackground)
         .clipShape(RoundedRectangle(cornerRadius: 63))
         .overlay(RoundedRectangle(cornerRadius: 63).stroke(colors.profileInfoStroke, lineWidth: 1))
     }

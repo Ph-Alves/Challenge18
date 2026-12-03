@@ -20,7 +20,7 @@ struct ProfilePicture: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(colors.textConstantLight)
+                .fill(colors.background)
 
             if isEditing {
                 Image(icons.cameraIcon)

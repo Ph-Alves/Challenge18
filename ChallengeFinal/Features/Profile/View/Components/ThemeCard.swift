@@ -41,8 +41,8 @@ struct ThemeCard: View {
             }
             .frame(width: 80, height: 90)
             // Selecionado: fundo fillPrimary (escuro no claro / claro no escuro), então o texto usa a cor de fundo.
-            .foregroundStyle(isSelected ? colors.textInverse : colors.textPrimary)
-            .background(isSelected ? colors.textInverse : colors.background)
+            .foregroundStyle(isSelected ? colors.themeProfileText : colors.textPrimary)
+            .background(isSelected ? colors.themeProfileButtonBackground : colors.themeProfileBackgroundNotSelected)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.challengeCardStroke, lineWidth: 1))
         }

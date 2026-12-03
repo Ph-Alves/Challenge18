@@ -11,6 +11,7 @@ import PhotosUI
 /// Cabeçalho do perfil só monta os componentes
 /// Recebe dados, bindings e closures (não conhece Store nem Interactor).
 struct ProfileHeaderView: View {
+    
     @Environment(DesignSystem.self) private var designSystem
 
     let name: String

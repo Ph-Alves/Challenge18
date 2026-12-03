@@ -75,7 +75,7 @@ struct PopStyle: ThemeStyleProtocol {
         //tela de sentimentos
         feelingsBoardBackground: .popConstantDark,
         feelingsBoardStroke: .popConstantLight,
-        feelingsBarStroke: .popConstantDark,
+        feelingsBarStroke: .popConstantLight,
         feelingsChallengeCardStroke: .categoryColor,
         emotionCardBackground: .emotionColor,
         emotionCardText: .popConstantDark,
