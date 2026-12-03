@@ -24,7 +24,7 @@ struct PopStyle: ThemeStyleProtocol {
         title4: .custom(titleFont, size: 18, relativeTo: .title3),
 
         subtitle1: .custom(subtitleBold,     size: 22, relativeTo: .title2),
-        subtitle2: .custom(subtitleSemiBold, size: 18, relativeTo: .title3),
+        subtitle2: .custom(subtitleSemiBold, size: 14, relativeTo: .title3),
         subtitle3: .custom(subtitleBold,     size: 14, relativeTo: .subheadline),
 
         text1: .custom(textRegular, size: 20, relativeTo: .title2),
@@ -35,31 +35,68 @@ struct PopStyle: ThemeStyleProtocol {
     // MARK: - Cores
     let colors = ColorPalette(
         
-        //Base Colors
-        backgroundPrimary: .popConstantDark,
-        backgroundInverse: .popConstantDark,
-        fillPrimary: .popConstantLight,
-        fillPlaceholder: .popConstantLight,
-        fillConstantDark: .popConstantDark,
-        fillConstantLight: .popConstantGray,
-        textPrimary: .popConstantLight,
-        textSecondary: .popConstantGray,
-        textInverse: .popConstantLight,
-        strokeDefault: .popConstantLight,
-        strokeSecondary: .popConstantGray,
-        strokeMuted: .popConstantLight,
+        //específico da home:
+        todayWeekStroke: .popConstantLight,
+        tomorrowWeekStroke: .popConstantGray,
         
-        // Emoções
-        emotionOtimo: .popVeryPleasant,
-        emotionAgradavel: .popPleasant,
-        emotionNeutro: .popNeutral,
-        emotionDesagradavel: .popUnpleasant,
-        emotionPessimo: .popVeryUnpleasant,
-
-        emotionBGFill: .soberEmotionBGFill,       // TODO
-        strokeConstantDark: .popConstantDark,
-        strokeConstantLight: .popConstantGray,
-        profileHeaderText: .popConstantLight
+        //comuns para todos:
+        textPrimary: .popConstantLight,
+        textInverse: .popConstantDark,
+        background: .popConstantDark,
+        textConstantLight: .textConstantLight,
+        
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .popConstantLight,
+        buttonPrimaryText: .popConstantDark,
+        buttonSecondaryBackground: .popConstantDark,
+        buttonSecondaryText: .popConstantLight,
+        buttonSecondaryStroke: .popConstantLight,
+        buttonTertiaryText: .popConstantLight,
+        
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .popConstantLight,
+        
+        //cores da categoria
+        themeVeryPleasant: .popVeryPleasant,
+        themePleasant: .popPleasant,
+        themeNeutral: .popNeutral,
+        themeVeryUnpleasant: .popVeryUnpleasant,
+        themeUnpleasant: .popUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .popConstantLight,
+        challengeCardStroke: .popPhysical,
+        emotionComponentBackground: .fixed(.clear), // no Pop não tem essa cor
+        archivedCardBackground: .categoryColor,
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .popConstantDark,
+        feelingsBoardStroke: .popConstantLight,
+        feelingsBarStroke: .popConstantLight,
+        feelingsChallengeCardStroke: .categoryColor,
+        emotionCardBackground: .emotionColor,
+        emotionCardText: .popConstantDark,
+        emotionCardSelectedBackground: .emotionColor,
+        emotionCardSelectedText: .popConstantDark,
+        emotionCardStroke: .emotionColor,
+        
+        //cores das categorias:
+        themeCognitiveColor: .popCognitive,
+        themeSensorialColor: .popSensorial,
+        themePhysicalColor: .popPhysical,
+        themeSocialColor: .popSocial,
+        
+        //tela de perfil
+        profileInfoBackground: .popConstantDark,
+        profileInfoText: .popConstantLight,
+        profileInfoStroke: .popConstantDark,
+        themeProfileButtonBackground: .popConstantLight,
+        themeProfileText: .popConstantDark,
+        themeProfileBackgroundNotSelected: .popConstantDark //nao precisa criar asset
     )
 
     // MARK: - Ícones
@@ -86,7 +123,7 @@ struct PopStyle: ThemeStyleProtocol {
         placeholderCheckIcon: "popCheckIconPlaceholder",
         photoPlaceholder: "popPhotoPlaceholder",
         
-        archivedChallengeIcon: "archiveIcon",
+        archivedChallengeIcon: "popArchiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
@@ -94,7 +131,7 @@ struct PopStyle: ThemeStyleProtocol {
         takePicturePlaceholder: "popPhotoPlaceholder",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         
         //tabBar
         challengeTab: .system(base: "dice", selected: "dice.fill"),
@@ -134,7 +171,7 @@ struct PopStyle: ThemeStyleProtocol {
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
-        pointerAsset: "wheelArrow",
+        pointerAsset: "popWheelarrow",
         backgroundAsset: nil)
 
     // MARK: - Perfil

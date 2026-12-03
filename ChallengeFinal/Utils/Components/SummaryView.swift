@@ -15,7 +15,7 @@ enum SummaryStyle {
 enum HumorBadgePosition {
     /// Canto superior direito, "vazando" para fora do card
     case topHumorPosition
-    /// Canto inferior direito, dentro do card (posição atual)
+    /// Canto inferior direito, dentro do card
     case bottomHumorPosition
 
     var alignment: Alignment {
@@ -135,6 +135,7 @@ struct SummaryView: View {
                 }
             )
         })
+        .background(designSystem.style.colors.background)
     }
     
     private var header: some View {
@@ -146,10 +147,12 @@ struct SummaryView: View {
             
             Text(title)
                 .font(designSystem.currentTheme.style.typography.title3)
+                .foregroundStyle(designSystem.style.colors.textPrimary)
                 .padding(.top, 16)
             
             Text(description)
                 .font(designSystem.currentTheme.style.typography.text2)
+                .foregroundStyle(designSystem.style.colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 12)
         }
@@ -163,6 +166,7 @@ struct SummaryView: View {
             ToolbarItem(placement: .principal) {
                 Text(createdAt)
                     .font(designSystem.currentTheme.style.typography.text2)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

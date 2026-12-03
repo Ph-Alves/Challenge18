@@ -21,6 +21,7 @@ struct InProgressView: View {
     let challengeSubTitle: String
     let challengeDescription: String
     let challengeIcon: String
+    let category: ActivityCategory
     let isPaused: Bool
     /// Tocou no botão de pausa: avisa o Interactor, que pausa ou retoma (alterna).
     let pauseAction: () -> Void
@@ -42,16 +43,18 @@ struct InProgressView: View {
 
     var body: some View {
         VStack(alignment: .center) {
-            ChallengeDescription(challengeIcon: challengeIcon, challengeTitle: message, challengeSubTitle: challengeSubTitle, challengeDescription: challengeDescription, spacingBetween: 36)
+            ChallengeDescription(challengeIcon: challengeIcon, challengeTitle: message, challengeSubTitle: challengeSubTitle, challengeDescription: challengeDescription, spacingBetween: 36, category: category)
 
             // "cancelar" só abre o alerta de confirmação; "encerrar" termina a atividade.
             ActionDialogComponent(
+                activity: category,
                 title: timeText,
                 titleStyle: .timer,
                 secondOptionText: "encerrar",
                 firstAction: pauseAction,   // antes: { isCancelAlertPresented = true }
                 secondAction: finishAction,
-                firstIcon: isPaused ? designSystem.style.icons.playIcon : designSystem.style.icons.pauseIcon
+                firstIcon: isPaused ? designSystem.style.icons.playIcon : designSystem.style.icons.pauseIcon,
+                firstIconType: .sf
             )
                 .padding(. top, 86)
                 .padding(.horizontal, 22)
@@ -70,5 +73,5 @@ struct InProgressView: View {
 }
 
 #Preview {
-    InProgressView(message: "...", challengeSubTitle: "...", challengeDescription: "...", challengeIcon: ActivityCategory.physical.activityFlowCard, isPaused: false, pauseAction: { }, timeText: "00:00:00", finishAction: { }, cancelAction: { }).environment(DesignSystem.shared)
+    InProgressView(message: "...", challengeSubTitle: "...", challengeDescription: "...", challengeIcon: ActivityCategory.physical.activityFlowCard, category: .physical, isPaused: false, pauseAction: { }, timeText: "00:00:00", finishAction: { }, cancelAction: { }).environment(DesignSystem.shared)
 }

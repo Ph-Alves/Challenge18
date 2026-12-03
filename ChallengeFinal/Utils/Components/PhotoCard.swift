@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Card de foto reutilizável.
 ///
-/// - Sem foto: mostra o fundo pontilhado com borda preta.
+/// - Sem foto: mostra o placeholder.
 /// - Com foto: mostra a imagem preenchendo o card, sem borda.
 
 ///

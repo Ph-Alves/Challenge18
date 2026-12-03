@@ -10,7 +10,12 @@ import SwiftUI
 struct ArchivedChallengeRow: View {
     let activity: Activity
     let onRestore: () -> Void
+    
+    
     @Environment(DesignSystem.self) private var designSystem
+    private var colors: ColorPalette { designSystem.style.colors }
+    
+    
     @State private var isRestoreAlertPresented = false
     
     var body: some View {
@@ -23,6 +28,7 @@ struct ArchivedChallengeRow: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(activity.result?.achievementTitle ?? activity.name)
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
                         .font(designSystem.style.typography.subtitle3)
                         .lineLimit(1)
 
@@ -30,9 +36,11 @@ struct ArchivedChallengeRow: View {
                         HStack(spacing: 0) {
                             Text("arquivado em: ")
                                 .font(designSystem.style.typography.text3)
+                                .foregroundStyle(designSystem.style.colors.textPrimary)
 
                             Text(date.formatted(date: .numeric, time: .omitted))
                                 .font(designSystem.style.typography.text3)
+                                .foregroundStyle(designSystem.style.colors.textPrimary)
                         }
                        
                     }
@@ -41,9 +49,13 @@ struct ArchivedChallengeRow: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 11)
+            .background(
+                RoundedRectangle(cornerRadius: 9)
+                    .fill(colors.resolve(colors.archivedCardBackground, for: activity.category))
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: 9)
-                    .stroke(.black, lineWidth: 2)
+                    .stroke(designSystem.style.colors.textPrimary, lineWidth: 2)
             )
             .accessibilityElement(children: .combine)
 
@@ -53,8 +65,7 @@ struct ArchivedChallengeRow: View {
                 padding: 10,
                 action: {
                     isRestoreAlertPresented = true
-                },
-                background: designSystem.style.colors.fillPrimary
+                }
             )
         }
         .alert("Restaurar desafio?", isPresented: $isRestoreAlertPresented) {

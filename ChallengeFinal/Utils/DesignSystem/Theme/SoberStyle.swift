@@ -25,29 +25,73 @@ struct SoberStyle: ThemeStyleProtocol {
         text4: .custom("SpecialGothic-Bold", size: 36, relativeTo: .title))
 
     
+    // MARK: - Cores
     let colors = ColorPalette(
-        backgroundPrimary: .soberBackgroundPrimary,
-        backgroundInverse: .soberBackgroundInverse,
-        fillPrimary: .soberFillPrimary,
-        fillPlaceholder: .soberFillPlaceholder,
-        fillConstantDark: .soberConstantDark,
-        fillConstantLight: .soberConstantLight,
-        textPrimary: .soberTextInverse,
-        textSecondary: .soberTextSecondary,
+        
+        //específico da home:
+        todayWeekStroke: .soberTodayWeekStroke,
+        tomorrowWeekStroke: .soberTomorrowWeekStroke,
+        
+        //comuns para todos:
+        textPrimary: .soberTextPrimary,
         textInverse: .soberTextInverse,
-        strokeDefault: .soberStrokeDefault,
-        strokeSecondary: .soberStrokeSecondary,
-        strokeMuted: .soberStrokeMuted,
-        emotionOtimo: .soberEmotionOtimo,
-        emotionAgradavel: .soberEmotionAgradavel,
-        emotionNeutro: .soberEmotionNeutro,
-        emotionDesagradavel: .soberEmotionDesagradavel,
-        emotionPessimo: .soberEmotionPessimo,
-        emotionBGFill: .soberEmotionBGFill,
-        strokeConstantDark: .soberConstantDark,
-        strokeConstantLight: .soberConstantLight,
-        profileHeaderText: .soberConstantLight
+        background: .soberBackground,
+        textConstantLight: .textConstantLight,
+        
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .soberBackgroundInverse,
+        buttonPrimaryText: .soberTextInverse,
+        buttonSecondaryBackground: .soberBackground,
+        buttonSecondaryText: .soberTextPrimary,
+        buttonSecondaryStroke: .soberTextPrimary,
+        buttonTertiaryText: .soberTextPrimary,
+        
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .soberTextInverse,
+        
+        //cores da categoria
+        themeVeryPleasant: .soberVeryPleasant,
+        themePleasant: .soberPleasant,
+        themeNeutral: .soberNeutral,
+        themeVeryUnpleasant: .soberVeryUnpleasant,
+        themeUnpleasant: .soberUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .soberBackgroundInverse,
+        challengeCardStroke: .soberBackgroundInverse,
+        emotionComponentBackground: .fixed(.soberBackgroundInverse),
+        archivedCardBackground: .fixed(.soberTextInverse),
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .soberTextInverse,
+        feelingsBoardStroke: .soberConstantDark,
+        feelingsBarStroke: .soberTextPrimary,
+        feelingsChallengeCardStroke: .fixed(.soberBackgroundInverse),
+        emotionCardBackground: .fixed(.soberTextInverse),
+        emotionCardText: .soberTextPrimary,
+        emotionCardSelectedBackground: .fixed(.soberBackgroundInverse),
+        emotionCardSelectedText: .soberTextInverse,
+        emotionCardStroke: .fixed(.soberBackgroundInverse),
+        
+        //cores das categorias:
+        themeCognitiveColor: .soberTextPrimary,
+        themeSensorialColor: .soberTextPrimary,
+        themePhysicalColor: .soberTextPrimary,
+        themeSocialColor: .soberTextPrimary,
+        
+        //tela de perfil
+        profileInfoBackground: .soberConstantDark,
+        profileInfoText: .soberConstantLight,
+        profileInfoStroke: .popConstantLight,
+        themeProfileButtonBackground: .soberBackgroundInverse,
+        themeProfileText: .soberTextInverse,
+        themeProfileBackgroundNotSelected: .soberBackground //nao precisa criar asset
     )
+
         
     
     let icons = IconsSet(
@@ -77,7 +121,7 @@ struct SoberStyle: ThemeStyleProtocol {
         takePicturePlaceholder: "camera",
         cameraIcon: "cameraIcon",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
 

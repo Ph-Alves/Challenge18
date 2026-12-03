@@ -163,11 +163,11 @@ struct HumorWheel: View {
     /// Cor de cada fatia: a cor do humor no tema ativo (não muda com a seleção).
     private func color(for humor: Humor) -> Color {
         switch humor {
-        case .veryUnpleasant: return colors.emotionPessimo
-        case .unpleasant: return colors.emotionDesagradavel
-        case .neutral: return colors.emotionNeutro
-        case .pleasant: return colors.emotionAgradavel
-        case .veryPleasant: return colors.emotionOtimo
+        case .veryUnpleasant: return colors.themeVeryUnpleasant
+        case .unpleasant: return colors.themeUnpleasant
+        case .neutral: return colors.themeNeutral
+        case .pleasant: return colors.themePleasant
+        case .veryPleasant: return colors.themeVeryPleasant
         }
     }
 

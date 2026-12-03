@@ -39,7 +39,8 @@ var body: some View {
             .padding(.horizontal, 32)
             .padding(.bottom, 32)
         }
-        .background(designSystem.style.colors.backgroundPrimary)
+        .background(designSystem.style.colors.background)
+        .foregroundStyle(designSystem.style.colors.textPrimary)
         .navigationTitle("desafios arquivados")
         .navigationBarTitleDisplayMode(.inline)  
         .toolbar {

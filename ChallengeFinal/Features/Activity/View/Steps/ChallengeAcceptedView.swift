@@ -19,6 +19,7 @@ struct ChallengeAcceptedView: View {
     let challengeSubTitle: String
     let challengeDescription: String
     let challengeIcon: String
+    let category: ActivityCategory
 
     // MARK: - Ações (closures)
     /// "iniciar": segue para o step `.inProgress`.
@@ -31,17 +32,18 @@ struct ChallengeAcceptedView: View {
         VStack(alignment: .center) {
 
             // Título, subtítulo e descrição do desafio aceito
-            ChallengeDescription(challengeIcon: challengeIcon, challengeTitle: challengeTitle, challengeSubTitle: challengeSubTitle, challengeDescription: challengeDescription)
+            ChallengeDescription(challengeIcon: challengeIcon, challengeTitle: challengeTitle, challengeSubTitle: challengeSubTitle, challengeDescription: challengeDescription, category: category)
                 .padding(.bottom, 39)
             
             CustomButtonComponent(title: "iniciar", icon: nil, action: startAction)
                 .padding(.horizontal, 113)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        
     }
 }
 
 #Preview {
-    ChallengeAcceptedView(challengeTitle: "você consegue :)", challengeSubTitle: "menos distração, mais foco", challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.", challengeIcon: ActivityCategory.physical.activityFlowCard, startAction: {}, cancelAction: {})
+    ChallengeAcceptedView(challengeTitle: "você consegue :)", challengeSubTitle: "menos distração, mais foco", challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.", challengeIcon: ActivityCategory.physical.activityFlowCard, category: .physical, startAction: {}, cancelAction: {})
         .environment(DesignSystem.shared)
 }

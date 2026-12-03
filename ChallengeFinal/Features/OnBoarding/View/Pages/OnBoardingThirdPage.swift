@@ -10,6 +10,7 @@ import SwiftUI
 
 // 3ª página: mostra as 4 categorias. Os ícones usam o efeito "hero"
 // para virar o círculo da 4ª página.
+
 struct OnBoardingThirdPage: View {
     @Environment(DesignSystem.self) private var designSystem
     @State var showBottomText = false
@@ -32,9 +33,6 @@ struct OnBoardingThirdPage: View {
                                 .resizable()
                                 .scaledToFit()
                                 .hero(category, in: namespace)
-
-                                
-                            
                         }
                     }
                    

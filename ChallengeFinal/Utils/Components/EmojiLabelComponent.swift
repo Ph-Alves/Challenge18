@@ -16,7 +16,7 @@ struct EmojiLabelComponent: View {
     
     var body: some View {
         VStack(spacing: 6) {
-            Image(humor.baseIcon)
+            Image(designSystem.style.icons.feelingIcons[humor]?.base ?? "")
                 .resizable()
                 .scaledToFit()
                 .frame(width: highlighted ? 63: 81)
@@ -33,21 +33,42 @@ struct EmojiLabelComponent: View {
         .frame(minWidth: 94)
         .background {
             RoundedRectangle(cornerRadius: 12)
-                .fill(highlighted ? designSystem.style.colors.backgroundPrimary : Color.clear)
+                .fill(highlighted ? designSystem.style.colors.background : Color.clear)
         }
         .overlay {
             RoundedRectangle(cornerRadius: 8)
                 .stroke(
-                    highlighted ? designSystem.style.colors.strokeDefault : Color.clear,
+                    highlighted ? designSystem.style.colors.background : Color.clear,
                     lineWidth: 1.5
                 )
         }
     }
 }
 
-#Preview {
-    EmojiLabelComponent(humor: .pleasant, highlighted: true)    .environment(DesignSystem.shared)
+#Preview("Sober") {
+    EmojiLabelPreview(theme: .sober)
+}
 
-    EmojiLabelComponent(humor: .veryUnpleasant, highlighted: false)    .environment(DesignSystem.shared)
+#Preview("Pop") {
+    EmojiLabelPreview(theme: .pop)
+}
 
+#Preview("Tech Nature") {
+    EmojiLabelPreview(theme: .techNature)
+}
+
+/// Mostra o componente nos estados normal e destacado para o tema informado.
+private struct EmojiLabelPreview: View {
+    let theme: Theme
+
+    var body: some View {
+        // Cada preview usa sua própria instância, sem mutar estado observado durante o body.
+        HStack {
+            EmojiLabelComponent(humor: .pleasant, highlighted: false)
+            EmojiLabelComponent(humor: .pleasant, highlighted: true)
+            EmojiLabelComponent(humor: .veryUnpleasant, highlighted: false)
+        }
+        .padding()
+        .environment(DesignSystem.preview(theme: theme))
+    }
 }

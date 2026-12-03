@@ -43,12 +43,12 @@ struct StreakProfileCard: View {
             }
             .frame(maxWidth: 167)
         }
-        .foregroundStyle(colors.profileHeaderText)
+        .foregroundStyle(colors.profileInfoText)
         .padding(.vertical, 12)
         .frame(maxWidth: 333, minHeight: 91)
-        .background(colors.fillConstantDark)
+        .background(colors.profileInfoBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.fillConstantLight, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.profileInfoStroke, lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }
