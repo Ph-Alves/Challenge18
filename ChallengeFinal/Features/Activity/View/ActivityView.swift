@@ -198,8 +198,14 @@ struct ActivityView: View {
                     challengeTitle: title,
                     challengeSubTitle: subtitle,
                     challengeDescription: description, challengeIcon: currentCategory.activityFlowCard,
-                    startAction: { interactor.startActivity() },
-                    cancelAction: { interactor.reroll(for: currentCategory) }
+                    startAction: {
+                        interactor.startActivity()
+                        // Guarda o cronômetro (com os textos) para voltar a ele se o app for fechado.
+                        interactor.cacheRunningTimer(title: title, subtitle: subtitle, description: description)
+                    },
+                    cancelAction: { interactor.reroll(for: currentCategory)
+                    
+                    }
                 )
             }
         }
