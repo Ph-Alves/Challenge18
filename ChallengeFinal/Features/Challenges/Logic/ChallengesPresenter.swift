@@ -109,7 +109,7 @@ final class ChallengesPresenter: ChallengesPresenterProtocol {
     /// Permissão negada: a câmera não abre e mostramos o alerta (dentro do resumo, que continua aberto).
     func presentPermissionDenied() {
         store?.displayCamera(isPresented: false)
-        store?.displayError("para tirar sua foto, libere o acesso à câmera nos ajustes. você também pode importar da galeria.")
+        store?.displayError(String(localized: "para tirar sua foto, libere o acesso à câmera nos ajustes. você também pode importar da galeria."))
     }
  
     /// Atualiza o ícone do botão de flash na câmera.
@@ -123,19 +123,19 @@ final class ChallengesPresenter: ChallengesPresenterProtocol {
  
         switch error {
         case CameraError.deviceUnavailable:
-            message = "não encontramos uma câmera neste aparelho. você pode importar da galeria."
+            message = String(localized: "não encontramos uma câmera neste aparelho. você pode importar da galeria.")
         case CameraError.captureInProgress:
             // Toque duplo no disparo: não é um problema para o usuário, só ignoramos.
             return
         case CameraError.sessionNotRunning,
              CameraError.configurationFailed:
-            message = "a câmera não está pronta. feche e tente de novo."
+            message = String(localized: "a câmera não está pronta. feche e tente de novo.")
         case CameraError.captureFailed:
-            message = "não foi possível tirar a foto. tente de novo."
+            message = String(localized: "não foi possível tirar a foto. tente de novo.")
         case PhotoLibraryError.loadFailed:
-            message = "não foi possível carregar a foto da galeria. tente outra."
+            message = String(localized: "não foi possível carregar a foto da galeria. tente outra.")
         default:
-            message = "algo deu errado. tente de novo."
+            message = String(localized: "algo deu errado. tente de novo.")
         }
  
         store?.displayError(message)

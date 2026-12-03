@@ -17,11 +17,11 @@ enum TitleStyle {
 struct ActionDialogComponent: View {
     @Environment(DesignSystem.self) private var designSystem
 
-    var title: String
+    var title: LocalizedStringKey
     var titleStyle: TitleStyle = .large
 
-    var firstOptionText: String?
-    var secondOptionText: String?
+    var firstOptionText: LocalizedStringKey?
+    var secondOptionText: LocalizedStringKey?
     
     var firstAction: () -> Void
     var secondAction: () -> Void

@@ -46,7 +46,7 @@ struct InProgressView: View {
 
             // "cancelar" só abre o alerta de confirmação; "encerrar" termina a atividade.
             ActionDialogComponent(
-                title: timeText,
+                title: "\(timeText)",
                 titleStyle: .timer,
                 secondOptionText: "encerrar",
                 firstAction: pauseAction,   // antes: { isCancelAlertPresented = true }

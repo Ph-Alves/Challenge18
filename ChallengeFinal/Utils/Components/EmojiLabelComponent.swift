@@ -21,7 +21,7 @@ struct EmojiLabelComponent: View {
                 .scaledToFit()
                 .frame(width: highlighted ? 63: 81)
             
-            Text(humor.rawValue)
+            Text(humor.displayName)
                 .foregroundStyle(designSystem.style.colors.textPrimary)
                 .font(highlighted ? designSystem.style.typography.text3 : designSystem.style.typography.subtitle2)
                 .fontWeight(.semibold)

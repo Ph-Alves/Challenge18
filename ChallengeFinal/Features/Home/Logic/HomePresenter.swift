@@ -30,7 +30,7 @@ final class HomePresenter: HomePresenterProtocol {
     // Formatador de data (para caso precisemos de valores de data futuros)
     private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Locale.autoupdatingCurrent
         return formatter
     }()
     

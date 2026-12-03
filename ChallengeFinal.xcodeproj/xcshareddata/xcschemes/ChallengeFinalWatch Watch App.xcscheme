@@ -31,6 +31,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "000000000000000100000000"
                BuildableName = "ChallengeFinal.app"
+               BlueprintName = "ChallengeFinal"
                ReferencedContainer = "container:ChallengeFinal.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>

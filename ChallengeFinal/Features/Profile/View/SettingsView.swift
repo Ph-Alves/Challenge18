@@ -53,8 +53,8 @@ struct SettingsView: View {
     // MARK: - Card (Section nativa)
 
     /// Uma Section = um card: linha de texto + divisor automático + linha do toggle.
-    private func settingsSection(title: String, description: String,
-                                 toggleLabel: String, isOn: Binding<Bool>) -> some View {
+    private func settingsSection(title: LocalizedStringKey, description: LocalizedStringKey,
+                                 toggleLabel: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
                 Text(title)

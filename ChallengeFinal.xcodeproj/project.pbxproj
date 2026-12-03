@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4BA443A830C1989F00996CDD /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BA443A730C1989F00996CDD /* Localizable.xcstrings */; };
 		4BC1A00E308BDD4B009D777C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4BC1A00D308BDD4B009D777C /* WidgetKit.framework */; };
 		4BC1A010308BDD4B009D777C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4BC1A00F308BDD4B009D777C /* SwiftUI.framework */; };
 		4BC1A021308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4BC1A00B308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -68,7 +67,6 @@
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* ChallengeFinal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChallengeFinal.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4BA443A730C1989F00996CDD /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		4BC1A00B308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ChallengeFinalWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4BC1A00D308BDD4B009D777C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		4BC1A00F308BDD4B009D777C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -182,7 +180,6 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				4BA443A730C1989F00996CDD /* Localizable.xcstrings */,
 				4BC1A027308BDE8D009D777C /* ChallengeFinalWidgetExtension.entitlements */,
 				000000000000000000000010 /* ChallengeFinal */,
 				CE4B99F23082939E0098516A /* ChallengeFinalTests */,
@@ -355,6 +352,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
@@ -376,7 +374,6 @@
 		000000000000000140000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				4BA443A830C1989F00996CDD /* Localizable.xcstrings in Resources */,
 			);
 		};
 		4BC1A009308BDD4B009D777C /* Resources */ = {
