@@ -32,6 +32,10 @@ enum Humor: String, Codable, CaseIterable { //CaseIterable: a roleta monta as op
 }
 
 extension Humor {
+    /// Humor que a roleta mostra ao abrir, antes de qualquer swipe.
+    /// A Store (o que aparece na tela) e o Interactor (de onde o swipe parte) usam o mesmo ponto de partida.
+    static let initial: Humor = .veryPleasant
+
     func moved(by offset: Int) -> Humor {
         let all = Humor.allCases
         let index = all.firstIndex(of: self) ?? 0
