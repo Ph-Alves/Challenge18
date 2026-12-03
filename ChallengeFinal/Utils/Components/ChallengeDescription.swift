@@ -78,18 +78,24 @@ struct ChallengeDescription: View {
 }
 
 // O tema precisa ser definido antes de montar a view: o `activityFlowCard` lê o tema na hora.
+@MainActor
+private func descriptionPreview(theme: Theme, category: ActivityCategory) -> some View {
+    DesignSystem.shared.currentTheme = theme
+    return ChallengeDescription(
+        challengeIcon: category.activityFlowCard,
+        challengeTitle: "faça o seu cárdio",
+        challengeSubTitle: "Menos distracao, mais foco",
+        challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.",
+        category: category)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(DesignSystem.shared.style.colors.background)
+    .environment(DesignSystem.shared)
+}
+
 #Preview("Pop") {
-    DesignSystem.shared.currentTheme = .pop
-    return ChallengeDescription(challengeIcon: ActivityCategory.sensorial.activityFlowCard, challengeTitle: "faça o seu cárdio", challengeSubTitle: "Menos distracao, mais foco", challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.")
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(DesignSystem.shared.style.colors.backgroundPrimary)
-        .environment(DesignSystem.shared)
+    descriptionPreview(theme: .pop, category: .sensorial)
 }
 
 #Preview("Tech Nature") {
-    DesignSystem.shared.currentTheme = .techNature
-    return ChallengeDescription(challengeIcon: ActivityCategory.social.activityFlowCard, challengeTitle: "faça o seu cárdio", challengeSubTitle: "Menos distracao, mais foco", challengeDescription: "sem redes sociais, seu cardio vira um momento para cuidar do corpo e desacelerar a mente.")
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(DesignSystem.shared.style.colors.backgroundPrimary)
-        .environment(DesignSystem.shared)
+    descriptionPreview(theme: .techNature, category: .social)
 }
