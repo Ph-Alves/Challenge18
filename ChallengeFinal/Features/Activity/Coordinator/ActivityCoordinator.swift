@@ -26,9 +26,9 @@ enum ActivityStep: Codable {
     var exitMessage: String? {
         switch self {
         case .challenge:
-            "Ao sair, o desafio voltará para a lista para ser sorteado novamente em outro momento."
+            String(localized: "Ao sair, o desafio voltará para a lista para ser sorteado novamente em outro momento.")
         case .mood:
-            "Seu progresso será salvo. Acesse em \"Desafios\" para refletir sobre ele quando quiser."
+            String(localized: "Seu progresso será salvo. Acesse em \"Desafios\" para refletir sobre ele quando quiser.")
         case .draw, .inProgress, .photo, .summary:
             nil
         }

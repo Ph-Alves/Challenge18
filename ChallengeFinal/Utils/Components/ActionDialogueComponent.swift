@@ -18,11 +18,13 @@ struct ActionDialogComponent: View {
     @Environment(DesignSystem.self) private var designSystem
     let activity: ActivityCategory
 
-    var title: String
+    /// `Text` (e não `LocalizedStringKey`) para quem chama decidir se traduz:
+    /// `Text("literal")` é traduzido; `Text(variável)`, como o cronômetro, é mostrado como está.
+    var title: Text
     var titleStyle: TitleStyle = .large
 
-    var firstOptionText: String?
-    var secondOptionText: String?
+    var firstOptionText: LocalizedStringKey?
+    var secondOptionText: LocalizedStringKey?
     
     var firstAction: () -> Void
     var secondAction: () -> Void
@@ -33,7 +35,7 @@ struct ActionDialogComponent: View {
     
     var body: some View {
         VStack(spacing: 22) {
-            Text(title)
+            title
                 .foregroundStyle(designSystem.style.colors.textPrimary)
                 .font(titleStyle == .large ? designSystem.style.typography.title3 : designSystem.style.typography.text4.bold())
                     .multilineTextAlignment(.center)
@@ -89,7 +91,7 @@ struct ActionDialogComponent: View {
 
         ActionDialogComponent(
             activity: .physical,
-            title: "gostaria de iniciar esse desafio?",
+            title: Text("gostaria de iniciar esse desafio?"),
             firstOptionText: "outro desafio",
             secondOptionText: "aceitar",
             firstAction: {

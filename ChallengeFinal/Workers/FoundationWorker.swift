@@ -354,7 +354,7 @@ final class FoundationWorker: FoundationWorkerProtocol {
         } catch {
             return Achievement(
                 title: name.fitted(to: TitleLimit.achievement),
-                description: "você completou \(name) em \(duration)"
+                description: String(localized: "você completou \(name) em \(duration)")
             )
         }
     }
@@ -474,10 +474,10 @@ final class FoundationWorker: FoundationWorkerProtocol {
         let minutes = (total % 3600) / 60
 
         switch (hours, minutes) {
-        case (0, 0): return "\(total) s"
-        case (0, _): return "\(minutes) min"
-        case (_, 0): return "\(hours)h"
-        default: return "\(hours)h \(minutes) min"
+        case (0, 0): return String(localized: "\(total) s")
+        case (0, _): return String(localized: "\(minutes) min")
+        case (_, 0): return String(localized: "\(hours)h")
+        default: return String(localized: "\(hours)h \(minutes) min")
         }
     }
 
@@ -526,10 +526,10 @@ final class FoundationWorker: FoundationWorkerProtocol {
         if let engineError = error as? EngineError {
             switch engineError {
             case .modelUnavailable:
-                return
-                    "Não foi possível gerar um desafio agora. Verifique se a Apple Intelligence está ativada em Ajustes."
+                return String(localized:
+                    "Não foi possível gerar um desafio agora. Verifique se a Apple Intelligence está ativada em Ajustes.")
             case .incompleteResponse:
-                return "O desafio veio incompleto. Tente novamente."
+                return String(localized: "O desafio veio incompleto. Tente novamente.")
             }
         }
 
@@ -541,21 +541,21 @@ final class FoundationWorker: FoundationWorkerProtocol {
             {
                 switch modelError {
                 case .contextSizeExceeded:
-                    return "A conversa ficou grande demais. Tente novamente."
+                    return String(localized: "A conversa ficou grande demais. Tente novamente.")
                 case .guardrailViolation:
-                    return
-                        "Não foi possível criar esse desafio por motivos de segurança. Tente novamente."
+                    return String(localized:
+                        "Não foi possível criar esse desafio por motivos de segurança. Tente novamente.")
                 case .unsupportedLanguageOrLocale:
-                    return
-                        "O idioma atual não é compatível com o modelo neste aparelho."
+                    return String(localized:
+                        "O idioma atual não é compatível com o modelo neste aparelho.")
                 case .rateLimited:
-                    return
-                        "Muitos pedidos em pouco tempo. Aguarde um instante e tente de novo."
+                    return String(localized:
+                        "Muitos pedidos em pouco tempo. Aguarde um instante e tente de novo.")
                 case .refusal:
-                    return
-                        "O modelo não conseguiu criar um desafio. Tente novamente."
+                    return String(localized:
+                        "O modelo não conseguiu criar um desafio. Tente novamente.")
                 default:
-                    return "Não foi possível gerar o desafio agora."
+                    return String(localized: "Não foi possível gerar o desafio agora.")
                 }
             }
 
@@ -564,10 +564,10 @@ final class FoundationWorker: FoundationWorkerProtocol {
             {
                 switch systemError {
                 case .assetsUnavailable:
-                    return
-                        "O modelo ainda está sendo preparado neste aparelho, ou a Apple Intelligence está desativada. Verifique os Ajustes e tente novamente."
+                    return String(localized:
+                        "O modelo ainda está sendo preparado neste aparelho, ou a Apple Intelligence está desativada. Verifique os Ajustes e tente novamente.")
                 @unknown default:
-                    return "Não foi possível gerar o desafio agora."
+                    return String(localized: "Não foi possível gerar o desafio agora.")
                 }
             }
         #endif
@@ -577,36 +577,36 @@ final class FoundationWorker: FoundationWorkerProtocol {
         {
             switch generationError {
             case .exceededContextWindowSize:
-                return "A conversa ficou grande demais. Tente novamente."
+                return String(localized: "A conversa ficou grande demais. Tente novamente.")
             case .guardrailViolation:
-                return
-                    "Não foi possível criar esse desafio por motivos de segurança. Tente novamente."
+                return String(localized:
+                    "Não foi possível criar esse desafio por motivos de segurança. Tente novamente.")
             case .unsupportedLanguageOrLocale:
-                return
-                    "O idioma atual não é compatível com o modelo neste aparelho."
+                return String(localized:
+                    "O idioma atual não é compatível com o modelo neste aparelho.")
             case .rateLimited:
-                return
-                    "Muitos pedidos em pouco tempo. Aguarde um instante e tente de novo."
+                return String(localized:
+                    "Muitos pedidos em pouco tempo. Aguarde um instante e tente de novo.")
             case .refusal:
-                return
-                    "O modelo não conseguiu criar um desafio. Tente novamente."
+                return String(localized:
+                    "O modelo não conseguiu criar um desafio. Tente novamente.")
             case .assetsUnavailable:
-                return
-                    "O modelo ainda está sendo preparado neste aparelho. Tente novamente em breve."
+                return String(
+                    localized:  "O modelo ainda está sendo preparado neste aparelho. Tente novamente em breve.")
             case .decodingFailure, .unsupportedGuide:
-                return
-                    "O desafio veio em um formato inesperado. Tente novamente."
+                return String(localized:
+                    "O desafio veio em um formato inesperado. Tente novamente.")
             default:
-                return "Não foi possível gerar o desafio agora."
+                return String(localized: "Não foi possível gerar o desafio agora.")
             }
         }
 
         if error.localizedDescription.localizedCaseInsensitiveContains("asset")
         {
-            return
-                "O modelo do aparelho não está disponível agora. Verifique se a Apple Intelligence está ativada, se o aparelho não está no Modo de Pouca Energia, e tente de novo."
+            return String(localized:
+                "O modelo do aparelho não está disponível agora. Verifique se a Apple Intelligence está ativada, se o aparelho não está no Modo de Pouca Energia, e tente de novo.")
         }
 
-        return "Não foi possível gerar o desafio agora."
+        return String(localized: "Não foi possível gerar o desafio agora.")
     }
 }

@@ -101,7 +101,7 @@ final class ActivityPresenter: ActivityPresenterProtocol {
     func presentPermissionDenied() {
         store?.displayCamera(isPresented: false)
         store?.displayPermissionAlert(
-            "Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria ou continuar sem foto."
+            String(localized: "Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria ou continuar sem foto.")
         )
     }
 
@@ -113,7 +113,7 @@ final class ActivityPresenter: ActivityPresenterProtocol {
         guard let uiImage = UIImage(data: data) else {
             // Os bytes não formam uma imagem válida.
             store?.displayCamera(isPresented: false)
-            store?.displayError("Não foi possível carregar a foto. Tente novamente.")
+            store?.displayError(String(localized: "Não foi possível carregar a foto. Tente novamente."))
             return
         }
         store?.displayPhoto(Image(uiImage: uiImage))
@@ -133,22 +133,22 @@ final class ActivityPresenter: ActivityPresenterProtocol {
 
         switch error {
         case CameraError.deviceUnavailable:
-            message = "Não encontramos uma câmera neste aparelho. Você pode importar da galeria."
+            message = String(localized: "Não encontramos uma câmera neste aparelho. Você pode importar da galeria.")
         case CameraError.captureInProgress:
             // Toque duplo no disparo: não é um problema para o usuário, só ignoramos.
             return
         case CameraError.sessionNotRunning,
              CameraError.configurationFailed:
-            message = "A câmera não está pronta. Feche e tente novamente."
+            message = String(localized: "A câmera não está pronta. Feche e tente novamente.")
         case CameraError.captureFailed:
-            message = "Não foi possível tirar a foto. Tente novamente."
+            message = String(localized: "Não foi possível tirar a foto. Tente novamente.")
         case PhotoLibraryError.loadFailed:
-            message = "Não foi possível carregar a foto da galeria. Tente outra."
+            message = String(localized: "Não foi possível carregar a foto da galeria. Tente outra.")
         case ShareError.renderFailed,
                      ShareError.encodingFailed:
-                    message = "Não foi possível preparar a imagem para compartilhar. Tente novamente."
+                    message = String(localized: "Não foi possível preparar a imagem para compartilhar. Tente novamente.")
         default:
-            message = "Algo deu errado. Tente novamente."
+            message = String(localized: "Algo deu errado. Tente novamente.")
         }
 
         store?.displayError(message)
@@ -286,7 +286,7 @@ final class ActivityPresenter: ActivityPresenterProtocol {
     /// Nome da atividade ou um texto padrão se a atividade não tiver nome.
     private static func title(for result: ActivityResult) -> String {
         let name = result.activity?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return name.isEmpty ? "desafio concluído" : name
+        return name.isEmpty ? String(localized: "desafio concluído") : name
     }
 
     /// Descrição da atividade (vazia se não houver).

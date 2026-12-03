@@ -125,7 +125,7 @@ struct MoodStepView: View {
                 .scaledToFit()
                 .frame(width: 64, height: 64)
             
-            Text(humor.rawValue.lowercased())
+            Text(humor.displayName.lowercased())
                 .font(typography.subtitle2.bold())
                 .foregroundStyle(colors.textPrimary)
         }

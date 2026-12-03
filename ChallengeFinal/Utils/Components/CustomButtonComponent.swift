@@ -22,7 +22,7 @@ enum IconType {
 struct CustomButtonComponent: View {
     @Environment(DesignSystem.self) private var designSystem
 
-    let title: String?
+    let title: LocalizedStringKey?
     let icon: String?
     var iconType: IconType = .asset
     var type: CustomButtonType = .primary

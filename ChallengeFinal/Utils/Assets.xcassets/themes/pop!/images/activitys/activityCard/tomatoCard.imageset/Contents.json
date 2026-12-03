@@ -1,7 +1,11 @@
 {
   "images" : [
     {
+<<<<<<< HEAD
       "filename" : "Category=Conexões.png",
+=======
+      "filename" : "Category=Conexões 5.png",
+>>>>>>> 413edc29e29e582e977bd51a222c22b64aad22f2
       "idiom" : "universal"
     },
     {
@@ -21,7 +25,11 @@
           "value" : "dark"
         }
       ],
+<<<<<<< HEAD
       "filename" : "Category=Conexões 2.png",
+=======
+      "filename" : "Category=Conexões 1.png",
+>>>>>>> 413edc29e29e582e977bd51a222c22b64aad22f2
       "idiom" : "universal"
     }
   ],

@@ -101,14 +101,14 @@ final class FeelingsPresenter: FeelingsPresenterProtocol {
     /// Permissão negada: a câmera não abre e mostramos o alerta.
     func presentPermissionDenied() {
         store?.presentCamera(isPresented: false)
-        store?.presentError("Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria.")
+        store?.presentError(String(localized: "Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria."))
     }
     
     /// A foto da atividade foi trocada: mostra a nova e fecha a câmera.
     func presentPhotoUpdated(_ data: Data) {
         guard let photo = image(from: data) else {
             store?.presentCamera(isPresented: false)
-            store?.presentError("Não foi possível carregar a foto. Tente novamente.")
+            store?.presentError(String(localized: "Não foi possível carregar a foto. Tente novamente."))
             return
         }
         store?.presentPhoto(photo)
@@ -127,22 +127,22 @@ final class FeelingsPresenter: FeelingsPresenterProtocol {
         
         switch error {
         case CameraError.deviceUnavailable:
-            message = "Não encontramos uma câmera neste aparelho. Você pode importar da galeria."
+            message = String(localized: "Não encontramos uma câmera neste aparelho. Você pode importar da galeria.")
         case CameraError.captureInProgress:
             // Toque duplo no disparo: não é um problema para o usuário, só ignoramos.
             return
         case CameraError.sessionNotRunning,
              CameraError.configurationFailed:
-            message = "A câmera não está pronta. Feche e tente novamente."
+            message = String(localized: "A câmera não está pronta. Feche e tente novamente.")
         case CameraError.captureFailed:
-            message = "Não foi possível tirar a foto. Tente novamente."
+            message = String(localized: "Não foi possível tirar a foto. Tente novamente.")
         case PhotoLibraryError.loadFailed:
-            message = "Não foi possível carregar a foto da galeria. Tente outra."
+            message = String(localized: "Não foi possível carregar a foto da galeria. Tente outra.")
         case ShareError.renderFailed,
              ShareError.encodingFailed:
-            message = "Não foi possível preparar a imagem para compartilhar. Tente novamente."
+            message = String(localized: "Não foi possível preparar a imagem para compartilhar. Tente novamente.")
         default:
-            message = "Algo deu errado. Tente novamente."
+            message = String(localized: "Algo deu errado. Tente novamente.")
         }
         
         store?.presentError(message)
@@ -170,7 +170,7 @@ final class FeelingsPresenter: FeelingsPresenterProtocol {
         
         // Uma imagem por estilo da sheet de compartilhar: a View escolhe pelo toque.
         let images = ShareImageRenderer.renderAllStyles(
-            title: name.isEmpty ? "desafio concluído" : name,
+            title: name.isEmpty ? String(localized: "desafio concluído") : name,
             description: activity.activityDescription.trimmingCharacters(in: .whitespacesAndNewlines),
             photo: photo,
             icon: activity.category.defaultClosed
