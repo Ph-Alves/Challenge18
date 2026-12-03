@@ -43,9 +43,11 @@ struct FeelingsListView: View {
                 isSelected.toggle()
             } label: {
                 HStack {
-                    Image(isSelected ? humor.whiteIcon : humor.icon)
-                        .resizable()
-                        .frame(width: 27, height: 27)
+                    if let icon = isSelected ? humor.listSelectedIcon : humor.listIcon {
+                        Image(icon)
+                            .resizable()
+                            .frame(width: 27, height: 27)
+                    }
                     
                     Text(humor.rawValue)
                         .font(designSystem.currentTheme.style.typography.subtitle1)

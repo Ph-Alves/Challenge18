@@ -9,7 +9,7 @@ import Foundation
 
 struct IconsSet {
     let activityIcons: [ActivityCategory: (homeCarousel: String, defaultClosed: String, defaultOpen: String, activityFlowCard: String)]
-    let feelingIcons: [Humor: (base: String, humor: String, card: String, white: String)]
+    let feelingIcons: [Humor: (base: String, humor: String, card: String, white: String, list: String?, listSelected: String?)]
     let placeholderCheckIcon: String // foi
     let photoPlaceholder: String //foi
     let archivedChallengeIcon: String  //foi//foi
