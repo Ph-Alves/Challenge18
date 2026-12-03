@@ -17,8 +17,7 @@ struct RegisteredActivityCard: View {
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             VStack(alignment: .leading, spacing: 12) {
-                PhotoCard(photo: photo, height: 120, cornerRadius: 16, placeholderSize: designSystem.style.layout.challenges.cardPlaceholderSize)
-                    .padding(.top, 10)
+                PhotoCard(photo: photo, humor: humor, height: 120, cornerRadius: 16, placeholderSize: designSystem.style.layout.challenges.cardPlaceholderSize)
 
                 Text(title)
                     .truncationMode(.tail)
@@ -40,7 +39,7 @@ struct RegisteredActivityCard: View {
             )
 
             if let humor {
-                HumorIconBadge( humor: humor, size: 33).offset(x: 14, y: 12)
+                HumorIconBadge( humor: humor, size: 52).offset(x: 22, y: 28)
             }
         }
     }

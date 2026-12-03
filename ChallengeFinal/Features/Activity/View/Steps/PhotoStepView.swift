@@ -116,7 +116,7 @@ struct PhotoStepView: View {
     private var content: some View {
         VStack(spacing: 0) {
             if hasPhoto {
-                PhotoCard(photo: photo, height: 282)
+                PhotoCard(photo: photo, humor: nil, height: 282)
                     .padding(.horizontal, 48)
                     .padding(.top, 62)
                     .padding(.bottom, 45)

@@ -151,7 +151,8 @@ struct TechNatureStyle: ThemeStyleProtocol {
         challenges: ChallengesStyle(
             filterIconSize: 63,
             cardPlaceholderSize: nil,
-            summaryPlaceholderSize: CGSize(width: 182, height: 190)),
+            summaryPlaceholderSize: CGSize(width: 182, height: 190),
+            summaryPhotoStrokeWidth: 0),
         // Selo em arco 107x111 (altura flexível).
         humorBadge: HumorBadgeStyle(
             showsLabel: true,
