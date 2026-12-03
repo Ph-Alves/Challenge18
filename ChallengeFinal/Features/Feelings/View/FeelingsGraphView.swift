@@ -60,7 +60,7 @@ struct FeelingsGraphView: View {
                                     .frame(height: height)
                                 
                                 Capsule()
-                                    .stroke(designSystem.currentTheme.style.colors.backgroundInverse, lineWidth: 2)
+                                    .stroke(designSystem.currentTheme.style.colors.feelingsBarStroke, lineWidth: 2)
                             }
                             .frame(width: 48, height: barHeight)
                             
@@ -82,9 +82,9 @@ struct FeelingsGraphView: View {
                 Spacer()
             }
             .frame(maxWidth: .infinity)
-//            .frame(minHeight: 560)
-            .background(RoundedRectangle(cornerRadius: 28).fill(.background))
-            .overlay(RoundedRectangle(cornerRadius: 28).stroke(designSystem.currentTheme.style.colors.backgroundInverse, lineWidth: 2))
+            .background(RoundedRectangle(cornerRadius: 28).fill(designSystem.style.colors.feelingsBoardBackground))
+            .foregroundStyle(designSystem.style.colors.textPrimary)
+            .overlay(RoundedRectangle(cornerRadius: 28).stroke(designSystem.currentTheme.style.colors.feelingsBoardBackground, lineWidth: 2))
         }
         // Recarrega toda vez que a tela aparece, para refletir novas Activities.
         .onAppear {

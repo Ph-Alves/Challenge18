@@ -15,7 +15,6 @@ struct CircleIconButton: View {
     var size: CGFloat = 40
     var padding: CGFloat = 10
     let action: () -> Void
-    let background: Color
 
     var body: some View {
         Button(action: action) {
@@ -25,8 +24,18 @@ struct CircleIconButton: View {
                 .padding(padding)
         }
         .buttonStyle(.plain)
-        .background(background)
+        .background(designSystem.style.colors.iconCircleBackground)
         .clipShape(Circle())
 
     }
 }
+#Preview {
+    CircleIconButton(
+        icon: DesignSystem.shared.style.icons.archivedChallengeIcon,
+        size: 20,
+        padding: 10,
+        action: {}
+    )
+    .environment(DesignSystem.shared)
+}
+

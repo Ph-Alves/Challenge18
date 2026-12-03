@@ -24,6 +24,7 @@ struct RegisteredActivityCard: View {
                     .truncationMode(.tail)
                     .lineLimit(1)
                     .font(designSystem.style.typography.text3)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
                     .padding(.leading, 2)
                     .padding(.bottom, 12)
                     .padding(.trailing, humor == nil ? 0 : 30)
@@ -31,11 +32,11 @@ struct RegisteredActivityCard: View {
             .padding(.horizontal, 12)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(designSystem.style.colors.backgroundPrimary)
+                    .fill(designSystem.style.colors.background)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(designSystem.style.colors.strokeDefault, lineWidth: 1)
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(designSystem.style.colors.challengeCardStroke, lineWidth: 1)
             )
 
             if let humor {
@@ -46,13 +47,29 @@ struct RegisteredActivityCard: View {
 }
 
 //MARK: - Previews
-#Preview {
-    HStack(spacing: 24) {
-        RegisteredActivityCard(title: "Com foto e texto grande", humor: .veryPleasant, photo: Image(systemName: "person.crop.square.fill"))
-        RegisteredActivityCard(title: "Sem foto e sem humor", humor: nil, photo: nil)
+#Preview("Sober") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .sober))
+}
+
+#Preview("Pop") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .pop))
+}
+
+#Preview("Tech Nature") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .techNature))
+}
+
+private struct RegisteredActivityCardPreview: View {
+    var body: some View {
+        HStack(spacing: 24) {
+            RegisteredActivityCard(title: "Com foto e texto grande", humor: .veryPleasant, photo: Image(systemName: "person.crop.square.fill"))
+            RegisteredActivityCard(title: "Sem foto e sem humor", humor: nil, photo: nil)
+        }
+        .padding(32)
     }
-    .padding(32)
-    .environment(DesignSystem.shared)
 }
 
 

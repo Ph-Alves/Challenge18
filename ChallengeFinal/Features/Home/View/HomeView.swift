@@ -118,7 +118,8 @@ struct HomeView: View {
         }
         .padding(.vertical)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(designSystem.style.colors.backgroundPrimary)
+        .foregroundStyle(designSystem.style.colors.textPrimary)
+        .background(designSystem.style.colors.background)
         .onAppear() {
             // Prepara o array da semana atual (vai ser util quando tivemos o humor sendo registrado)
             interactor.getCurrentWeek()

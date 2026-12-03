@@ -57,7 +57,7 @@ struct ProfileView: View {
 
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(colors.backgroundPrimary)
+        .background(colors.background)
         .ignoresSafeArea(edges: .top)
 //        .foregroundStyle(colors.textPrimary)
         .onAppear(perform: interactor.fetchProfile)

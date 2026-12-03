@@ -14,6 +14,7 @@ struct ActivityView: View {
 
     /// Para abrir os Ajustes do iPhone no alerta de permissão.
     @Environment(\.openURL) private var openURL
+    @Environment(DesignSystem.self) private var designSystem
 
     // Por que `@State` nas três?
     //
@@ -39,6 +40,8 @@ struct ActivityView: View {
         NavigationStack {
             stepView
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Fundo único para todos os steps, cobrindo também as safe areas.
+                .background(designSystem.style.colors.background.ignoresSafeArea())
                 .animation(.easeInOut(duration: 0.4), value: store.currentStep)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { navigationToolbar }
@@ -138,6 +141,7 @@ struct ActivityView: View {
                     challengeSubTitle: store.activitySubtitle ?? "",
                     challengeDescription: store.activityDescription ?? "",
                     challengeIcon: currentCategory.activityFlowCard,
+                    category: currentCategory,
                     isPaused: store.isPaused,
                     pauseAction: interactor.togglePause,
                     timeText: store.timeText,
@@ -194,10 +198,11 @@ struct ActivityView: View {
                 .transition(.opacity)
             // Depois de aceitar: "iniciar" segue para `.inProgress`; "cancelar" gera outro desafio.
             } else {
-                ChallengeAcceptedView(
+                ChallengeAcceptedView (
                     challengeTitle: title,
                     challengeSubTitle: subtitle,
                     challengeDescription: description, challengeIcon: currentCategory.activityFlowCard,
+                    category: currentCategory,
                     startAction: {
                         interactor.startActivity()
                         // Guarda o cronômetro (com os textos) para voltar a ele se o app for fechado.
