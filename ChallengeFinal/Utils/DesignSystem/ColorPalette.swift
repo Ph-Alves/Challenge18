@@ -75,6 +75,7 @@ struct ColorPalette {
      let themeProfileButtonBackground: Color
      let themeProfileText: Color
      let themeProfileBackgroundNotSelected: Color
+     let backGroundCard: Color
 }
 
 // MARK: - Cores que dependem da categoria ou da emoção

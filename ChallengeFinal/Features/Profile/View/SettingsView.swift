@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+
+
 /// Sheet de configurações
 /// Recebe só dados e closures; cada toggle avisa o Interactor, que decide se vale (permissões).
 struct SettingsView: View {
@@ -18,6 +20,15 @@ struct SettingsView: View {
 
     private var typography: Typography { designSystem.style.typography }
 
+    /// Fundo do card da seção: depende do tema.
+    private var sectionBackground: Color {
+        switch designSystem.currentTheme {
+        case .techNature: .white
+        case .pop:  .black
+        case .sober:    designSystem.style.colors.backGroundCard
+        }
+    }
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -68,7 +79,7 @@ struct SettingsView: View {
                 .font(typography.text2)
                 .tint(.green)
         }
-        .listRowBackground(Color(.systemGray6))
+        .listRowBackground(sectionBackground)
     }
 
     /// O valor vem da Store (via Presenter); a mudança vai para o Interactor.

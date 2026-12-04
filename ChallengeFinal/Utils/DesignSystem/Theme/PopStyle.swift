@@ -96,7 +96,8 @@ struct PopStyle: ThemeStyleProtocol {
         profileInfoStroke: .popConstantDark,
         themeProfileButtonBackground: .popConstantLight,
         themeProfileText: .popConstantDark,
-        themeProfileBackgroundNotSelected: .popConstantDark //nao precisa criar asset
+        themeProfileBackgroundNotSelected: .popConstantDark, //nao precisa criar asset
+        backGroundCard: .popConstantDark
     )
 
     // MARK: - Ícones
