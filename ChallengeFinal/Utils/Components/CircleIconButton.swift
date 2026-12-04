@@ -14,12 +14,14 @@ struct CircleIconButton: View {
     let icon: String
     var size: CGFloat = 40
     var padding: CGFloat = 10
+    /// Cor do ícone. `nil` = o ícone do asset como ele é (que muda com o modo claro/escuro do sistema).
+    /// Com cor, o ícone é pintado com ela: não depende do modo do sistema (nos temas de fundo fixo, como o Pop).
+    var iconColor: Color? = nil
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(icon)
-                .resizable()
+            iconImage
                 .frame(width: size, height: size)
                 .padding(padding)
         }
@@ -27,6 +29,19 @@ struct CircleIconButton: View {
         .background(designSystem.style.colors.iconCircleBackground)
         .clipShape(Circle())
 
+    }
+
+    @ViewBuilder
+    private var iconImage: some View {
+        if let iconColor {
+            Image(icon)
+                .renderingMode(.template)
+                .resizable()
+                .foregroundStyle(iconColor)
+        } else {
+            Image(icon)
+                .resizable()
+        }
     }
 }
 #Preview {

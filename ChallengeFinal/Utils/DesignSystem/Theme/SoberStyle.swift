@@ -145,7 +145,7 @@ struct SoberStyle: ThemeStyleProtocol {
                 sensorial: CGSize(width: -30, height: -105),
                 social: CGSize(width: 0, height: -120)),
             actionsBottomPadding: 184),
-        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil, summaryPhotoStrokeWidth: 0),
+        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil, summaryPhotoStrokeWidth: 0, archivedRowStrokeWidth: 2, archivedIconSize: 44, archivedIconBackground: nil),
         // Selo 94x92 (altura flexível). Com foto: canto superior direito, vazando 20 pt para cima e 18 para a direita
         humorBadge: HumorBadgeStyle(
             showsLabel: true,
