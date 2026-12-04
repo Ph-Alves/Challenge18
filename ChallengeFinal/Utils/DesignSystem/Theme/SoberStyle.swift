@@ -89,7 +89,8 @@ struct SoberStyle: ThemeStyleProtocol {
         profileInfoStroke: .popConstantLight,
         themeProfileButtonBackground: .soberBackgroundInverse,
         themeProfileText: .soberTextInverse,
-        themeProfileBackgroundNotSelected: .soberBackground //nao precisa criar asset
+        themeProfileBackgroundNotSelected: .soberBackground, //nao precisa criar asset
+        backGroundCard: .soberBackgroundCard
     )
 
         
