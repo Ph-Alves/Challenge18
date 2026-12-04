@@ -89,7 +89,8 @@ struct TechNatureStyle: ThemeStyleProtocol {
         profileInfoStroke: .techConstanceWhite,
         themeProfileButtonBackground: .techConstanceGreen,
         themeProfileText: .techConstanceWhite,
-        themeProfileBackgroundNotSelected: .techConstanceWhite //nao precisa criar asset
+        themeProfileBackgroundNotSelected: .techConstanceWhite, //nao precisa criar asset
+        backGroundCard: .techConstanceWhite
     )
         
     
