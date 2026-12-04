@@ -101,9 +101,16 @@ struct PhotoStepView: View {
                     .padding(.bottom, 21)
             }
             
-            Text(title)
-                .font(designSystem.style.typography.title2)
-                .multilineTextAlignment(.center)
+            if designSystem.currentTheme == .pop {
+                let title = title.uppercased()
+                Text(title)
+                    .font(designSystem.style.typography.title2)
+                    .multilineTextAlignment(.center)
+            } else {
+                Text(title)
+                    .font(designSystem.style.typography.title2)
+                    .multilineTextAlignment(.center)
+            }
 
             Text(description)
                 .font(designSystem.style.typography.text2)
@@ -174,7 +181,7 @@ struct PhotoStepView: View {
 // MARK: - Previews
 
 #Preview("Sem foto") {
-    DesignSystem.shared.currentTheme = .techNature
+    DesignSystem.shared.currentTheme = .pop
     return PhotoStepView(
         photo: nil,
         onTakePhoto: { print("tirar foto") },

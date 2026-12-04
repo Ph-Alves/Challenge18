@@ -121,10 +121,17 @@ struct SummaryView: View {
                 .scaleEffect(72 / 346)
                 .frame(width: 72, height: 72)
             
-            Text(title)
-                .font(designSystem.currentTheme.style.typography.title3)
-                .foregroundStyle(designSystem.style.colors.textPrimary)
-                .padding(.top, 16)
+            if designSystem.currentTheme == .pop {
+                Text(title.uppercased())
+                    .font(designSystem.currentTheme.style.typography.title3)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                    .padding(.top, 16)
+            } else {
+                Text(title)
+                    .font(designSystem.currentTheme.style.typography.title3)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                    .padding(.top, 16)
+            }
             
             Text(description)
                 .font(designSystem.currentTheme.style.typography.text2)

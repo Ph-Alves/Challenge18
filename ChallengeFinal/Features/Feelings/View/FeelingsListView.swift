@@ -43,13 +43,21 @@ struct FeelingsListView: View {
                 isSelected.toggle()
             } label: {
                 HStack {
-                    Image(isSelected ? humor.whiteIcon : humor.icon)
-                        .resizable()
-                        .frame(width: 27, height: 27)
+                    if designSystem.currentTheme != .pop {
+                        Image(isSelected ? humor.whiteIcon : humor.icon)
+                            .resizable()
+                            .frame(width: 27, height: 27)
+                    }
                     
-                    Text(humor.displayName)
-                        .font(designSystem.currentTheme.style.typography.subtitle1)
-                        .bold()
+                    if designSystem.currentTheme == .pop {
+                        Text(humor.displayName.uppercased())
+                            .font(designSystem.currentTheme.style.typography.subtitle1)
+                            .bold()
+                    } else {
+                        Text(humor.displayName)
+                            .font(designSystem.currentTheme.style.typography.subtitle1)
+                            .bold()
+                    }
                     
                     Text("(\(count))")
                     

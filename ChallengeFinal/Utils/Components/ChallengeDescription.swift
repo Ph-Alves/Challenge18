@@ -27,12 +27,20 @@ struct ChallengeDescription: View {
                     .scaledToFit()
                     .frame(width: 64, height: 64)
 
-                
-                Text(challengeTitle)
-                    .font(designSystem.style.typography.text2)
-                    .foregroundStyle(designSystem.style.colors.AcceptedCardText) 
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
+                if designSystem.currentTheme == .pop {
+                    Text(challengeTitle)
+                        .font(designSystem.style.typography.text2)
+                        .foregroundStyle(designSystem.style.colors.AcceptedCardText)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .bold()
+                } else {
+                    Text(challengeTitle)
+                        .font(designSystem.style.typography.text2)
+                        .foregroundStyle(designSystem.style.colors.AcceptedCardText)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
             }
             .padding(.vertical, 10)
             .padding(.horizontal, 32)
@@ -44,10 +52,19 @@ struct ChallengeDescription: View {
 
             
             VStack(spacing: 12) {
-                Text(challengeSubTitle)
-                    .font(designSystem.style.typography.title2)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                if designSystem.currentTheme == .pop {
+                    Text(challengeSubTitle.uppercased())
+                        .font(designSystem.style.typography.title2)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
+                        
+                } else {
+                    Text(challengeSubTitle)
+                        .font(designSystem.style.typography.title2)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
+                }
+                
                 
                 Text(challengeDescription)
                     .font(designSystem.style.typography.text2)
@@ -75,6 +92,7 @@ struct ChallengeDescription: View {
         ChallengeDescription(challengeIcon: ActivityCategory.social.activityFlowCard, challengeTitle: "faça o seu cárdio", challengeSubTitle: "Menos distracao, mais foco", challengeDescription: "jeifjciejceijciecowdcinoicnedincicainispaimdcpamoinsmdinaindainidsiw", category: .social)
     }
     .environment(designSystem)
+    .background(designSystem.style.colors.background)
 }
 
 // O tema precisa ser definido antes de montar a view: o `activityFlowCard` lê o tema na hora.
@@ -90,12 +108,4 @@ private func descriptionPreview(theme: Theme, category: ActivityCategory) -> som
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(DesignSystem.shared.style.colors.background)
     .environment(DesignSystem.shared)
-}
-
-#Preview("Pop") {
-    descriptionPreview(theme: .pop, category: .sensorial)
-}
-
-#Preview("Tech Nature") {
-    descriptionPreview(theme: .techNature, category: .social)
 }

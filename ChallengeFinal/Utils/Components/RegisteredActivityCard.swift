@@ -19,13 +19,23 @@ struct RegisteredActivityCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 PhotoCard(photo: photo, humor: humor, height: 120, cornerRadius: 16, placeholderSize: designSystem.style.layout.challenges.cardPlaceholderSize)
 
-                Text(title)
-                    .truncationMode(.tail)
-                    .lineLimit(1)
-                    .font(designSystem.style.typography.text3)
-                    .foregroundStyle(designSystem.style.colors.textPrimary)
-                    .padding(.leading, 2)
-                    .padding(.trailing, humor == nil ? 0 : 30)
+                if designSystem.currentTheme == .pop {
+                    Text(title.uppercased())
+                        .truncationMode(.tail)
+                        .lineLimit(1)
+                        .font(designSystem.style.typography.text3)
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
+                        .padding(.leading, 2)
+                        .padding(.trailing, humor == nil ? 0 : 30)
+                } else {
+                    Text(title)
+                        .truncationMode(.tail)
+                        .lineLimit(1)
+                        .font(designSystem.style.typography.text3)
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
+                        .padding(.leading, 2)
+                        .padding(.trailing, humor == nil ? 0 : 30)
+                }
             }
             .padding(12)
             .background(

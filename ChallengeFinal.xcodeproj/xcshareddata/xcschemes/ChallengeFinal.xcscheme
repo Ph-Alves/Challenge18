@@ -26,9 +26,9 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES"
       language = "pt-BR"
-      region = "BR"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      region = "BR">
       <Testables>
          <TestableReference
             skipped = "NO">

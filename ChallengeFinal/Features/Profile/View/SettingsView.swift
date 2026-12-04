@@ -33,10 +33,17 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("configurações")
-                        .font(typography.title1)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 10, bottom: 0, trailing: 10))
+                    if designSystem.currentTheme == .pop {
+                        Text("configurações".uppercased())
+                            .font(typography.title1)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 10, bottom: 0, trailing: 10))
+                    } else {
+                        Text("configurações")
+                            .font(typography.title1)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 10, bottom: 0, trailing: 10))
+                    }
                 }
 
                 settingsSection(
