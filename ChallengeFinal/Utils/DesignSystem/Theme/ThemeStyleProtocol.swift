@@ -6,11 +6,13 @@
 //
 
 import Foundation
+import SwiftUI
 
 protocol ThemeStyleProtocol {
     var typography: Typography { get }
     var colors: ColorPalette { get }
     var icons: IconsSet { get }
+    var layout: ThemeLayout { get }
     var humorWheel: HumorWheelStyle { get }
     var photoFilter: PhotoFilter? { get }
     var profile: ProfileStyle { get }

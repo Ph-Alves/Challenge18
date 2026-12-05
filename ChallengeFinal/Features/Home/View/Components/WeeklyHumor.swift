@@ -11,6 +11,8 @@ import SwiftUI
 // dia futuro -> círculo apagado; com humor -> ícone do humor; hoje sem registro -> círculo preto;
 // dia passado sem registro -> placeholderCheckIcon.
 struct WeeklyHumor: View {
+    
+    
     @Environment(DesignSystem.self) private var designSystem
     
     // MARK: - Variables
@@ -24,7 +26,7 @@ struct WeeklyHumor: View {
                     Text(day.label)
                     if day.isFuture {
                         // Ainda não chegou: círculo cinza apagado
-                        Circle().stroke(designSystem.style.colors.strokeMuted, lineWidth: 2)
+                        Circle().stroke(designSystem.style.colors.tomorrowWeekStroke, lineWidth: 2)
                             .frame(width: 34, height: 34)
                     } else if let humor = day.humor {
                         Image(humor.icon)
@@ -32,7 +34,7 @@ struct WeeklyHumor: View {
                             .frame(width: 34, height: 34)
                     } else if day.isToday {
                         // Hoje ainda sem humor: círculo preto
-                        Circle().stroke(designSystem.style.colors.textPrimary, lineWidth: 2)
+                        Circle().stroke(designSystem.style.colors.todayWeekStroke, lineWidth: 2)
                             .frame(width: 34, height: 34)
                     } else {
                         // Dia passado sem humor registrado

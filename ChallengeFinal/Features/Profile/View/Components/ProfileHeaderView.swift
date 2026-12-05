@@ -11,6 +11,7 @@ import PhotosUI
 /// Cabeçalho do perfil só monta os componentes
 /// Recebe dados, bindings e closures (não conhece Store nem Interactor).
 struct ProfileHeaderView: View {
+    
     @Environment(DesignSystem.self) private var designSystem
 
     let name: String
@@ -33,14 +34,12 @@ struct ProfileHeaderView: View {
                 PhotosPicker(selection: $photoItem, matching: .images) {
                     ProfilePicture(userPhoto: userPhoto, isEditing: isEditing)
                 }
-//                .buttonStyle(.plain)
                 .disabled(!isEditing)
                 Spacer()
                 HeaderCircleButton(systemName: "gear", action: settingsAction)
                     .opacity(isEditing ? 0.4 : 1)
                     .disabled(isEditing)
             }
-
             ProfileNameField(
                 name: name,
                 isEditing: isEditing,
@@ -48,7 +47,6 @@ struct ProfileHeaderView: View {
                 isFocused: isNameFocused,
                 onSubmit: editAction
             )
-
             StreakProfileCard(streakDateCount: streakDayCount, title: levelTitle, subtitle: levelSubtitle)
         }
         .padding(.horizontal, 30)
@@ -79,7 +77,7 @@ private struct HeaderCircleButton: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: iconSize, height: iconSize)
-                .foregroundStyle(designSystem.style.colors.fillConstantDark)
+                .foregroundStyle(designSystem.style.colors.iconCircleBackground)
                 .frame(width: buttonSize, height: buttonSize)
                 .contentTransition(.symbolEffect(.replace))
         }

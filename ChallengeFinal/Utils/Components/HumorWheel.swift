@@ -64,6 +64,9 @@ struct HumorWheel: View {
     /// Espaço branco entre as fatias, em graus.
     private let gapAngle: Double = 0
 
+    /// Borda de cada fatia (vem do tema; `0` = sem borda).
+    private var borderWidth: CGFloat { designSystem.style.humorWheel.segmentBorderWidth }
+
     // MARK: - View
 
     var body: some View {
@@ -73,6 +76,15 @@ struct HumorWheel: View {
                     .stroke(color(for: humor), style: StrokeStyle(lineWidth: thickness, lineCap: .butt))
                     // Gira cada fatia até a posição dela; a fatia 0 fica centralizada no topo.
                     .rotationEffect(.degrees(-90 - segmentAngle / 2 + Double(index) * segmentAngle))
+            }
+
+            // As bordas vêm depois de todas as fatias: assim a borda entre duas fatias nunca fica pela metade.
+            if borderWidth > 0 {
+                ForEach(Array(humors.enumerated()), id: \.element) { index, _ in
+                    SegmentOutline(fraction: 1 / Double(humors.count), gap: gapAngle / 360, thickness: thickness)
+                        .stroke(designSystem.style.humorWheel.segmentBorderColor, lineWidth: borderWidth)
+                        .rotationEffect(.degrees(-90 - segmentAngle / 2 + Double(index) * segmentAngle))
+                }
             }
         }
         // O stroke fica metade para fora do círculo: descontamos a espessura.
@@ -163,11 +175,11 @@ struct HumorWheel: View {
     /// Cor de cada fatia: a cor do humor no tema ativo (não muda com a seleção).
     private func color(for humor: Humor) -> Color {
         switch humor {
-        case .veryUnpleasant: return colors.emotionPessimo
-        case .unpleasant: return colors.emotionDesagradavel
-        case .neutral: return colors.emotionNeutro
-        case .pleasant: return colors.emotionAgradavel
-        case .veryPleasant: return colors.emotionOtimo
+        case .veryUnpleasant: return colors.themeVeryUnpleasant
+        case .unpleasant: return colors.themeUnpleasant
+        case .neutral: return colors.themeNeutral
+        case .pleasant: return colors.themePleasant
+        case .veryPleasant: return colors.themeVeryPleasant
         }
     }
 
@@ -191,6 +203,23 @@ struct HumorWheel: View {
     /// Índice acumulado (pode ser negativo ou passar de 4) → posição em `humors`.
     private func mod(_ index: Int) -> Int {
         ((index % humors.count) + humors.count) % humors.count
+    }
+}
+
+// MARK: - Contorno da fatia
+
+/// O contorno fechado de uma fatia: o anel que o `stroke` da fatia desenha (com `thickness` de espessura),
+/// convertido em path para podermos traçar a borda em volta dele (arco de fora, arco de dentro e as duas laterais).
+private struct SegmentOutline: Shape {
+    let fraction: Double
+    let gap: Double
+    let thickness: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        Circle()
+            .trim(from: gap / 2, to: fraction - gap / 2)
+            .path(in: rect)
+            .strokedPath(StrokeStyle(lineWidth: thickness, lineCap: .butt))
     }
 }
 

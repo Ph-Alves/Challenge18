@@ -101,7 +101,6 @@ struct StoryCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             
-        //CHANGE: trocar pelo nome real
             Text("selfmaxxing.")
                 .font(designSystem.style.typography.title4)
                 .foregroundStyle(foregroundColor)

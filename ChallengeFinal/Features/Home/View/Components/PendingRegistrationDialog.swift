@@ -51,7 +51,7 @@ struct PendingRegistrationDialog: View {
             .foregroundStyle(style.colors.textPrimary)
             .padding(.vertical, 28)
             .padding(.horizontal, 22)
-            .background(style.colors.backgroundPrimary)
+            .background(style.colors.background)
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .overlay(
                 RoundedRectangle(cornerRadius: 24)
@@ -85,7 +85,7 @@ struct PendingRegistrationDialog: View {
         .overlay(
             RoundedRectangle(cornerRadius: 8)
                 // Card com cor de categoria (pop) não leva borda.
-                .stroke(fill == nil ? style.colors.strokeDefault : .clear, lineWidth: 1)
+                .stroke(fill == nil ? style.colors.challengeCardStroke : .clear, lineWidth: 1)
         )
     }
 

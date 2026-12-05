@@ -5,6 +5,8 @@
 //  Created by Raquel Souza on 16/10/26.
 //
 
+import Foundation
+
 // MARK: - Tipo de humor do usuário ao realizar uma atividade
 enum Humor: String, Codable, CaseIterable { //CaseIterable: a roleta monta as opções na ordem em que os cases foram declarados.
     case veryPleasant = "Ótimo"
@@ -12,6 +14,17 @@ enum Humor: String, Codable, CaseIterable { //CaseIterable: a roleta monta as op
     case neutral = "Neutro"
     case unpleasant = "Desagradável"
     case veryUnpleasant = "Péssimo"
+    
+    /// Nome exibido na interface. O `rawValue` fica fixo porque é persistido.
+    var displayName: String {
+        switch self {
+        case .veryPleasant: String(localized: "Ótimo")
+        case .pleasant: String(localized: "Agradável")
+        case .neutral: String(localized: "Neutro")
+        case .unpleasant: String(localized: "Desagradável")
+        case .veryUnpleasant: String(localized: "Péssimo")
+        }
+    }
     
     // Vêm do tema ativo (sem valor próprio no enum)
     var icon: String {
@@ -32,6 +45,10 @@ enum Humor: String, Codable, CaseIterable { //CaseIterable: a roleta monta as op
 }
 
 extension Humor {
+    /// Humor que a roleta mostra ao abrir, antes de qualquer swipe.
+    /// A Store (o que aparece na tela) e o Interactor (de onde o swipe parte) usam o mesmo ponto de partida.
+    static let initial: Humor = .veryPleasant
+
     func moved(by offset: Int) -> Humor {
         let all = Humor.allCases
         let index = all.firstIndex(of: self) ?? 0

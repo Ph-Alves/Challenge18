@@ -30,13 +30,13 @@ final class ProfileStore: ProfileStoreProtocol {
     //MARK: - Variables
     
     //MARK: Perfil
-    private(set) var name = "nome"
+    private(set) var name = String(localized: "nome")
     private(set) var userPhoto: Image?
     
     //MARK: Streak
-    private(set) var streakText = "0 dias"               
-    private(set) var levelTitle = "começando :)"
-    private(set) var levelSubtitle = "o primeiro passo você já deu, agora falta se desafiar!"
+    private(set) var streakText = String(localized: "0 dias")               
+    private(set) var levelTitle = String(localized: "começando :)")
+    private(set) var levelSubtitle = String(localized: "o primeiro passo você já deu, agora falta se desafiar!")
     
     //MARK: Settings
     private(set) var notifications = false
@@ -53,7 +53,7 @@ final class ProfileStore: ProfileStoreProtocol {
     private(set) var errorMessage: String?
     
     // MARK: Theme
-    let themes: [Theme] = [.sober, .pop] //por enquanto é um array pois temos só esses dois no prototipo de alta, quando tiver todos, podemos usar apenas o enum direto na view
+    let themes: [Theme] = Theme.allCases
     private(set) var currentTheme: Theme = .sober
     
     //MARK: - Functions

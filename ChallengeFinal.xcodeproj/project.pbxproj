@@ -77,6 +77,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Utils/Connectivity/WatchActivityPayload.swift,
+			);
+			target = 000000000000000100000000 /* ChallengeFinal */;
+		};
 		4BA513CB30911174000F1A68 /* Exceptions for "ChallengeFinalWidget" folder in "ChallengeFinal" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -99,20 +106,6 @@
 			);
 			target = 000000000000000100000000 /* ChallengeFinal */;
 		};
-		EFB11F4030B8A349009CA8BE /* Exceptions for "ChallengeFinal" folder in "ChallengeFinalWatch App" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Utils/DesignSystem/TabBarIconsSet.swift,
-			);
-			target = EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */;
-		};
-		EFB11F4F30B8A4AD009CA8BE /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Utils/Connectivity/WatchActivityPayload.swift,
-			);
-			target = 000000000000000100000000 /* ChallengeFinal */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -120,7 +113,6 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				C282282A309BB61D005F7872 /* Exceptions for "ChallengeFinal" folder in "ChallengeFinal" target */,
-				EFB11F4030B8A349009CA8BE /* Exceptions for "ChallengeFinal" folder in "ChallengeFinalWatch App" target */,
 			);
 			path = ChallengeFinal;
 			sourceTree = "<group>";
@@ -142,7 +134,7 @@
 		EFFB3A7030AF7EE00050E026 /* ChallengeFinalWatch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				EFB11F4F30B8A4AD009CA8BE /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */,
+				4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */,
 			);
 			path = "ChallengeFinalWatch App";
 			sourceTree = "<group>";
@@ -360,6 +352,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
@@ -520,6 +513,7 @@
 				PROJECT_UNIQUE_VALUE = GRCA4YED;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				TVOS_DEPLOYMENT_TARGET = 27.0;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
@@ -584,6 +578,7 @@
 				PROJECT_UNIQUE_VALUE = GRCA4YED;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TVOS_DEPLOYMENT_TARGET = 27.0;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;

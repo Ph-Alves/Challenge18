@@ -254,6 +254,14 @@ final class WidgetWorkerMock: WidgetWorkerProtocol {
     func cancelLiveActivity() async { cancelCount += 1 }
     func pauseLiveActivity(elapsed: TimeInterval) async { pauseElapsed.append(elapsed) }
     func resumeLiveActivity(startDate: Date) async { resumeCalls.append(startDate) }
+
+    private(set) var adoptCount = 0
+    /// Estado da "ilha existente" devolvido ao restaurar. `nil` = não há ilha ativa.
+    var adoptedState: RunningLiveActivityState?
+    func adoptRunningActivity() -> RunningLiveActivityState? {
+        adoptCount += 1
+        return adoptedState
+    }
 }
 
 /// Anota o que o Interactor de Feelings entregou ao Presenter, uma entrada por chamada.
@@ -1114,6 +1122,348 @@ struct InteractorTests {
         #expect(presenterSpy.pendingDismissedCount == 1)
         #expect(presenterSpy.resumedRegistrations.isEmpty)
         #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    // MARK: ActivityInteractor (cronômetro em andamento / force close)
+
+    private func makeRunningSnapshot(category: ActivityCategory = .physical,
+                                     startDate: Date = Date().addingTimeInterval(-30),
+                                     elapsed: TimeInterval = 0,
+                                     isPaused: Bool = false,
+                                     savedAt: Date = Date()) -> RunningTimerSnapshot {
+        RunningTimerSnapshot(category: category, title: "título", subtitle: "sub", description: "descrição",
+                             startDate: startDate, elapsed: elapsed, isPaused: isPaused, savedAt: savedAt)
+    }
+
+    private func saveRunningSnapshot(_ snapshot: RunningTimerSnapshot, in defaults: UserDefaults) throws {
+        defaults.set(try JSONEncoder().encode(snapshot), forKey: RunningTimerSnapshot.key)
+    }
+
+    // MARK: RunningTimerSnapshot.load
+
+    @Test func testingRunningSnapshotLoadReturnsAValidSnapshotWithoutDeletingIt() throws {
+        let defaults = makeIsolatedDefaults()
+        let snapshot = makeRunningSnapshot(category: .social, isPaused: true)
+        try saveRunningSnapshot(snapshot, in: defaults)
+
+        let loaded = RunningTimerSnapshot.load(from: defaults)
+
+        #expect(loaded?.category == .social)
+        #expect(loaded?.isPaused == true)
+        #expect(loaded?.startDate == snapshot.startDate)
+        // Quem apaga é o Interactor (ao encerrar ou cancelar), não o `load`.
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) != nil)
+    }
+
+    @Test func testingRunningSnapshotLoadWithoutDataReturnsNil() {
+        #expect(RunningTimerSnapshot.load(from: makeIsolatedDefaults()) == nil)
+    }
+
+    @Test func testingRunningSnapshotLoadIgnoresAnExpiredSnapshot() throws {
+        let defaults = makeIsolatedDefaults()
+        let expired = makeRunningSnapshot(savedAt: Date().addingTimeInterval(-RunningTimerSnapshot.lifetime - 1))
+        try saveRunningSnapshot(expired, in: defaults)
+
+        #expect(RunningTimerSnapshot.load(from: defaults) == nil)
+    }
+
+    @Test func testingRunningSnapshotLoadIgnoresCorruptedData() {
+        let defaults = makeIsolatedDefaults()
+        defaults.set(Data("não é um json".utf8), forKey: RunningTimerSnapshot.key)
+
+        #expect(RunningTimerSnapshot.load(from: defaults) == nil)
+    }
+
+    // MARK: Gravar o cronômetro
+
+    @Test func testingCacheRunningTimerSavesTheTimerAndTheChallengeTexts() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+
+        let saved = try #require(RunningTimerSnapshot.load(from: defaults))
+        #expect(saved.category == .physical)
+        #expect(saved.title == "t")
+        #expect(saved.subtitle == "s")
+        #expect(saved.description == "d")
+        #expect(saved.startDate == sut.interactor.timerStartDate)
+        #expect(!saved.isPaused)
+    }
+
+    // O registro só nasce depois de a View mandar os textos: sozinho o Interactor não os conhece.
+    @Test func testingStartActivityAloneDoesNotSaveTheRunningTimer() async {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+
+        sut.interactor.startActivity()
+        defer { sut.interactor.cancelTimer() }
+        await wait { sut.liveActivity.startCalls.count == 1 }
+
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) == nil)
+    }
+
+    @Test func testingPauseTimerSavesThePausedState() async throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+
+        sut.interactor.pauseTimer()
+        defer { sut.interactor.cancelTimer() }
+
+        let saved = try #require(RunningTimerSnapshot.load(from: defaults))
+        #expect(saved.isPaused)
+        #expect(saved.elapsed >= 30)
+        #expect(saved.elapsed < 31)
+    }
+
+    @Test func testingResumeTimerSavesTheRunningState() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+        sut.interactor.pauseTimer()
+
+        sut.interactor.resumeTimer()
+        defer { sut.interactor.cancelTimer() }
+
+        let saved = try #require(RunningTimerSnapshot.load(from: defaults))
+        #expect(!saved.isPaused)
+        #expect(saved.startDate == sut.interactor.timerStartDate)
+    }
+
+    @Test func testingPauseTimerWithoutCachedTextsSavesNothing() {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+
+        sut.interactor.pauseTimer()
+        defer { sut.interactor.cancelTimer() }
+
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) == nil)
+    }
+
+    // Encerrar e cancelar são os fins normais: sem apagar, o app reabriria num cronômetro que já acabou.
+    @Test func testingStopTimerDeletesTheRunningTimer() {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) != nil)
+
+        sut.interactor.stopTimer()
+
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) == nil)
+        #expect(sut.interactor.runningTexts == nil)
+    }
+
+    @Test func testingCancelTimerDeletesTheRunningTimer() {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+
+        sut.interactor.cancelTimer()
+
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) == nil)
+        #expect(sut.interactor.runningTexts == nil)
+    }
+
+    @Test func testingFinishActivityFlowDeletesTheRunningTimer() {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.timerStartDate = Date().addingTimeInterval(-30)
+        sut.interactor.cacheRunningTimer(title: "t", subtitle: "s", description: "d")
+
+        sut.interactor.finishActivityFlow()
+
+        #expect(defaults.data(forKey: RunningTimerSnapshot.key) == nil)
+    }
+
+    // O botão da ilha precisa saber que há um Interactor vivo para tratar o toque.
+    @Test func testingStartTimerRegistersTheInteractorAsThePauseButtonListener() {
+        let sut = makeActivitySUT()
+
+        sut.interactor.startTimer()
+        defer { sut.interactor.cancelTimer() }
+
+        #expect(PauseButtonRouting.listener === sut.interactor)
+    }
+
+    // MARK: Restaurar o cronômetro
+
+    @Test func testingRestoreDataRestoresARunningTimerUsingTheIslandTime() async throws {
+        let defaults = makeIsolatedDefaults()
+        // No disco o cronômetro começou há 30s, mas a ilha (fonte da verdade) diz 90s.
+        try saveRunningSnapshot(makeRunningSnapshot(startDate: Date().addingTimeInterval(-30)), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        let islandStart = Date().addingTimeInterval(-90)
+        sut.liveActivity.adoptedState = RunningLiveActivityState(startTime: islandStart, isRunning: true, elapsedSeconds: 0)
+
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+        await wait { sut.timer.ticksCallCount == 1 }
+
+        #expect(sut.interactor.timerStartDate == islandStart)
+        #expect(!sut.interactor.isTimerPaused)
+        #expect(sut.presenter.restoredChallenges.first?.title == "título")
+        #expect(sut.presenter.restoredChallenges.first?.subtitle == "sub")
+        #expect(sut.presenter.restoredChallenges.first?.description == "descrição")
+        #expect(sut.presenter.pausedValues == [false])
+        let shown = try #require(sut.presenter.presentedTimes.last)
+        #expect(shown >= 90)
+        #expect(shown < 91)
+        // Os ticks voltaram a rodar e a ilha existente foi reassumida, não recriada.
+        #expect(sut.timer.ticksCallCount == 1)
+        #expect(sut.liveActivity.adoptCount == 1)
+        #expect(sut.liveActivity.startCalls.isEmpty)
+    }
+
+    // A ilha pode ter sido pausada pelo botão com o app fechado: ela manda, não o disco.
+    @Test func testingRestoreDataRestoresAPausedTimerFromTheIsland() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(isPaused: false), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = RunningLiveActivityState(startTime: Date().addingTimeInterval(-90),
+                                                                 isRunning: false,
+                                                                 elapsedSeconds: 45)
+
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+
+        #expect(sut.interactor.isTimerPaused)
+        #expect(sut.interactor.timerStartDate == nil)
+        #expect(sut.interactor.timerElapsed == 45)
+        #expect(sut.interactor.currentElapsed() == 45)
+        #expect(sut.presenter.pausedValues == [true])
+        #expect(sut.presenter.presentedTimes.last == 45)
+        // Pausado não há o que contar: os ticks não ligam.
+        #expect(sut.timer.ticksCallCount == 0)
+    }
+
+    @Test func testingRestoreDataRecreatesTheIslandWhenItIsGone() async throws {
+        let defaults = makeIsolatedDefaults()
+        let snapshot = makeRunningSnapshot(startDate: Date().addingTimeInterval(-30))
+        try saveRunningSnapshot(snapshot, in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = nil
+
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+        await wait { sut.liveActivity.startCalls.count == 1 }
+
+        #expect(sut.interactor.timerStartDate == snapshot.startDate)
+        #expect(sut.liveActivity.startCalls.first?.startDate == snapshot.startDate)
+        #expect(sut.liveActivity.startCalls.first?.name == ActivityCategory.physical.text)
+        #expect(sut.liveActivity.pauseElapsed.isEmpty)
+    }
+
+    @Test func testingRestoreDataRecreatesAPausedIslandAlreadyPaused() async throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(elapsed: 45, isPaused: true), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = nil
+
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+        await wait { sut.liveActivity.pauseElapsed.count == 1 }
+
+        #expect(sut.interactor.isTimerPaused)
+        #expect(sut.liveActivity.startCalls.count == 1)
+        #expect(sut.liveActivity.pauseElapsed == [45])
+    }
+
+    // Diferente do snapshot da câmera, este NÃO é consumido: o cronômetro continua em andamento.
+    @Test func testingRestoreDataKeepsTheRunningTimerSaved() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = RunningLiveActivityState(startTime: Date().addingTimeInterval(-30),
+                                                                 isRunning: true,
+                                                                 elapsedSeconds: 0)
+
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+
+        #expect(RunningTimerSnapshot.load(from: defaults) != nil)
+    }
+
+    @Test func testingRestoreDataIgnoresARunningTimerOfAnotherCategory() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(category: .social), in: defaults)
+        let sut = makeActivitySUT()       // o Interactor de teste é da categoria `.physical`
+        sut.interactor.defaults = defaults
+
+        sut.interactor.restoreData()
+
+        #expect(sut.interactor.timerStartDate == nil)
+        #expect(sut.presenter.restoredChallenges.isEmpty)
+        #expect(sut.presenter.pausedValues.isEmpty)
+        #expect(sut.liveActivity.adoptCount == 0)
+    }
+
+    @Test func testingRestoreDataIgnoresAnExpiredRunningTimer() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(savedAt: Date().addingTimeInterval(-RunningTimerSnapshot.lifetime - 1)),
+                                in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+
+        sut.interactor.restoreData()
+
+        #expect(sut.interactor.timerStartDate == nil)
+        #expect(sut.presenter.restoredChallenges.isEmpty)
+        #expect(sut.liveActivity.adoptCount == 0)
+    }
+
+    // Depois de restaurar, o botão da tela e o da ilha continuam funcionando e regravando o registro.
+    @Test func testingTogglePauseAfterRestoringPausesTheIslandAndSavesIt() async throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = RunningLiveActivityState(startTime: Date().addingTimeInterval(-30),
+                                                                 isRunning: true,
+                                                                 elapsedSeconds: 0)
+        sut.interactor.restoreData()
+        defer { sut.interactor.cancelTimer() }
+
+        sut.interactor.togglePause()
+        await wait { sut.liveActivity.pauseElapsed.count == 1 }
+
+        #expect(sut.interactor.isTimerPaused)
+        #expect(sut.liveActivity.pauseElapsed.count == 1)
+        #expect(RunningTimerSnapshot.load(from: defaults)?.isPaused == true)
+    }
+
+    @Test func testingStopTimerAfterRestoringDeletesTheRunningTimer() throws {
+        let defaults = makeIsolatedDefaults()
+        try saveRunningSnapshot(makeRunningSnapshot(), in: defaults)
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.liveActivity.adoptedState = RunningLiveActivityState(startTime: Date().addingTimeInterval(-30),
+                                                                 isRunning: true,
+                                                                 elapsedSeconds: 0)
+        sut.interactor.restoreData()
+
+        sut.interactor.stopTimer()
+
+        #expect(RunningTimerSnapshot.load(from: defaults) == nil)
     }
 
     @Test func testingRerollPresentsSearchingThenChallenge() async {

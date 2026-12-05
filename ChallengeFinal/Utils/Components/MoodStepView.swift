@@ -48,7 +48,30 @@ struct MoodStepView: View {
             continueButton.padding(.bottom, 60)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(colors.backgroundPrimary)
+        .background {
+            colors.background
+                .overlay { humorGradient }
+                .ignoresSafeArea()
+        }
+    }
+
+    // MARK: - Degradê do humor
+
+    /// Do meio da tela para baixo, o fundo vai ganhando a cor do humor selecionado (só nos temas que pedem).
+    @ViewBuilder
+    private var humorGradient: some View {
+        if designSystem.style.humorWheel.showsHumorGradient {
+            LinearGradient(
+                stops: [
+                    .init(color: colors.background.opacity(0), location: 0.71),
+                    .init(color: colors.emotionColor(humor).opacity(0.8), location: 1)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            // Acompanha a troca de humor, como o emoji e o nome.
+            .animation(.easeInOut(duration: 0.2), value: humor)
+        }
     }
     
     // MARK: - Título
@@ -102,12 +125,11 @@ struct MoodStepView: View {
                 .scaledToFit()
                 .frame(width: 64, height: 64)
             
-            Text(humor.rawValue.lowercased())
+            Text(humor.displayName.lowercased())
                 .font(typography.subtitle2.bold())
                 .foregroundStyle(colors.textPrimary)
         }
         .multilineTextAlignment(.center)
-        .foregroundStyle(.pink)
         // Troca suave quando o humor muda.
         .id(humor)
         .transition(.opacity)
@@ -129,20 +151,32 @@ struct MoodStepView: View {
 
 // MARK: - Preview
 
-#Preview("Em uma sheet") {
-    @Previewable @State var humor: Humor = .pleasant
-    @Previewable @State var isPresented = true
- 
-//    Button("abrir reflexão") { isPresented = true }
-//        .sheet(isPresented: $isPresented) {
-            MoodStepView(
-                style: .reflection,
-                humor: humor,
-                onNext: { humor = humor.moved(by: 1) },
-                onPrevious: { humor = humor.moved(by: -1) },
-                onContinue: { isPresented = false }
-            )
-//        }
-        .environment(DesignSystem.shared)
+#Preview("Sober") {
+    MoodStepPreview(theme: .sober)
+}
+
+#Preview("Pop") {
+    MoodStepPreview(theme: .pop)
+}
+
+#Preview("Tech Nature") {
+    MoodStepPreview(theme: .techNature)
+}
+
+/// Mostra a tela de reflexão com a roleta interativa para o tema informado.
+private struct MoodStepPreview: View {
+    let theme: Theme
+    @State private var humor: Humor = .pleasant
+
+    var body: some View {
+        MoodStepView(
+            style: .reflection,
+            humor: humor,
+            onNext: { humor = humor.moved(by: 1) },
+            onPrevious: { humor = humor.moved(by: -1) },
+            onContinue: {}
+        )
+        .environment(DesignSystem.preview(theme: theme))
+    }
 }
 

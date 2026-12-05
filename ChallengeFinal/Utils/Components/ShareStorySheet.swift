@@ -59,7 +59,7 @@ struct ShareStorySheet: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .presentationDetents([.height(540)])
         .presentationCornerRadius(38)
-        .presentationBackground(designSystem.style.colors.backgroundPrimary)
+        .presentationBackground(designSystem.style.colors.background)
     }
     
     // MARK: - Header
@@ -100,7 +100,6 @@ struct ShareStorySheet: View {
             if selectedStyle == .transparent {
                 CheckerboardView()
             }
-            
             StoryCard(
                 challengeTitle: challengeTitle,
                 challengeDescription: challengeDescription,
@@ -114,7 +113,7 @@ struct ShareStorySheet: View {
         .clipShape(RoundedRectangle(cornerRadius: previewRadius))
         .overlay {
             RoundedRectangle(cornerRadius: previewRadius)
-                .stroke(designSystem.style.colors.strokeDefault, lineWidth: 1)
+                .stroke(designSystem.style.colors.textPrimary, lineWidth: 1)
         }
     }
     
@@ -148,7 +147,7 @@ struct ShareStorySheet: View {
             .padding(.horizontal, 13)
             .padding(.vertical, 8.5)
             .background(
-                isSelected ? designSystem.style.colors.backgroundInverse : Color.clear,
+                isSelected ? designSystem.style.colors.textPrimary : Color.clear,
                 in: RoundedRectangle(cornerRadius: 8)
             )
         }
@@ -162,7 +161,7 @@ struct ShareStorySheet: View {
     @ViewBuilder
     private func optionSwatch(_ style: StoryCardStyle, isSelected: Bool) -> some View {
         // Quando o botão está selecionado o fundo é escuro, então o contorno inverte.
-        let stroke = isSelected ? designSystem.style.colors.textInverse : designSystem.style.colors.strokeDefault
+        let stroke = isSelected ? designSystem.style.colors.textInverse : designSystem.style.colors.challengeCardStroke
         
         switch style {
         case .white:

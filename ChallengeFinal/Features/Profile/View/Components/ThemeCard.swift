@@ -35,25 +35,16 @@ struct ThemeCard: View {
             VStack(spacing: 4) {
                 icon
                     .frame(width: 40, height: 40)
-                    .environment(\.colorScheme, colorScheme == .dark ? .light : .dark)
+                    .environment(\.colorScheme, isSelected ? (colorScheme == .dark ? .light : .dark) : colorScheme)
                 Text(theme.displayName)
                     .font(designSystem.style.typography.subtitle3)
             }
-            /*
-             VStack(spacing: 4) {
-                 Image(theme.previewIcon)
-                     .resizable()
-                     .scaledToFit()
-                     .frame(width: 40, height: 40)
-                 Text(theme.displayName)
-                     .font(designSystem.style.typography.subtitle3)
-             }
-             */
             .frame(width: 80, height: 90)
-            .foregroundStyle(isSelected ? colors.textInverse : colors.textPrimary)
-            .background(isSelected ? colors.fillPrimary : colors.backgroundPrimary)
+            // Selecionado: fundo fillPrimary (escuro no claro / claro no escuro), então o texto usa a cor de fundo.
+            .foregroundStyle(isSelected ? colors.themeProfileText : colors.textPrimary)
+            .background(isSelected ? colors.themeProfileButtonBackground : colors.themeProfileBackgroundNotSelected)
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.strokeDefault, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(colors.challengeCardStroke, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -87,7 +78,7 @@ struct ThemeCard: View {
 
 #Preview("Seleção interativa") {
     @Previewable @State var selected: Theme = .sober
-    let themes: [Theme] = [.sober, .bubblegum, .pop, .techNature]
+    let themes: [Theme] = [.sober, .pop, .techNature]
 
     HStack(spacing: 12) {
         ForEach(themes, id: \.self) { theme in

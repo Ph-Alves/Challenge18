@@ -25,30 +25,74 @@ struct SoberStyle: ThemeStyleProtocol {
         text4: .custom("SpecialGothic-Bold", size: 36, relativeTo: .title))
 
     
+    // MARK: - Cores
     let colors = ColorPalette(
-        backgroundPrimary: .soberBackgroundPrimary,
-        backgroundInverse: .soberBackgroundInverse,
-        fillPrimary: .soberFillPrimary,
-        fillPlaceholder: .soberFillPlaceholder,
-        fillConstantDark: .soberConstantDark,
-        fillConstantLight: .soberConstantLight,
+        
+        //específico da home:
+        todayWeekStroke: .soberTodayWeekStroke,
+        tomorrowWeekStroke: .soberTomorrowWeekStroke,
+        
+        //comuns para todos:
         textPrimary: .soberTextPrimary,
-        textSecondary: .soberTextSecondary,
         textInverse: .soberTextInverse,
-        strokeDefault: .soberStrokeDefault,
-        strokeSecondary: .soberStrokeSecondary,
-        strokeMuted: .soberStrokeMuted,
-        emotionOtimo: .soberEmotionOtimo,
-        emotionAgradavel: .soberEmotionAgradavel,
-        emotionNeutro: .soberEmotionNeutro,
-        emotionDesagradavel: .soberEmotionDesagradavel,
-        emotionPessimo: .soberEmotionPessimo,
-//        emotionStroke: .soberEmotionStroke,
-        overlaySoft: .soberOverlaySoft,
-        overlayStrong: .soberOverlayStrong,
-        emotionBGFill: .soberEmotionBGFill,
-        strokeConstantDark: .soberConstantDark,
-        strokeConstantLight: .soberConstantLight)
+        background: .soberBackground,
+        textConstantLight: .textConstantLight,
+        
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .soberBackgroundInverse,
+        buttonPrimaryText: .soberTextInverse,
+        buttonSecondaryBackground: .soberBackground,
+        buttonSecondaryText: .soberTextPrimary,
+        buttonSecondaryStroke: .soberTextPrimary,
+        buttonTertiaryText: .soberTextPrimary,
+        
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .soberTextInverse,
+        
+        //cores da categoria
+        themeVeryPleasant: .soberVeryPleasant,
+        themePleasant: .soberPleasant,
+        themeNeutral: .soberNeutral,
+        themeVeryUnpleasant: .soberVeryUnpleasant,
+        themeUnpleasant: .soberUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .soberBackgroundInverse,
+        challengeCardStroke: .soberBackgroundInverse,
+        emotionComponentBackground: .fixed(.soberBackgroundInverse),
+        archivedCardBackground: .fixed(.soberTextInverse),
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .soberTextInverse,
+        feelingsBoardStroke: .soberConstantDark,
+        feelingsBarStroke: .soberTextPrimary,
+        feelingsChallengeCardStroke: .fixed(.soberBackgroundInverse),
+        emotionCardBackground: .fixed(.soberTextInverse),
+        emotionCardText: .soberTextPrimary,
+        emotionCardSelectedBackground: .fixed(.soberBackgroundInverse),
+        emotionCardSelectedText: .soberTextInverse,
+        emotionCardStroke: .fixed(.soberBackgroundInverse),
+        
+        //cores das categorias:
+        themeCognitiveColor: .soberTextPrimary,
+        themeSensorialColor: .soberTextPrimary,
+        themePhysicalColor: .soberTextPrimary,
+        themeSocialColor: .soberTextPrimary,
+        
+        //tela de perfil
+        profileInfoBackground: .soberConstantDark,
+        profileInfoText: .soberConstantLight,
+        profileInfoStroke: .popConstantLight,
+        themeProfileButtonBackground: .soberBackgroundInverse,
+        themeProfileText: .soberTextInverse,
+        themeProfileBackgroundNotSelected: .soberBackground, //nao precisa criar asset
+        backGroundCard: .soberBackgroundCard
+    )
+
         
     
     let icons = IconsSet(
@@ -76,16 +120,46 @@ struct SoberStyle: ThemeStyleProtocol {
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "profilePlaceholder",
         takePicturePlaceholder: "camera",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
-        tabBar: TabBarIcons(
-            challenge: (base: "challengeTabIcon", fill: "challengeTabFill"),
-            home: (base: "house", fill: "house.fill"),
-            feelings: (base: "chart.bar", fill: "chart.bar.fill"),
-            profile: (base: "person", fill: "person.fill")),
+        pauseIcon: "pause.fill",
+        challengeTab: .asset(base: "challengeTabIcon", selected: "challengeTabFill"),
         playIcon: "play.fill", handIcon: "handIcon")
+
     
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        circle: ChallengeCircleStyle(
+            openArt: .distinct,
+            textPlacement: .overlay,
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: .zero, textWidth: 216, usesInverseText: false, openArtWidth: nil),
+                cognitive: .init(rotation: Angle(degrees: -8), textOffset: CGSize(width: -50, height: 20), textWidth: 224, usesInverseText: true, openArtWidth: nil),
+                sensorial: .init(rotation: Angle(), textOffset: CGSize(width: 30, height: -35), textWidth: 224, usesInverseText: false, openArtWidth: nil),
+                social: .init(rotation: Angle(), textOffset: CGSize(width: 60, height: -70), textWidth: 224, usesInverseText: false, openArtWidth: nil)),
+            closedIconSize: 346),
+        homeCarousel: HomeCarouselStyle(slotDistance: 218, textBottomInset: nil),
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -135),
+                cognitive: CGSize(width: 0, height: -120),
+                sensorial: CGSize(width: -30, height: -105),
+                social: CGSize(width: 0, height: -120)),
+            actionsBottomPadding: 184),
+        challenges: ChallengesStyle(filterIconSize: 63, cardPlaceholderSize: nil, summaryPlaceholderSize: nil, summaryPhotoStrokeWidth: 0, archivedRowStrokeWidth: 2, archivedIconSize: 44, archivedIconBackground: nil),
+        // Selo 94x92 (altura flexível). Com foto: canto superior direito, vazando 20 pt para cima e 18 para a direita
+        humorBadge: HumorBadgeStyle(
+            showsLabel: true,
+            hasBackground: true,
+            usesHumorBackground: false,
+            imageWidth: 63,
+            minWidth: 94,
+            minHeight: 92,
+            topCornerRadius: 12,
+            bottomCornerRadius: 12,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 18, height: -20)),
+            withoutPhoto: .init(alignment: .bottomTrailing, offset: CGSize(width: -40, height: 0))))
+
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",
         backgroundAsset: "wheelBackground")
@@ -101,7 +175,7 @@ struct SoberStyle: ThemeStyleProtocol {
     let dialog = DialogStyle(
         titleFont: \.title3,
         uppercasedTitles: false,
-        border: .soberStrokeDefault,
+        border: .soberConfirmChallengeStroke,
         cardFill: nil,
         iconBackground: nil)
 }

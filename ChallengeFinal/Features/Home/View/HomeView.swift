@@ -75,7 +75,6 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
             }
             
-            
             VStack {
                 // Carrossel: categoria atual no centro e vizinhas (anterior/próxima) nas laterais
                 CategoryCarousel(current: store.currentCategory, slide: slide) {
@@ -97,9 +96,11 @@ struct HomeView: View {
                         }
                 )
                 
-                // Texto da respectiva categoria
-                CategoryText(category: store.currentCategory)
-                    .font(designSystem.currentTheme.style.typography.title3)
+                // Texto da respectiva categoria (nos temas com texto dentro do card, ele fica no carrossel)
+                if designSystem.style.layout.homeCarousel.textBottomInset == nil {
+                    CategoryText(category: store.currentCategory)
+                        .font(designSystem.currentTheme.style.typography.title3)
+                }
             }
             
             Spacer()
@@ -118,7 +119,7 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.vertical)
-        // Ocupa a tela toda: o overlay abaixo herda este tamanho. Sem isso o VStack fica só
+///Ocupa a tela toda: o overlay abaixo herda este tamanho. Sem isso o VStack fica só
         // da largura do conteúdo e o blur do pop-up vira uma faixa no meio.
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Pop-up de registro pendente: desafio concluído sem humor/foto (app fechado no meio).
@@ -136,6 +137,9 @@ struct HomeView: View {
         // O overlay não cobre a tab bar (ela fica fora da Home): escondemos enquanto o pop-up
         // está aberto, para ele ficar no meio da tela com o blur ocupando tudo.
         .toolbarVisibility(store.pendingRegistration == nil ? .automatic : .hidden, for: .tabBar)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(designSystem.style.colors.textPrimary)
+        .background(designSystem.style.colors.background)
         .onAppear() {
             // Prepara o array da semana atual (vai ser util quando tivemos o humor sendo registrado)
             interactor.getCurrentWeek()

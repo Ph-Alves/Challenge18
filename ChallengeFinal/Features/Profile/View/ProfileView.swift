@@ -57,9 +57,9 @@ struct ProfileView: View {
 
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(colors.background)
         .ignoresSafeArea(edges: .top)
-        .background(colors.backgroundPrimary)
-        .foregroundStyle(colors.textPrimary)
+//        .foregroundStyle(colors.textPrimary)
         .onAppear(perform: interactor.fetchProfile)
         // Foto: a View só avisa; o Interactor carrega e salva.
         .onChange(of: photoItem) { _, newItem in
@@ -104,6 +104,7 @@ struct ProfileView: View {
                     .font(typography.text2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(colors.textPrimary)
 
             HStack(spacing: 24) {
                 ForEach(store.themes, id: \.self) { theme in
@@ -186,7 +187,28 @@ private final class ProfileInteractorPreview: ProfileInteractorProtocol {
     }
 }
 
-#Preview {
+#Preview("Sober") {
+    DesignSystem.shared.currentTheme = .sober
+    let store = ProfileStore()
+    store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
+                        levelSubtitle: "07 dias priorizando seu bem estar :)")
+
+    return ProfileView(interactor: ProfileInteractorPreview(store: store), store: store)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Pop") {
+    DesignSystem.shared.currentTheme = .pop
+    let store = ProfileStore()
+    store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
+                        levelSubtitle: "07 dias priorizando seu bem estar :)")
+
+    return ProfileView(interactor: ProfileInteractorPreview(store: store), store: store)
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Tech") {
+    DesignSystem.shared.currentTheme = .techNature
     let store = ProfileStore()
     store.displayStreak(streakText: "0 dias", levelTitle: "começando :)",
                         levelSubtitle: "07 dias priorizando seu bem estar :)")

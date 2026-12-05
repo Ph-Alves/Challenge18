@@ -537,10 +537,10 @@ struct StoreTests {
         #expect(store.levelSubtitle == milestone.message)
     }
 
-    @Test func testingProfileStoreOffersOnlyPrototypeThemes() {
+    @Test func testingProfileStoreOffersAllThemes() {
         let store = ProfileStore()
 
-        #expect(store.themes == [.sober, .pop])
+        #expect(store.themes == [.sober, .pop, .techNature])
     }
 
     @Test func testingDisplayProfileUpdatesNameAndPhoto() {
@@ -599,7 +599,7 @@ struct StoreTests {
         #expect(store.draftName.isEmpty)
     }
 
-    @Test(arguments: [Theme.sober, .bubblegum, .pop, .techNature])
+    @Test(arguments: [Theme.sober, .pop, .techNature])
     func testingDisplayThemeUpdatesCurrentTheme(theme: Theme) {
         let store = ProfileStore()
 

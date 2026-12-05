@@ -24,7 +24,7 @@ struct PopStyle: ThemeStyleProtocol {
         title4: .custom(titleFont, size: 18, relativeTo: .title3),
 
         subtitle1: .custom(subtitleBold,     size: 22, relativeTo: .title2),
-        subtitle2: .custom(subtitleSemiBold, size: 18, relativeTo: .title3),
+        subtitle2: .custom(subtitleSemiBold, size: 14, relativeTo: .title3),
         subtitle3: .custom(subtitleBold,     size: 14, relativeTo: .subheadline),
 
         text1: .custom(textRegular, size: 20, relativeTo: .title2),
@@ -35,34 +35,70 @@ struct PopStyle: ThemeStyleProtocol {
     // MARK: - Cores
     let colors = ColorPalette(
         
-        //Base Colors
-        backgroundPrimary: .popConstantDark,
-        backgroundInverse: .popConstantDark,
-        fillPrimary: .popConstantLight,
-        fillPlaceholder: .popConstantLight,
-        fillConstantDark: .popConstantDark,
-        fillConstantLight: .popConstantGray,
+        //específico da home:
+        todayWeekStroke: .popConstantLight,
+        tomorrowWeekStroke: .popConstantGray,
+        
+        //comuns para todos:
         textPrimary: .popConstantLight,
-        textSecondary: .popConstantGray,
         textInverse: .popConstantDark,
-        strokeDefault: .popConstantLight,
-        strokeSecondary: .popConstantGray,
-        strokeMuted: .popConstantDark,
+        background: .popConstantDark,
+        textConstantLight: .textConstantLight,
         
-        // Emoções
-        emotionOtimo: .popVeryPleasant,
-        emotionAgradavel: .popPleasant,
-        emotionNeutro: .popNeutral,
-        emotionDesagradavel: .popUnpleasant,
-        emotionPessimo: .popVeryUnpleasant,
-//        emotionStroke: .popConstantDark,
+        //botoes -- comuns para todos
+        buttonPrimaryBackground: .popConstantLight,
+        buttonPrimaryText: .popConstantDark,
+        buttonSecondaryBackground: .popConstantDark,
+        buttonSecondaryText: .popConstantLight,
+        buttonSecondaryStroke: .popConstantLight,
+        buttonTertiaryText: .popConstantLight,
         
-        //to review
-        overlaySoft: .soberOverlaySoft,           // TODO
-        overlayStrong: .soberOverlayStrong,       // TODO
-        emotionBGFill: .soberEmotionBGFill,       // TODO
-        strokeConstantDark: .popConstantDark,
-        strokeConstantLight: .popConstantGray)
+        //específico para a tela de sortear desafio:
+        confirmChallengeStroke: .categoryColor,
+        
+        //específico para a tela de desafio aceito
+        acceptedCardBackground: .categoryColor,
+        AcceptedCardText: .popConstantLight,
+        
+        //cores da categoria
+        themeVeryPleasant: .popVeryPleasant,
+        themePleasant: .popPleasant,
+        themeNeutral: .popNeutral,
+        themeVeryUnpleasant: .popVeryUnpleasant,
+        themeUnpleasant: .popUnpleasant,
+        
+        //tela de desafios
+        iconCircleBackground: .popConstantLight,
+        challengeCardStroke: .popPhysical,
+        emotionComponentBackground: .fixed(.clear), // no Pop não tem essa cor
+        archivedCardBackground: .categoryColor,
+        
+        //tela de sentimentos
+        feelingsBoardBackground: .popConstantDark,
+        feelingsBoardStroke: .popConstantLight,
+        feelingsBarStroke: .popConstantLight,
+        feelingsChallengeCardStroke: .categoryColor,
+        emotionCardBackground: .emotionColor,
+        emotionCardText: .popConstantDark,
+        emotionCardSelectedBackground: .emotionColor,
+        emotionCardSelectedText: .popConstantDark,
+        emotionCardStroke: .emotionColor,
+        
+        //cores das categorias:
+        themeCognitiveColor: .popCognitive,
+        themeSensorialColor: .popSensorial,
+        themePhysicalColor: .popPhysical,
+        themeSocialColor: .popSocial,
+        
+        //tela de perfil
+        profileInfoBackground: .popConstantDark,
+        profileInfoText: .popConstantLight,
+        profileInfoStroke: .popConstantDark,
+        themeProfileButtonBackground: .popConstantLight,
+        themeProfileText: .popConstantDark,
+        themeProfileBackgroundNotSelected: .popConstantDark, //nao precisa criar asset
+        backGroundCard: .popConstantDark
+    )
 
     // MARK: - Ícones
     let icons = IconsSet(
@@ -88,29 +124,75 @@ struct PopStyle: ThemeStyleProtocol {
         placeholderCheckIcon: "popCheckIconPlaceholder",
         photoPlaceholder: "popPhotoPlaceholder",
         
-        archivedChallengeIcon: "archiveIcon",
+        archivedChallengeIcon: "popArchiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
         shareIcon: (base: "shareIcon", card: "shareIconCard"),
         retryIcon: (base: "retryIcon", card: "retryIconCard"),
         profilePlaceholder: "popProfilePlaceholder",
         takePicturePlaceholder: "popPhotoPlaceholder",
-        cameraIcon: "cameraIcon",
+        cameraIcon: "camera",
         nextIcon: "nextIcon",
-        pauseIcon: "pauseIcon",
+        pauseIcon: "pause.fill",
         
         //tabBar
-        tabBar: TabBarIcons(
-            challenge: (base: "dice", fill: "dice.fill"),
-            home:      (base: "house",            fill: "house.fill"),
-            feelings:  (base: "chart.bar",     fill: "chart.bar.fill"),
-            profile:   (base: "person",           fill: "person.fill")),
+        challengeTab: .system(base: "dice", selected: "dice.fill"),
         
-        playIcon: "play.fill", handIcon: "handIcon")
+        playIcon: "play.fill",
+        handIcon: "handIcon")
+
+    // MARK: - Layout
+    let layout = ThemeLayout(
+        // Valores tirados das telas do Pop no Figma (arte aberta redimensionada, texto sobre a arte).
+        // Offsets medidos a partir do centro da arte; a largura da lâmpada é estimada.
+        circle: ChallengeCircleStyle(
+            openArt: .distinct,
+            textPlacement: .overlay,
+            categories: CategoryValues(
+                physical: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: 149), textWidth: 224, usesInverseText: false, openArtWidth: 331),
+                cognitive: .init(rotation: Angle(), textOffset: CGSize(width: -3, height: 0), textWidth: 224, usesInverseText: false, openArtWidth: 371),
+                sensorial: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: -29), textWidth: 224, usesInverseText: false, openArtWidth: 355),
+                social: .init(rotation: Angle(), textOffset: CGSize(width: 0, height: 33), textWidth: 224, usesInverseText: false, openArtWidth: 331)),
+            closedIconSize: 311),
+        // 30 pt entre os cards (260x347, centro a 0,8 e lateral a 0,4 de um frame de 346).
+        // Texto no centro da faixa pintada na base do card
+        homeCarousel: HomeCarouselStyle(slotDistance: 185.5, textBottomInset: 34),
+        // TODO: valores estimados a olho pelas telas do Figma; conferir no app
+        challengeDisplay: ChallengeDisplayStyle(
+            circleOffsets: CategoryValues(
+                physical: CGSize(width: 0, height: -200),
+                cognitive: CGSize(width: 0, height: -157),
+                sensorial: CGSize(width: 0, height: -120),
+                social: CGSize(width: 0, height: -170)),
+            actionsBottomPadding: 184),
+        // Ícones de categoria dos filtros: 67x67; celular do estado sem foto (Figma)
+        challenges: ChallengesStyle(
+            filterIconSize: 67,
+            cardPlaceholderSize: CGSize(width: 96, height: 85),
+            summaryPlaceholderSize: CGSize(width: 218, height: 193),
+            summaryPhotoStrokeWidth: 1,
+            // Linha arquivada: sem borda, ícone num quadrado preto (TODO: tamanhos estimados do Figma)
+            archivedRowStrokeWidth: 0,
+            archivedIconSize: 40,
+            archivedIconBackground: .black),
+        // Só a imagem do humor (a estrela), sem texto nem fundo.
+        humorBadge: HumorBadgeStyle(
+            showsLabel: false,
+            hasBackground: false,
+            usesHumorBackground: false,
+            imageWidth: 70,
+            minWidth: 0,
+            minHeight: 0,
+            topCornerRadius: 0,
+            bottomCornerRadius: 0,
+            withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 25, height: -29)),
+            withoutPhoto: .init(alignment: .topTrailing, offset: CGSize(width: -52, height: 30))))
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(
-        pointerAsset: "wheelArrow",
-        backgroundAsset: nil)
+        pointerAsset: "popWheelarrow",
+        backgroundAsset: nil,
+        showsHumorGradient: true,
+        segmentBorderWidth: 4)
 
     // MARK: - Perfil
     let profile = ProfileStyle(
