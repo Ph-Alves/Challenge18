@@ -9,6 +9,9 @@ import SwiftUI
 
 // MARK: - Estado vazio
 struct ChallengesEmptyView: View {
+    
+    @Environment(DesignSystem.self) private var designSystem
+    
     let state: ChallengesEmptyState
 
     var body: some View {
@@ -21,6 +24,7 @@ struct ChallengesEmptyView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
+        .foregroundStyle(designSystem.style.colors.textPrimary)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 32)

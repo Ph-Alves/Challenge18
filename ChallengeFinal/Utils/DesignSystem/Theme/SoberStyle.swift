@@ -63,6 +63,7 @@ struct SoberStyle: ThemeStyleProtocol {
         //tela de desafios
         iconCircleBackground: .soberBackgroundInverse,
         challengeCardStroke: .soberBackgroundInverse,
+        registeredCardStroke: .categoryColor,
         emotionComponentBackground: .fixed(.soberBackgroundInverse),
         archivedCardBackground: .fixed(.soberTextInverse),
         
@@ -105,11 +106,11 @@ struct SoberStyle: ThemeStyleProtocol {
         ],
         
         feelingIcons: [
-            .veryUnpleasant: (base: "veryUnpleasantBase", humor: "veryUnpleasantHumor", card: "veryUnpleasantCard", white: "veryUnpleasantWhite"),
-            .unpleasant:     (base: "unpleasantBase",     humor: "unpleasantHumor",     card: "unpleasantCard",     white: "unpleasantWhite"),
-            .neutral:        (base: "neutralBase",        humor: "neutralHumor",        card: "neutralCard",        white: "neutralWhite"),
-            .pleasant:       (base: "plesantBase",        humor: "plesantHumor",        card: "pleasantCard",       white: "plesantWhite"),
-            .veryPleasant:   (base: "veryPleasantBase",   humor: "veryPleasantHumor",   card: "veryPleasantCard",   white: "veryPleasantWhite")
+            .veryUnpleasant: (base: "veryUnpleasantBase", humor: "veryUnpleasantHumor", card: "veryUnpleasantCard", white: "veryUnpleasantWhite", list: "veryUnpleasantHumor", listSelected: "soberVeryUnpleasantInverse"),
+            .unpleasant:     (base: "unpleasantBase",     humor: "unpleasantHumor",     card: "unpleasantCard",     white: "unpleasantWhite", list: "unpleasantHumor", listSelected: "soberUnpleasantInverse"),
+            .neutral:        (base: "neutralBase",        humor: "neutralHumor",        card: "neutralCard",        white: "neutralWhite", list: "neutralHumor", listSelected: "soberNeutralInverse"),
+            .pleasant:       (base: "plesantBase",        humor: "plesantHumor",        card: "pleasantCard",       white: "plesantWhite", list: "plesantHumor", listSelected: "soberPleasantInverse"),
+            .veryPleasant:   (base: "veryPleasantBase",   humor: "veryPleasantHumor",   card: "veryPleasantCard",   white: "veryPleasantWhite", list: "veryPleasantHumor", listSelected: "soberVeryPleasantInverse")
         ],
         
         placeholderCheckIcon: "placeholderCheckIcon",

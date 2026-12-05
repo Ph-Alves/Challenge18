@@ -63,6 +63,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         //tela de desafios
         iconCircleBackground: .techConstanceGreen,
         challengeCardStroke: .techConstanceGreen,
+        registeredCardStroke: .categoryColor,
         emotionComponentBackground: .categoryColor,
         archivedCardBackground: .fixed(.clear),
         
@@ -104,11 +105,11 @@ struct TechNatureStyle: ThemeStyleProtocol {
         ],
         
         feelingIcons: [
-            .veryUnpleasant: (base: "techVeryUnpleasantHumor", humor: "techVeryUnpleasantHumor", card: "techVeryUnpleasantWhite", white: "techVeryUnpleasantWhite"),
-            .unpleasant:     (base: "techVeryPleasantHumor",     humor: "techVeryPleasantHumor",     card: "techUnpleasantWhite",     white: "techUnpleasantWhite"),
-            .neutral:        (base: "techNeutralHumor",        humor: "techNeutralHumor",        card: "techNeutralWhite",        white: "techNeutralWhite"),
-            .pleasant:       (base: "techPleasantHumor",        humor: "techPleasantHumor",        card: "techPleasantWhite",       white: "techPleasantWhite"),
-            .veryPleasant:   (base: "techVeryPleasantHumor",   humor: "techVeryPleasantHumor",   card: "techVeryPleasantWhite",   white: "techVeryPleasantWhite")
+            .veryUnpleasant: (base: "techVeryUnpleasantHumor", humor: "techVeryUnpleasantHumor", card: "techVeryUnpleasantWhite", white: "techVeryUnpleasantWhite", list: "techVeryUnpleasantWhite", listSelected: "techVeryUnpleasantWhite"),
+            .unpleasant:     (base: "techVeryPleasantHumor",     humor: "techVeryPleasantHumor",     card: "techUnpleasantWhite",     white: "techUnpleasantWhite", list: "techUnpleasantWhite", listSelected: "techUnpleasantWhite"),
+            .neutral:        (base: "techNeutralHumor",        humor: "techNeutralHumor",        card: "techNeutralWhite",        white: "techNeutralWhite", list: "techNeutralWhite", listSelected: "techNeutralWhite"),
+            .pleasant:       (base: "techPleasantHumor",        humor: "techPleasantHumor",        card: "techPleasantWhite",       white: "techPleasantWhite", list: "techPleasantWhite", listSelected: "techPleasantWhite"),
+            .veryPleasant:   (base: "techVeryPleasantHumor",   humor: "techVeryPleasantHumor",   card: "techVeryPleasantWhite",   white: "techVeryPleasantWhite", list: "techVeryPleasantWhite", listSelected: "techVeryPleasantWhite")
         ],
         
         placeholderCheckIcon: "techCheckIconPlaceholder",
