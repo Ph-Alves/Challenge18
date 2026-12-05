@@ -54,4 +54,10 @@ struct ChallengesStyle {
     let summaryPlaceholderSize: CGSize?
     /// Espessura da borda na cor do humor em volta da foto do resumo. `0` = sem borda.
     let summaryPhotoStrokeWidth: CGFloat
+    /// Espessura da borda das linhas de desafios arquivados. `0` = sem borda.
+    let archivedRowStrokeWidth: CGFloat
+    /// Lado do ícone da categoria nas linhas de desafios arquivados.
+    let archivedIconSize: CGFloat
+    /// Fundo atrás do ícone da categoria nas linhas de arquivados. `nil` = sem fundo.
+    let archivedIconBackground: Color?
 }
