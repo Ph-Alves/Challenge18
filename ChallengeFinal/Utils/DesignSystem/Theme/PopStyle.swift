@@ -70,6 +70,7 @@ struct PopStyle: ThemeStyleProtocol {
         //tela de desafios
         iconCircleBackground: .popConstantLight,
         challengeCardStroke: .popPhysical,
+        registeredCardStroke: .categoryColor,
         emotionComponentBackground: .fixed(.clear), // no Pop não tem essa cor
         archivedCardBackground: .categoryColor,
         
@@ -125,8 +126,8 @@ struct PopStyle: ThemeStyleProtocol {
         
         archivedChallengeIcon: "popArchiveIcon",
         archivedInvertedChallengeIcon: "archiveInvertedIcon",
-        shareIcon: (base: "shareIcon", card: "shareIconCard"),
-        retryIcon: (base: "retryIcon", card: "retryIconCard"),
+        shareIcon: (base: "popShareIcon", card: "shareIconCard"),
+        retryIcon: (base: "popRetryIcon", card: "retryIconCard"),
         profilePlaceholder: "popProfilePlaceholder",
         takePicturePlaceholder: "popPhotoPlaceholder",
         cameraIcon: "camera",

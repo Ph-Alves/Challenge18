@@ -63,6 +63,7 @@ struct SoberStyle: ThemeStyleProtocol {
         //tela de desafios
         iconCircleBackground: .soberBackgroundInverse,
         challengeCardStroke: .soberBackgroundInverse,
+        registeredCardStroke: .categoryColor,
         emotionComponentBackground: .fixed(.soberBackgroundInverse),
         archivedCardBackground: .fixed(.soberTextInverse),
         

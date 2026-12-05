@@ -63,6 +63,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         //tela de desafios
         iconCircleBackground: .techConstanceGreen,
         challengeCardStroke: .techConstanceGreen,
+        registeredCardStroke: .categoryColor,
         emotionComponentBackground: .categoryColor,
         archivedCardBackground: .categoryColor,
         

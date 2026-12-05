@@ -11,8 +11,15 @@ import SwiftUI
 struct RegisteredActivityCard: View {
     @Environment(DesignSystem.self) private var designSystem
     var title: String
+    var category: ActivityCategory
     var humor: Humor?
     let photo: Image?
+
+    /// Borda na cor da categoria do desafio (ou cor fixa, conforme o tema).
+    private var strokeColor: Color {
+        let colors = designSystem.style.colors
+        return colors.resolve(colors.registeredCardStroke, for: category)
+    }
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -36,7 +43,7 @@ struct RegisteredActivityCard: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(designSystem.style.colors.challengeCardStroke, lineWidth: 1)
+                    .stroke(strokeColor, lineWidth: 1)
             )
 
             if let humor {
@@ -65,8 +72,8 @@ struct RegisteredActivityCard: View {
 private struct RegisteredActivityCardPreview: View {
     var body: some View {
         HStack(spacing: 24) {
-            RegisteredActivityCard(title: "Com foto e texto grande", humor: .veryPleasant, photo: Image(systemName: "person.crop.square.fill"))
-            RegisteredActivityCard(title: "Sem foto e sem humor", humor: nil, photo: nil)
+            RegisteredActivityCard(title: "Com foto e texto grande", category: .physical, humor: .veryPleasant, photo: Image(systemName: "person.crop.square.fill"))
+            RegisteredActivityCard(title: "Sem foto e sem humor", category: .social, humor: nil, photo: nil)
         }
         .padding(32)
     }

@@ -48,6 +48,7 @@ struct ColorPalette {
      //tela de desafios
      let iconCircleBackground: Color
      let challengeCardStroke: Color
+     let registeredCardStroke: CategoryColorRule // borda do RegisteredActivityCard (cor da categoria do desafio)
      let emotionComponentBackground: CategoryColorRule
      let archivedCardBackground: CategoryColorRule
      

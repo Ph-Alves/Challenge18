@@ -80,7 +80,7 @@ struct FeelingsListView: View {
                 ScrollView([.horizontal]) {
                     HStack(spacing: 13) {
                         ForEach(activities, id: \.activity) { entry in
-                            RegisteredActivityCard(title: entry.activity.name, humor: entry.activity.result?.humor, photo: entry.image)
+                            RegisteredActivityCard(title: entry.activity.name, category: entry.activity.category, humor: entry.activity.result?.humor, photo: entry.image)
                                 .frame(width: 150)
                                 .onTapGesture {
                                     redirectAction(entry.activity)
