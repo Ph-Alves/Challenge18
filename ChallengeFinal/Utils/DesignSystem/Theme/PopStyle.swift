@@ -169,7 +169,11 @@ struct PopStyle: ThemeStyleProtocol {
             filterIconSize: 67,
             cardPlaceholderSize: CGSize(width: 96, height: 85),
             summaryPlaceholderSize: CGSize(width: 218, height: 193),
-            summaryPhotoStrokeWidth: 1),
+            summaryPhotoStrokeWidth: 1,
+            // Linha arquivada: sem borda, ícone num quadrado preto (TODO: tamanhos estimados do Figma)
+            archivedRowStrokeWidth: 0,
+            archivedIconSize: 40,
+            archivedIconBackground: .black),
         // Só a imagem do humor (a estrela), sem texto nem fundo.
         humorBadge: HumorBadgeStyle(
             showsLabel: false,

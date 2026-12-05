@@ -14,6 +14,7 @@ struct ArchivedChallengeRow: View {
     
     @Environment(DesignSystem.self) private var designSystem
     private var colors: ColorPalette { designSystem.style.colors }
+    private var challenges: ChallengesStyle { designSystem.style.layout.challenges }
     
     
     @State private var isRestoreAlertPresented = false
@@ -23,7 +24,14 @@ struct ArchivedChallengeRow: View {
             HStack(spacing: 10) {
                 Image(activity.category.defaultClosed)
                     .resizable()
-                    .frame(width: 44, height: 44)
+                    .scaledToFit()
+                    .padding(challenges.archivedIconBackground == nil ? 0 : 4)
+                    .frame(width: challenges.archivedIconSize, height: challenges.archivedIconSize)
+                    .background {
+                        if let background = challenges.archivedIconBackground {
+                            RoundedRectangle(cornerRadius: 6).fill(background)
+                        }
+                    }
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -53,16 +61,20 @@ struct ArchivedChallengeRow: View {
                 RoundedRectangle(cornerRadius: 9)
                     .fill(colors.resolve(colors.archivedCardBackground, for: activity.category))
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: 9)
-                    .stroke(designSystem.style.colors.textPrimary, lineWidth: 2)
-            )
+            .overlay {
+                if challenges.archivedRowStrokeWidth > 0 {
+                    RoundedRectangle(cornerRadius: 9)
+                        .stroke(colors.textPrimary, lineWidth: challenges.archivedRowStrokeWidth)
+                }
+            }
             .accessibilityElement(children: .combine)
 
             CircleIconButton(
                 icon: designSystem.style.icons.retryIcon.card,
                 size: 20,
                 padding: 10,
+                // O fundo do círculo é a cor "de destaque" do tema; o ícone usa a cor de fundo da tela.
+                iconColor: colors.background,
                 action: {
                     isRestoreAlertPresented = true
                 }
@@ -90,6 +102,7 @@ struct ArchivedChallengeRow: View {
         archived: true
     )
     activity.archivedAt = Date()
+    DesignSystem.shared.currentTheme = .pop
 
     return ArchivedChallengeRow(activity: activity, onRestore: {})
         .environment(DesignSystem.shared)

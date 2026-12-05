@@ -41,9 +41,16 @@ var body: some View {
         }
         .background(designSystem.style.colors.background)
         .foregroundStyle(designSystem.style.colors.textPrimary)
-        .navigationTitle("desafios arquivados")
         .navigationBarTitleDisplayMode(.inline)  
         .toolbar {
+            // O título é um Text nosso (e não `navigationTitle`) para usar a cor do tema:
+            // o título do sistema segue o modo claro/escuro, que não acompanha o fundo fixo do Pop.
+            ToolbarItem(placement: .principal) {
+                Text("desafios arquivados")
+                    .font(.headline)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+            }
             ToolbarItem(placement: .topBarLeading) {
                 Button(role: .close) {
                     interactor.closeArchived()
@@ -98,7 +105,7 @@ var body: some View {
 import SwiftData
 
 @MainActor
-private func makeArchivedPreview(seeded: Bool) -> some View {
+private func makeArchivedPreview(seeded: Bool, theme: Theme = .pop) -> some View {
     // Container em memória: nada vai para o banco de verdade.
     let container = try! ModelContainer(
         for: Activity.self, ActivityResult.self,
@@ -137,7 +144,7 @@ private func makeArchivedPreview(seeded: Bool) -> some View {
     } else {
         store.displayArchivedChallenges([], emptyState: .noArchived)
     }
-
+    DesignSystem.shared.currentTheme = theme
     return ArchivedChallengesView(interactor: interactor, store: store)
         .environment(DesignSystem.shared)
         .modelContainer(container)
@@ -145,6 +152,14 @@ private func makeArchivedPreview(seeded: Bool) -> some View {
 
 #Preview("com arquivados") {
     makeArchivedPreview(seeded: true)
+}
+
+#Preview("Tech Nature") {
+    makeArchivedPreview(seeded: true, theme: .techNature)
+}
+
+#Preview("Sober") {
+    makeArchivedPreview(seeded: true, theme: .sober)
 }
 
 #Preview("vazio") {
