@@ -1,5 +1,5 @@
 //
-//  ReminderSchedulerServiceTests.swift
+//  ReminderSchedulerWorkerTests.swift
 //  ChallengeFinalTests
 //
 //  Created by Débora Cristina Silva Ferreira on 27/11/26.
@@ -10,7 +10,7 @@ import SwiftData
 import Testing
 @testable import ChallengeFinal
 
-// MARK: - Doubles (os Workers que o Service usa, sem tocar no sistema)
+// MARK: - Doubles (os Workers que o Worker usa, sem tocar no sistema)
 
 /// Worker de notificação falso: não pede permissão nem agenda nada de verdade, só anota as chamadas.
 /// `@MainActor` porque o `NotificationWorkerProtocol` também é.
@@ -54,8 +54,8 @@ private enum ReminderTestError: Error {
 // MARK: - Tests
 
 @MainActor
-@Suite("Tests for ReminderSchedulerService")
-struct ReminderSchedulerServiceTests {
+@Suite("Tests for ReminderSchedulerWorker")
+struct ReminderSchedulerWorkerTests {
 
     // MARK: - Auxiliadores
 
@@ -66,7 +66,7 @@ struct ReminderSchedulerServiceTests {
     }()
 
     private struct SUT {
-        let service: ReminderSchedulerService
+        let worker: ReminderSchedulerWorker
         let preferences: PreferencesWorkerMock
         let notifications: NotificationWorkerMock
         let activityRepository: GenericRepository<Activity>
@@ -76,10 +76,10 @@ struct ReminderSchedulerServiceTests {
         let preferences = PreferencesWorkerMock()
         let notifications = NotificationWorkerMock()
         let activityRepository = GenericRepository<Activity>(context: modelContainer.mainContext)
-        let service = ReminderSchedulerService(preferences: preferences,
+        let worker = ReminderSchedulerWorker(preferences: preferences,
                                                activityRepository: activityRepository,
                                                notifications: notifications)
-        return SUT(service: service, preferences: preferences,
+        return SUT(worker: worker, preferences: preferences,
                    notifications: notifications, activityRepository: activityRepository)
     }
 
@@ -97,7 +97,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         sut.preferences.notificationsEnabled = isOn
 
-        #expect(sut.service.isEnabled == isOn)
+        #expect(sut.worker.isEnabled == isOn)
     }
 
     // MARK: - refresh
@@ -107,7 +107,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         sut.preferences.notificationsEnabled = false
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.cancelCount == 1)
         #expect(sut.notifications.scheduleCalls.isEmpty)
@@ -118,7 +118,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         sut.preferences.notificationsEnabled = true
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [false])
         #expect(sut.notifications.cancelCount == 0)
@@ -130,7 +130,7 @@ struct ReminderSchedulerServiceTests {
         sut.preferences.notificationsEnabled = true
         try addCompletedActivity(to: sut)
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [true])
     }
@@ -141,7 +141,7 @@ struct ReminderSchedulerServiceTests {
         sut.preferences.notificationsEnabled = true
         try addCompletedActivity(to: sut, daysAgo: 1)
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [false])
     }
@@ -153,7 +153,7 @@ struct ReminderSchedulerServiceTests {
         try sut.activityRepository.add(Activity(category: .cognitive, result: nil,
                                                 createdAt: Date(), name: "Arquivada", description: "", archived: true))
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [false])
     }
@@ -164,8 +164,8 @@ struct ReminderSchedulerServiceTests {
         sut.preferences.notificationsEnabled = true
         try addCompletedActivity(to: sut)
 
-        await sut.service.refresh()
-        await sut.service.refresh()
+        await sut.worker.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [true, true])
     }
@@ -176,7 +176,7 @@ struct ReminderSchedulerServiceTests {
         sut.preferences.notificationsEnabled = true
         sut.notifications.scheduleError = ReminderTestError.failed
 
-        await sut.service.refresh()
+        await sut.worker.refresh()
 
         #expect(sut.notifications.scheduleCalls == [false])
         #expect(sut.preferences.notificationsEnabled == true)
@@ -187,7 +187,7 @@ struct ReminderSchedulerServiceTests {
     @Test func testingSetEnabledOnGrantedSavesPreferenceAndSchedules() async throws {
         let sut = makeSUT()
 
-        let enabled = try await sut.service.setEnabled(true)
+        let enabled = try await sut.worker.setEnabled(true)
 
         #expect(enabled == true)
         #expect(sut.notifications.requestCount == 1)
@@ -200,7 +200,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         sut.notifications.granted = false
 
-        let enabled = try await sut.service.setEnabled(true)
+        let enabled = try await sut.worker.setEnabled(true)
 
         #expect(enabled == false)
         #expect(sut.preferences.notificationsEnabled == false)
@@ -213,7 +213,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         try addCompletedActivity(to: sut)
 
-        _ = try await sut.service.setEnabled(true)
+        _ = try await sut.worker.setEnabled(true)
 
         #expect(sut.notifications.scheduleCalls == [true])
     }
@@ -223,7 +223,7 @@ struct ReminderSchedulerServiceTests {
         let sut = makeSUT()
         sut.preferences.notificationsEnabled = true
 
-        let enabled = try await sut.service.setEnabled(false)
+        let enabled = try await sut.worker.setEnabled(false)
 
         #expect(enabled == false)
         #expect(sut.notifications.requestCount == 0)
@@ -238,7 +238,7 @@ struct ReminderSchedulerServiceTests {
         sut.notifications.requestError = ReminderTestError.failed
 
         await #expect(throws: ReminderTestError.self) {
-            _ = try await sut.service.setEnabled(true)
+            _ = try await sut.worker.setEnabled(true)
         }
 
         #expect(sut.preferences.notificationsEnabled == false)

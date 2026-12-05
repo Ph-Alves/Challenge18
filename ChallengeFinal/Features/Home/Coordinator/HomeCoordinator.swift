@@ -49,13 +49,18 @@ final class HomeCoordinator: HomeRouting {
     }
 
     // Abre o fluxo já num step do meio (app encerrado e reaberto). O `startActivityFlow` é o caso `.draw`.
-    func resumeActivityFlow(category: ActivityCategory, step initialStep: ActivityStep) {
+    func resumeActivityFlow(category: ActivityCategory, step initialStep: ActivityStep, isResumingRegistration: Bool = false) {
         //ok, isso é uma closure para "quando o fluxo acabar, execute o onfinish).
         //o self aqui remete a HomeCoordinator, pois foi ele quem "escreveu o bilhete".
-        let flow = ActivityCoordinator(selectedCategory: category, initialStep: initialStep, onFinish: { [weak self] in
+        let flow = ActivityCoordinator(selectedCategory: category, initialStep: initialStep, isResumingRegistration: isResumingRegistration, onFinish: { [weak self] in
             self?.step = .home
         })
         step = .activity(flow)
+    }
+
+    // "Reflita!" no pop-up: reabre o fluxo no step pendente (humor ou foto) de um desafio já concluído.
+    func resumePendingRegistration(category: ActivityCategory, step: ActivityStep) {
+        resumeActivityFlow(category: category, step: step, isResumingRegistration: true)
     }
     
     // Chama o builder para montar a view da home (não tem fluxo na home necessariamente)

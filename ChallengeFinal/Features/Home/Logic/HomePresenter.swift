@@ -14,6 +14,9 @@ protocol HomePresenterProtocol: AnyObject {
     func presentCategory(_ category: ActivityCategory)
     func presentWeek(days: [(date: Date, humor: Humor?)])
     func presentActivityFlow()
+    func presentPendingRegistration(title: String, completedAt: Date, category: ActivityCategory)
+    func presentPendingRegistrationDismissed()
+    func presentResumeRegistration(category: ActivityCategory, step: ActivityStep)
 }
 
 // MARK: - Class
@@ -70,5 +73,23 @@ final class HomePresenter: HomePresenterProtocol {
     // Só repassa: quem abre a tela é a Store, via Coordinator.
     func presentActivityFlow() {
         store?.displayActivityFlow()
+    }
+
+    // Pop-up de registro pendente: título do desafio, data de conclusão (dd/MM/aaaa) e categoria.
+    func presentPendingRegistration(title: String, completedAt: Date, category: ActivityCategory) {
+        store?.displayPendingRegistration(
+            PendingRegistrationViewModel(title: title,
+                                         completedAt: "finalizado em: \(Formatters.shortDate(completedAt))",
+                                         category: category)
+        )
+    }
+
+    func presentPendingRegistrationDismissed() {
+        store?.displayPendingRegistration(nil)
+    }
+
+    // Só repassa: quem reabre o fluxo é a Store, via Coordinator.
+    func presentResumeRegistration(category: ActivityCategory, step: ActivityStep) {
+        store?.displayResumeRegistration(category: category, step: step)
     }
 }

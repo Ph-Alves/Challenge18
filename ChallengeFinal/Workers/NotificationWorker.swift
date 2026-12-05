@@ -10,7 +10,7 @@ import UserNotifications
 /// O que o resto do app enxerga do Worker de notificações.
 ///
 /// O Worker só EXECUTA no sistema (pedir permissão, agendar, cancelar). Ele não decide
-/// nada: quem decide se o lembrete deve existir hoje é o `ReminderSchedulerService`.
+/// nada: quem decide se o lembrete deve existir hoje é o `ReminderSchedulerWorker`.
 protocol NotificationWorkerProtocol {
     /// Pede ao usuário a permissão para mostrar notificações. Devolve `true` se foi concedida.
     func requestAuthorization() async throws -> Bool
@@ -27,7 +27,7 @@ protocol NotificationWorkerProtocol {
 /// - Uma notificação local é entregue pelo SISTEMA, no horário marcado, mesmo com o app
 ///   fechado. O app NÃO roda código quando ela toca, então não dá para "reagendar a de
 ///   amanhã" no momento em que ela chega.
-/// - Por isso agendamos uma JANELA de vários dias de uma vez (um lembrete por dia, cada um com o seu identificador). Quem renova a janela é o `ReminderSchedulerService`,
+/// - Por isso agendamos uma JANELA de vários dias de uma vez (um lembrete por dia, cada um com o seu identificador). Quem renova a janela é o `ReminderSchedulerWorker`,
 ///   chamando `scheduleReminder` quando o usuário liga o toggle, conclui uma atividade ou
 ///   abre o app.
 /// - Se o usuário ficar mais de `daysAhead` dias sem abrir o app, os lembretes acabam sozinhos.
@@ -72,7 +72,7 @@ struct NotificationWorker: NotificationWorkerProtocol {
     ///
     /// ATENÇÕES
     /// - Não verifica a permissão: sem permissão o `add` funciona, mas o iOS nunca entrega.
-    ///   Quem cuida disso é o Service, que só agenda se o toggle estiver ligado (e ele só
+    ///   Quem cuida disso é o `ReminderSchedulerWorker`, que só agenda se o toggle estiver ligado (e ele só
     ///   fica ligado se a permissão foi concedida).
     /// - Se o `add` falhar no meio, o erro sobe e os dias anteriores já ficam agendados
     ///   (janela parcial). A próxima chamada refaz tudo do zero.
@@ -106,7 +106,7 @@ struct NotificationWorker: NotificationWorkerProtocol {
     ///   notificações do aparelho continua lá.
     /// - Também remove o identificador antigo `daily-reminder`, de quando existia um único
     ///   lembrete, para quem atualizou o app não ficar com um lembrete órfão.
-    /// - É chamada pelo `scheduleReminder` (para limpar a janela antiga) e pelo Service
+    /// - É chamada pelo `scheduleReminder` (para limpar a janela antiga) e pelo `ReminderSchedulerWorker`
     ///   quando o toggle é desligado.
     func cancelReminder() {
         let calendar = Calendar.current

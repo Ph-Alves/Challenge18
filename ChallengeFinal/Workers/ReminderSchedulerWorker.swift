@@ -1,5 +1,5 @@
 //
-//  ReminderSchedulerService.swift
+//  ReminderSchedulerWorker.swift
 //  ChallengeFinal
 //
 //  Created by Débora Cristina Silva Ferreira on 27/11/26.
@@ -12,7 +12,7 @@ import SwiftData
 ///
 /// Os Interactors e o `RootView` não conhecem `UserDefaults`, permissão nem agendamento:
 /// só pedem `setEnabled` (toggle) ou `refresh` ("algo mudou, confira o lembrete").
-protocol ReminderSchedulerServiceProtocol {
+protocol ReminderSchedulerWorkerProtocol {
     /// `true` se o usuário deixou o lembrete ligado (e a permissão foi concedida).
     var isEnabled: Bool { get }
     /// Deixa o lembrete no estado certo, de acordo com o toggle e com as atividades de hoje.
@@ -35,7 +35,7 @@ protocol ReminderSchedulerServiceProtocol {
 ///
 /// Dependências (todas por protocolo/repositório, para testar sem tocar no sistema):
 /// preferência do toggle, atividades salvas e o Worker de notificações.
-struct ReminderSchedulerService: ReminderSchedulerServiceProtocol {
+struct ReminderSchedulerWorker: ReminderSchedulerWorkerProtocol {
     let preferences: PreferencesWorkerProtocol
     let activityRepository: GenericRepository<Activity>
     let notifications: NotificationWorkerProtocol
@@ -106,11 +106,11 @@ struct ReminderSchedulerService: ReminderSchedulerServiceProtocol {
     }
 }
 
-extension ReminderSchedulerService {
-    /// Monta o Service de produção com os Workers reais e o `ModelContext` do app.
+extension ReminderSchedulerWorker {
+    /// Monta o Worker de produção com os Workers reais e o `ModelContext` do app.
     /// Usado pelos Builders e pelo `RootView`, para a montagem ficar num lugar só.
-    static func make(context: ModelContext) -> ReminderSchedulerService {
-        ReminderSchedulerService(
+    static func make(context: ModelContext) -> ReminderSchedulerWorker {
+        ReminderSchedulerWorker(
             preferences: PreferencesWorker(),
             activityRepository: GenericRepository<Activity>(context: context),
             notifications: NotificationWorker()

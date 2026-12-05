@@ -79,10 +79,10 @@ struct RootView: View {
         designSystem.currentTheme = profile.theme
     }
     
-    /// Pede ao Service para deixar o lembrete diário no estado certo. É seguro chamar sempre
+    /// Pede ao Worker para deixar o lembrete diário no estado certo. É seguro chamar sempre
     /// (idempotente): com o toggle desligado só cancela; com ele ligado refaz a janela,
     /// pulando hoje se o usuário já concluiu um desafio.
     private func refreshReminder() async {
-        await ReminderSchedulerService.make(context: context).refresh()
+        await ReminderSchedulerWorker.make(context: context).refresh()
     }
 }

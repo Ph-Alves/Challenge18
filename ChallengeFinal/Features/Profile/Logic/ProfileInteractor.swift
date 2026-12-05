@@ -43,7 +43,7 @@ final class ProfileInteractor: ProfileInteractorProtocol {
     let profileRepository: GenericRepository<Profile>
     let activityRepository: GenericRepository<Activity>
     let themeApplier: ThemeApplying
-    let reminderScheduler: ReminderSchedulerServiceProtocol
+    let reminderScheduler: ReminderSchedulerWorkerProtocol
 
 
     // MARK: - Estado interno
@@ -57,7 +57,7 @@ final class ProfileInteractor: ProfileInteractorProtocol {
          profileRepository: GenericRepository<Profile>,
          activityRepository: GenericRepository<Activity>,
          themeApplier: ThemeApplying,
-         reminderScheduler: ReminderSchedulerServiceProtocol) {
+         reminderScheduler: ReminderSchedulerWorkerProtocol) {
         self.presenter = presenter
         self.profileRepository = profileRepository
         self.activityRepository = activityRepository
@@ -84,7 +84,7 @@ final class ProfileInteractor: ProfileInteractorProtocol {
             presenter.presentProfile(profile)
             presenter.presentTheme(profile.theme)
 
-            // O toggle de notificações NÃO vem do `Profile`: vem da preferência guardada pelo Service.
+            // O toggle de notificações NÃO vem do `Profile`: vem da preferência guardada pelo Worker.
             // Sem isso, a tela abriria sempre com o toggle desligado.
             presenter.presentSettings(notifications: reminderScheduler.isEnabled)
         } catch {
@@ -154,17 +154,17 @@ final class ProfileInteractor: ProfileInteractorProtocol {
     /// FLUXO
     /// 1. A tela responde NA HORA: o toggle já mostra o valor pedido, antes de qualquer
     ///    coisa terminar (atualização otimista).
-    /// 2. Em segundo plano, o Service pede a permissão (só ao ligar), grava a preferência e
+    /// 2. Em segundo plano, o Worker pede a permissão (só ao ligar), grava a preferência e
     ///    agenda (ou cancela) os lembretes. O Interactor não conhece nada disso.
-    /// 3. Quando o Service responde, o toggle é corrigido com o estado FINAL:
+    /// 3. Quando o Worker responde, o toggle é corrigido com o estado FINAL:
     ///    - ligou e concedeu → continua ligado;
     ///    - ligou e o usuário NEGOU a permissão → volta para desligado e abre o alerta
     ///      "libere as notificações nos Ajustes";
     ///    - desligou → fica desligado, sem alerta, e os lembretes pendentes são removidos.
-    /// 4. Se o Service lançar erro, o toggle volta para desligado e o erro vai para o Presenter.
+    /// 4. Se o Worker lançar erro, o toggle volta para desligado e o erro vai para o Presenter.
     ///
     /// Se o usuário ligar e desligar rápido, vale a última preferência gravada: o `refresh()`
-    /// do Service sempre lê o valor atual antes de agendar.
+    /// do Worker sempre lê o valor atual antes de agendar.
     func updateNotifications(_ isOn: Bool) {
         presenter.presentSettings(notifications: isOn)
 

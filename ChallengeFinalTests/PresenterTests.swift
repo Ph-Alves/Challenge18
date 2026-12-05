@@ -798,7 +798,7 @@ struct PresenterTests {
         #expect(store.notifications == isOn)
     }
 
-    // O toggle vem do Service (via `presentSettings`), não do Profile:
+    // O toggle vem do Worker (via `presentSettings`), não do Profile:
     // reapresentar o perfil (ex.: depois de editar o nome) não pode desligá-lo.
     @Test func testingPresentProfileDoesNotOverrideNotificationsToggle() {
         let (presenter, store) = createProfilePresenterAndStore()
