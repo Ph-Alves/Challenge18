@@ -98,13 +98,9 @@ struct ProfileView: View {
     private var themesSection: some View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 2) {
-                if designSystem.currentTheme == .pop {
-                    Text("temas".uppercased())
-                        .font(typography.title1)
-                } else {
-                    Text("temas")
-                        .font(typography.title1)
-                }
+                Text("temas")
+                    .font(typography.title1)
+                    .themeTitleCase()
                 Text("escolha um tema e deixe o app a sua cara")
                     .font(typography.text2)
             }

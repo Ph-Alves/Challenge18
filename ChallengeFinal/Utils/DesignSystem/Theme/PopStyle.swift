@@ -181,7 +181,8 @@ struct PopStyle: ThemeStyleProtocol {
             topCornerRadius: 0,
             bottomCornerRadius: 0,
             withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 25, height: -29)),
-            withoutPhoto: .init(alignment: .topTrailing, offset: CGSize(width: -52, height: 30))))
+            withoutPhoto: .init(alignment: .topTrailing, offset: CGSize(width: -52, height: 30))),
+        text: TextStyle(titleCase: .uppercase, cardTitleIsBold: true))
 
     // MARK: - Roda de humor
     let humorWheel = HumorWheelStyle(

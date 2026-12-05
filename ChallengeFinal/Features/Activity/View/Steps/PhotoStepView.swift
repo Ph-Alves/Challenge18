@@ -101,16 +101,10 @@ struct PhotoStepView: View {
                     .padding(.bottom, 21)
             }
             
-            if designSystem.currentTheme == .pop {
-                let title = title.uppercased()
-                Text(title)
-                    .font(designSystem.style.typography.title2)
-                    .multilineTextAlignment(.center)
-            } else {
-                Text(title)
-                    .font(designSystem.style.typography.title2)
-                    .multilineTextAlignment(.center)
-            }
+            Text(title)
+                .font(designSystem.style.typography.title2)
+                .themeTitleCase()
+                .multilineTextAlignment(.center)
 
             Text(description)
                 .font(designSystem.style.typography.text2)

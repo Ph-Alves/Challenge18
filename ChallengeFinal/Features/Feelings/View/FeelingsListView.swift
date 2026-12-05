@@ -49,15 +49,10 @@ struct FeelingsListView: View {
                             .frame(width: 27, height: 27)
                     }
                     
-                    if designSystem.currentTheme == .pop {
-                        Text(humor.displayName.uppercased())
-                            .font(designSystem.currentTheme.style.typography.subtitle1)
-                            .bold()
-                    } else {
-                        Text(humor.displayName)
-                            .font(designSystem.currentTheme.style.typography.subtitle1)
-                            .bold()
-                    }
+                    Text(humor.displayName)
+                        .font(designSystem.currentTheme.style.typography.subtitle1)
+                        .themeTitleCase()
+                        .bold()
                     
                     Text("(\(count))")
                     

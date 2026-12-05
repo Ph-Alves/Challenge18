@@ -27,20 +27,12 @@ struct ChallengeDescription: View {
                     .scaledToFit()
                     .frame(width: 64, height: 64)
 
-                if designSystem.currentTheme == .pop {
-                    Text(challengeTitle)
-                        .font(designSystem.style.typography.text2)
-                        .foregroundStyle(designSystem.style.colors.AcceptedCardText)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                        .bold()
-                } else {
-                    Text(challengeTitle)
-                        .font(designSystem.style.typography.text2)
-                        .foregroundStyle(designSystem.style.colors.AcceptedCardText)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                }
+                Text(challengeTitle)
+                    .font(designSystem.style.typography.text2)
+                    .bold(designSystem.style.layout.text.cardTitleIsBold)
+                    .foregroundStyle(designSystem.style.colors.AcceptedCardText)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
             .padding(.vertical, 10)
             .padding(.horizontal, 32)
@@ -52,20 +44,12 @@ struct ChallengeDescription: View {
 
             
             VStack(spacing: 12) {
-                if designSystem.currentTheme == .pop {
-                    Text(challengeSubTitle.uppercased())
-                        .font(designSystem.style.typography.title2)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(designSystem.style.colors.textPrimary)
-                        
-                } else {
-                    Text(challengeSubTitle)
-                        .font(designSystem.style.typography.title2)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(designSystem.style.colors.textPrimary)
-                }
-                
-                
+                Text(challengeSubTitle)
+                    .font(designSystem.style.typography.title2)
+                    .themeTitleCase()
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+
                 Text(challengeDescription)
                     .font(designSystem.style.typography.text2)
                     .multilineTextAlignment(.center)

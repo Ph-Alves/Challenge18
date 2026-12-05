@@ -158,7 +158,8 @@ struct SoberStyle: ThemeStyleProtocol {
             topCornerRadius: 12,
             bottomCornerRadius: 12,
             withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 18, height: -20)),
-            withoutPhoto: .init(alignment: .bottomTrailing, offset: CGSize(width: -40, height: 0))))
+            withoutPhoto: .init(alignment: .bottomTrailing, offset: CGSize(width: -40, height: 0))),
+        text: TextStyle(titleCase: nil, cardTitleIsBold: false))
 
     let humorWheel = HumorWheelStyle(
         pointerAsset: "wheelArrow",

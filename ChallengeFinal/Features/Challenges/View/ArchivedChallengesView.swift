@@ -62,15 +62,10 @@ var body: some View {
     // MARK: - Cabeçalho
     private var header: some View {
         VStack(spacing: 16) {
-            if designSystem.currentTheme == .pop {
-                Text("mudou de ideia né?".uppercased())
-                    .font(designSystem.style.typography.title2)
-                    .accessibilityAddTraits(.isHeader)
-            } else {
-                Text("mudou de ideia né?")
-                    .font(designSystem.style.typography.title2)
-                    .accessibilityAddTraits(.isHeader)
-            }
+            Text("mudou de ideia né?")
+                .font(designSystem.style.typography.title2)
+                .themeTitleCase()
+                .accessibilityAddTraits(.isHeader)
             
             Text("você pode devolver o desafio para a lista do grupo de onde ele veio")
                 .font(designSystem.style.typography.text2)

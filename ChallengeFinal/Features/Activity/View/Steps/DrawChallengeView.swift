@@ -39,17 +39,11 @@ struct DrawChallengeView: View {
         VStack(alignment: .center, spacing: isSearching ? 0 : 28) {
             if !isSearching {
                 VStack(spacing: 17) {
-                    if designSystem.currentTheme == .pop {
-                        Text("atrás de um novo desafio?".uppercased())
-                            .font(designSystem.style.typography.title1)
-                            .multilineTextAlignment(.center)
-                            .contentTransition(.opacity)
-                    } else {
-                        Text("atrás de um novo desafio?")
-                            .font(designSystem.style.typography.title1)
-                            .multilineTextAlignment(.center)
-                            .contentTransition(.opacity)
-                    }
+                    Text("atrás de um novo desafio?")
+                        .font(designSystem.style.typography.title1)
+                        .themeTitleCase()
+                        .multilineTextAlignment(.center)
+                        .contentTransition(.opacity)
                     Text("chacoalhe seu iphone e desafie-se").font(designSystem.currentTheme.style.typography.text2)
                 }
                 .padding(.horizontal, 40)

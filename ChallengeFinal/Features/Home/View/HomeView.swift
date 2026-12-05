@@ -66,15 +66,10 @@ struct HomeView: View {
                 .padding(.bottom, 36)
             
             VStack {
-                if designSystem.currentTheme == .pop {
-                    // Titulo
-                    Text("oi, desafie-se!".uppercased())
-                        .font(designSystem.currentTheme.style.typography.title1)
-                } else {
-                    // Titulo
-                    Text("oi, desafie-se!")
-                        .font(designSystem.currentTheme.style.typography.title1)
-                }
+                // Titulo
+                Text("oi, desafie-se!")
+                    .font(designSystem.currentTheme.style.typography.title1)
+                    .themeTitleCase()
                 // Subtitulo
                 Text("aperte e encontre o desafio \nperfeito para você")
                     .font(designSystem.currentTheme.style.typography.text2)

@@ -78,13 +78,9 @@ struct MoodStepView: View {
     
     private var header: some View {
         VStack(spacing: 16) {
-            if designSystem.currentTheme == .pop {
-                Text("reflita!".uppercased())
-                    .font(typography.title2)
-            } else {
-                Text("reflita!")
-                    .font(typography.title2)
-            }
+            Text("reflita!")
+                .font(typography.title2)
+                .themeTitleCase()
             
             Text("como você se sentiu\ndurante esse desafio?")
                 .font(typography.text2)
