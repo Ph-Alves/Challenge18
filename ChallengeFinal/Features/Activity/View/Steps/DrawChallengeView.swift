@@ -41,6 +41,7 @@ struct DrawChallengeView: View {
                 VStack(spacing: 17) {
                     Text("atrás de um novo desafio?")
                         .font(designSystem.style.typography.title1)
+                        .themeTitleCase()
                         .multilineTextAlignment(.center)
                         .contentTransition(.opacity)
                     Text("chacoalhe seu iphone e desafie-se").font(designSystem.currentTheme.style.typography.text2)

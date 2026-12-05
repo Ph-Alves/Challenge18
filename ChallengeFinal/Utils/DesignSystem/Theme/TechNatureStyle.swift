@@ -171,7 +171,8 @@ struct TechNatureStyle: ThemeStyleProtocol {
             topCornerRadius: 53,
             bottomCornerRadius: 12,
             withPhoto: .init(alignment: .topTrailing, offset: CGSize(width: 16, height: -35)),
-            withoutPhoto: .init(alignment: .bottomLeading, offset: CGSize(width: 30, height: 10))))
+            withoutPhoto: .init(alignment: .bottomLeading, offset: CGSize(width: 30, height: 10))),
+        text: TextStyle(titleCase: nil, cardTitleIsBold: false))
 
     let humorWheel = HumorWheelStyle(
         pointerAsset: "techWheelArrow",

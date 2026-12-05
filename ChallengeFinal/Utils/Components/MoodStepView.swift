@@ -80,6 +80,7 @@ struct MoodStepView: View {
         VStack(spacing: 16) {
             Text("reflita!")
                 .font(typography.title2)
+                .themeTitleCase()
             
             Text("como você se sentiu\ndurante esse desafio?")
                 .font(typography.text2)

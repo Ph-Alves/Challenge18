@@ -66,9 +66,10 @@ struct HomeView: View {
                 .padding(.bottom, 36)
             
             VStack {
-                // Titutlo
+                // Titulo
                 Text("oi, desafie-se!")
                     .font(designSystem.currentTheme.style.typography.title1)
+                    .themeTitleCase()
                 // Subtitulo
                 Text("aperte e encontre o desafio \nperfeito para você")
                     .font(designSystem.currentTheme.style.typography.text2)

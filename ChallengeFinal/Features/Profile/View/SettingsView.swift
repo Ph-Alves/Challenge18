@@ -35,6 +35,7 @@ struct SettingsView: View {
                 Section {
                     Text("configurações")
                         .font(typography.title1)
+                        .themeTitleCase()
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 4, leading: 10, bottom: 0, trailing: 10))
                 }

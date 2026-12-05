@@ -51,6 +51,7 @@ struct FeelingsListView: View {
                     
                     Text(humor.displayName)
                         .font(designSystem.currentTheme.style.typography.subtitle1)
+                        .themeTitleCase()
                         .bold()
                     
                     Text("(\(count))")

@@ -16,6 +16,15 @@ struct ThemeLayout {
     let challengeDisplay: ChallengeDisplayStyle
     let challenges: ChallengesStyle
     let humorBadge: HumorBadgeStyle
+    let text: TextStyle
+}
+
+/// Caixa de texto dos títulos do tema.
+struct TextStyle {
+    /// `.uppercase` = títulos em maiúsculas (Pop). `nil` = o texto como foi escrito.
+    let titleCase: Text.Case?
+    /// `true` = o título do card de desafio (aceito e em andamento) em negrito.
+    let cardTitleIsBold: Bool
 }
 
 /// Um valor para cada categoria. Sem dicionário: esquecer uma categoria vira erro de compilação.

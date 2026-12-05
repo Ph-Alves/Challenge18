@@ -100,6 +100,7 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("temas")
                     .font(typography.title1)
+                    .themeTitleCase()
                 Text("escolha um tema e deixe o app a sua cara")
                     .font(typography.text2)
             }

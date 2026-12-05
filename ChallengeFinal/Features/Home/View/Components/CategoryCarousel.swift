@@ -57,8 +57,9 @@ struct CategoryCarousel: View {
             .overlay {
                 if let textBottomInset = designSystem.style.layout.homeCarousel.textBottomInset {
                     CategoryText(category: current.shifted(by: slot))
-                        .font(designSystem.style.typography.title3)
-                        .foregroundStyle(designSystem.style.colors.textInverse)
+                        .font(designSystem.style.typography.title1)
+                        .themeTitleCase()
+                        .foregroundStyle(designSystem.style.colors.textPrimary)
                         .lineLimit(1)
                         .offset(y: circleSize / 2 - textBottomInset)
                 }

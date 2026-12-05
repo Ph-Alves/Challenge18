@@ -71,8 +71,9 @@ var body: some View {
         VStack(spacing: 16) {
             Text("mudou de ideia né?")
                 .font(designSystem.style.typography.title2)
+                .themeTitleCase()
                 .accessibilityAddTraits(.isHeader)
-
+            
             Text("você pode devolver o desafio para a lista do grupo de onde ele veio")
                 .font(designSystem.style.typography.text2)
                 .fixedSize(horizontal: false, vertical: true)

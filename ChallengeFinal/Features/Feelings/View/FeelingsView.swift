@@ -34,6 +34,7 @@ struct FeelingsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("seus sentimentos")
                         .font(designSystem.currentTheme.style.typography.title1)
+                        .themeTitleCase()
                         .padding(.top, 24)
                     Text("acompanhe como tem se sentido")
                         .font(designSystem.currentTheme.style.typography.text2)

@@ -30,6 +30,7 @@ struct RegisteredActivityCard: View {
                     .truncationMode(.tail)
                     .lineLimit(1)
                     .font(designSystem.style.typography.text3)
+                    .themeTitleCase()
                     .foregroundStyle(designSystem.style.colors.textPrimary)
                     .padding(.leading, 2)
                     .padding(.trailing, humor == nil ? 0 : 30)

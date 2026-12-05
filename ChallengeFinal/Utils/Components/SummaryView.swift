@@ -123,6 +123,7 @@ struct SummaryView: View {
             
             Text(title)
                 .font(designSystem.currentTheme.style.typography.title3)
+                .themeTitleCase()
                 .foregroundStyle(designSystem.style.colors.textPrimary)
                 .padding(.top, 16)
             
