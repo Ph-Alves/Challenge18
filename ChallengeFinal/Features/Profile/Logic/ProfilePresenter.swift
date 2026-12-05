@@ -44,7 +44,7 @@ final class ProfilePresenter: ProfilePresenterProtocol {
     /// Nome, foto, streak
     func presentProfile(_ profile: Profile) {
         store?.displayProfile(
-            name: profile.name.isEmpty ? "nome" : profile.name,
+            name: profile.name.isEmpty ? String(localized: "nome") : profile.name,
             userPhoto: image(from: profile.profilePicture)
         )
         
@@ -79,7 +79,7 @@ final class ProfilePresenter: ProfilePresenterProtocol {
 
     func presentNotificationsDenied() {
         store?.displayPermissionAlert(
-            "Para ser lembrado dos desafios, libere as notificações nos Ajustes."
+            String(localized: "Para ser lembrado dos desafios, libere as notificações nos Ajustes.")
         )
     }
 
@@ -89,9 +89,9 @@ final class ProfilePresenter: ProfilePresenterProtocol {
 
         switch error {
         case PhotoLibraryError.loadFailed:
-            message = "Não foi possível carregar a foto. Tente outra."
+            message = String(localized: "Não foi possível carregar a foto. Tente outra.")
         default:
-            message = "Algo deu errado. Tente novamente."
+            message = String(localized: "Algo deu errado. Tente novamente.")
         }
 
         store?.displayError(message)
@@ -108,12 +108,12 @@ final class ProfilePresenter: ProfilePresenterProtocol {
     /// cada uma vale a partir do dia do marco.
     /// Ordem crescente; a última vale para sempre depois dela.
     let milestones: [(day: Int, title: String, message: String)] = [
-        (0,  "começando :)",          "o primeiro passo você já deu, agora falta se desafiar!"),
-        (3,  "pegou o ritmo",         "03 dias cuidando de você, continue assim!"),
-        (7,  "lenda da consistência", "07 dias priorizando seu bem estar!"),
-        (15, "virou rotina",          "15 dias provando que você consegue!"),
-        (20, "nova era?",             "estamos sem palavras com essa constância XD"),
-        (30, "ícone faz assim!",      "um mês inteiro de você em primeiro lugar <3")
+        (0,  String(localized: "começando :)"),          String(localized: "o primeiro passo você já deu, agora falta se desafiar!")),
+        (3,  String(localized: "pegou o ritmo"),         String(localized: "03 dias cuidando de você, continue assim!")),
+        (7,  String(localized: "lenda da consistência"), String(localized: "07 dias priorizando seu bem estar!")),
+        (15, String(localized: "virou rotina"),          String(localized: "15 dias provando que você consegue!")),
+        (20, String(localized: "nova era?"),             String(localized: "estamos sem palavras com essa constância XD")),
+        (30, String(localized: "ícone faz assim!"),      String(localized: "um mês inteiro de você em primeiro lugar <3"))
     ]
 
     /// O último marco que o usuário já alcançou (ex.: 5 dias -> variante dos 3 dias).
@@ -124,7 +124,9 @@ final class ProfilePresenter: ProfilePresenterProtocol {
 
     /// "0 dias", "03 dias", "15 dias" (dois dígitos).
     func streakText(for streak: Int) -> String {
-        streak == 0 ? "0 dias" : String(format: "%02ld %@", streak, streak == 1 ? "dia" : "dias")
+        let count = String(format: "%02ld", streak)
+        if streak == 0 { return String(localized: "0 dias") }
+        return streak == 1 ? String(localized: "\(count) dia") : String(localized: "\(count) dias")
     }
 
     // MARK: - Auxiliares

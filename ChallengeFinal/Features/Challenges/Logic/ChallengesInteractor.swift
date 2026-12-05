@@ -116,7 +116,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
         do {
             try repository.delete(activity)
         } catch {
-            presenter.presentError("não foi possível devolver o desafio. tente de novo.")
+            presenter.presentError(String(localized: "não foi possível devolver o desafio. tente de novo."))
         }
         refreshArchived()
     }
@@ -146,7 +146,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
         do {
             try repository.delete(selectedActivity)
         } catch {
-            presenter.presentError("não foi possível apagar o desafio. tente de novo.")
+            presenter.presentError(String(localized: "não foi possível apagar o desafio. tente de novo."))
             return
         }
         
@@ -160,7 +160,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
     /// então é gerada aqui, na hora do toque, e não fica guardada na Store.
     func shareStory(style: StoryCardStyle?) {
         guard let selectedActivity, let image = makeStoryImage(for: selectedActivity, style: style) else {
-            presenter.presentError("não foi possível preparar a imagem para compartilhar.")
+            presenter.presentError(String(localized: "não foi possível preparar a imagem para compartilhar."))
             return
         }
         
@@ -168,7 +168,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
             let fileURL = try share.makeShareFile(from: image)
             presenter.presentShareSheet(fileURL: fileURL)
         } catch {
-            presenter.presentError("não foi possível preparar a imagem para compartilhar.")
+            presenter.presentError(String(localized: "não foi possível preparar a imagem para compartilhar."))
         }
     }
     
@@ -318,7 +318,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
         } catch {
             result.humor = oldHumor
             presenter.presentMood(isPresented: false)
-            presenter.presentError("não foi possível salvar seu humor. tente de novo.")
+            presenter.presentError(String(localized: "não foi possível salvar seu humor. tente de novo."))
             return
         }
         
@@ -379,7 +379,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
         } catch {
             selectedActivity?.result?.photo = oldPhoto
             presenter.presentCameraClosed()
-            presenter.presentError("não foi possível salvar a nova foto. tente de novo.")
+            presenter.presentError(String(localized: "não foi possível salvar a nova foto. tente de novo."))
             return
         }
         
@@ -395,7 +395,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
         let photo = activity.result?.photo.flatMap { UIImage(data: $0) }
  
         let story = StoryCard(
-            challengeTitle: name.isEmpty ? "desafio concluído" : name,
+            challengeTitle: name.isEmpty ? String(localized: "desafio concluído") : name,
             challengeDescription: activity.activityDescription.trimmingCharacters(in: .whitespacesAndNewlines),
             challengePhoto: photo, challengeIcon: activity.category.defaultClosed,
             style: style
@@ -422,7 +422,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
 
             presenter.presentChallenges(filtered, selectedCategory: selectedCategory,hasCompletedChallenges: !completed.isEmpty)
         } catch {
-            presenter.presentError("não foi possível carregar seus desafios.")
+            presenter.presentError(String(localized: "não foi possível carregar seus desafios."))
         }
     }
     
@@ -434,7 +434,7 @@ final class ChallengesInteractor: ChallengesInteractorProtocol {
                 .sorted { $0.createdAt > $1.createdAt } //CHANGE: descomentar após o ph inserir a data de criação na model
             presenter.presentArchivedChallenges(archived)
         } catch {
-            presenter.presentError("não foi possível carregar os arquivados.")
+            presenter.presentError(String(localized: "não foi possível carregar os arquivados."))
         }
     }
     

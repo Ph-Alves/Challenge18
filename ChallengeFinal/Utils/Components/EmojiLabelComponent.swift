@@ -48,7 +48,7 @@ struct EmojiLabelComponent: View {
                 .frame(width: highlighted ? badge.imageWidth : 81)
 
             if showsLabel {
-                Text(humor.rawValue)
+                Text(humor.displayName)
                     .foregroundStyle(designSystem.style.colors.textPrimary)
                     .font(highlighted ? designSystem.style.typography.text3 : designSystem.style.typography.subtitle2)
                     .fontWeight(.semibold)

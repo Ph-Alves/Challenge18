@@ -122,8 +122,8 @@ struct NotificationWorker: NotificationWorkerProtocol {
     /// Texto e som do lembrete. O mesmo conteúdo serve para todos os dias da janela.
     private func makeContent() -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
-        content.title = "Ainda dá tempo de se desafiar!"
-        content.body = "Que tal sair do piloto automático e fazer algo por você?"
+        content.title = String(localized: "Ainda dá tempo de se desafiar!")
+        content.body = String(localized: "Que tal sair do piloto automático e fazer algo por você?")
         content.sound = .default
         return content
     }

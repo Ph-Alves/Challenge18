@@ -5,6 +5,8 @@
 //  Created by Raquel Souza on 16/10/26.
 //
 
+import Foundation
+
 // MARK: - Enum de temas
 enum Theme: String, Codable, CaseIterable {
     case sober
@@ -13,9 +15,9 @@ enum Theme: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .sober: return "sober."
-        case .pop: return "pop!"
-        case .techNature: return "tech nature"
+        case .sober: return String(localized: "sober.")
+        case .pop: return String(localized: "pop!")
+        case .techNature: return String(localized: "tech nature")
         }
     }
     

@@ -134,17 +134,17 @@ enum ChallengesEmptyState: Equatable {
 
     var title: String {
         switch self {
-        case .noCompleted: "nenhum desafio concluído"
-        case .noResults: "nenhum desafio encontrado"
-        case .noArchived: "nada arquivado por aqui"
+        case .noCompleted: String(localized: "nenhum desafio concluído")
+        case .noResults: String(localized: "nenhum desafio encontrado")
+        case .noArchived: String(localized: "nada arquivado por aqui")
         }
     }
 
     var message: String {
         switch self {
-        case .noCompleted: "procure um novo desafio na home :)"
-        case .noResults: "tente buscar por outro título ou trocar a categoria."
-        case .noArchived: "quando você arquivar um desafio no sorteio, ele aparece nesta lista."
+        case .noCompleted: String(localized: "procure um novo desafio na home :)")
+        case .noResults: String(localized: "tente buscar por outro título ou trocar a categoria.")
+        case .noArchived: String(localized: "quando você arquivar um desafio no sorteio, ele aparece nesta lista.")
         }
     }
 }

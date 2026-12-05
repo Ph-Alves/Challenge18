@@ -56,7 +56,7 @@ struct FeelingsGraphView: View {
                             ZStack(alignment: .bottom) {
                                 let height = barHeight * fraction
                                 Capsule()
-                                    .fill(.gray)
+                                    .fill(designSystem.currentTheme.style.colors.resolve(.emotionColor, for: emotion))
                                     .frame(height: height)
                                 
                                 Capsule()
@@ -65,7 +65,7 @@ struct FeelingsGraphView: View {
                             .frame(width: 48, height: barHeight)
                             
                             //Nome do humor
-                            Text(emotion.rawValue.lowercased())
+                            Text(emotion.displayName.lowercased())
                                 .font(designSystem.currentTheme.style.typography.text3)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)

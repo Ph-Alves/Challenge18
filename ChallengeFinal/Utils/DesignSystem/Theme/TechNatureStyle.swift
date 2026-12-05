@@ -65,7 +65,7 @@ struct TechNatureStyle: ThemeStyleProtocol {
         challengeCardStroke: .techConstanceGreen,
         registeredCardStroke: .categoryColor,
         emotionComponentBackground: .categoryColor,
-        archivedCardBackground: .categoryColor,
+        archivedCardBackground: .fixed(.clear),
         
         //tela de sentimentos
         feelingsBoardBackground: .techConstanceWhite,
@@ -90,7 +90,8 @@ struct TechNatureStyle: ThemeStyleProtocol {
         profileInfoStroke: .techConstanceWhite,
         themeProfileButtonBackground: .techConstanceGreen,
         themeProfileText: .techConstanceWhite,
-        themeProfileBackgroundNotSelected: .techConstanceWhite //nao precisa criar asset
+        themeProfileBackgroundNotSelected: .techConstanceWhite, //nao precisa criar asset
+        backGroundCard: .techConstanceWhite
     )
         
     
@@ -152,7 +153,12 @@ struct TechNatureStyle: ThemeStyleProtocol {
         challenges: ChallengesStyle(
             filterIconSize: 63,
             cardPlaceholderSize: nil,
-            summaryPlaceholderSize: CGSize(width: 182, height: 190)),
+            summaryPlaceholderSize: CGSize(width: 182, height: 190),
+            summaryPhotoStrokeWidth: 0,
+            // Borda fina como no Figma (estimada: ~1 pt)
+            archivedRowStrokeWidth: 1,
+            archivedIconSize: 44,
+            archivedIconBackground: nil),
         // Selo em arco 107x111 (altura flexível).
         humorBadge: HumorBadgeStyle(
             showsLabel: true,

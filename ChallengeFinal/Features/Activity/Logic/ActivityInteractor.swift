@@ -1054,7 +1054,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     /// (depois do último vem o primeiro, e vice-versa).
     private func moveHumor(by offset: Int) {
         
-        let humor = (selectedHumor ?? .neutral).moved(by: offset)
+        // Sem humor escolhido, a roleta está mostrando o humor inicial da Store: o swipe parte dele.
+        let humor = (selectedHumor ?? .initial).moved(by: offset)
 
         selectedHumor = humor
         presenter.presentHumor(humor)

@@ -48,7 +48,30 @@ struct MoodStepView: View {
             continueButton.padding(.bottom, 60)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(colors.background)
+        .background {
+            colors.background
+                .overlay { humorGradient }
+                .ignoresSafeArea()
+        }
+    }
+
+    // MARK: - Degradê do humor
+
+    /// Do meio da tela para baixo, o fundo vai ganhando a cor do humor selecionado (só nos temas que pedem).
+    @ViewBuilder
+    private var humorGradient: some View {
+        if designSystem.style.humorWheel.showsHumorGradient {
+            LinearGradient(
+                stops: [
+                    .init(color: colors.background.opacity(0), location: 0.71),
+                    .init(color: colors.emotionColor(humor).opacity(0.8), location: 1)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            // Acompanha a troca de humor, como o emoji e o nome.
+            .animation(.easeInOut(duration: 0.2), value: humor)
+        }
     }
     
     // MARK: - Título
@@ -102,7 +125,7 @@ struct MoodStepView: View {
                 .scaledToFit()
                 .frame(width: 64, height: 64)
             
-            Text(humor.rawValue.lowercased())
+            Text(humor.displayName.lowercased())
                 .font(typography.subtitle2.bold())
                 .foregroundStyle(colors.textPrimary)
         }
