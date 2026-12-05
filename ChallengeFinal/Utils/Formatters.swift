@@ -36,4 +36,15 @@ enum Formatters {
                 .locale(locale)
         )
     }
+
+    /// Data curta no formato brasileiro: "25/03/2026".
+    static func shortDate(_ date: Date) -> String {
+        date.formatted(
+            .dateTime
+                .day(.twoDigits)
+                .month(.twoDigits)
+                .year()
+                .locale(Locale(identifier: "pt_BR"))
+        )
+    }
 }

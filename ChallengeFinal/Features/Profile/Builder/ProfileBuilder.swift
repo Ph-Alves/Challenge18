@@ -16,11 +16,7 @@ enum ProfileBuilder {
     static func build(context: ModelContext) -> ProfileView {
         let store = ProfileStore()
         let presenter = ProfilePresenter(store: store)
-        let reminderScheduler = ReminderSchedulerService(
-            preferences: PreferencesWorker(),
-            activityRepository: GenericRepository<Activity>(context: context),
-            notifications: NotificationWorker()
-        )
+        let reminderScheduler = ReminderSchedulerWorker.make(context: context)
         let interactor = ProfileInteractor(
             presenter: presenter,
             profileRepository: GenericRepository<Profile>(context: context),

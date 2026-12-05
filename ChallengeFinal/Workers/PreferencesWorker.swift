@@ -9,7 +9,7 @@ import Foundation
 
 /// Preferências do usuário guardadas no aparelho. Hoje só existe o toggle de notificações.
 ///
-/// `AnyObject` porque quem usa (o `ReminderSchedulerService`, que é uma struct) precisa
+/// `AnyObject` porque quem usa (o `ReminderSchedulerWorker`, que é uma struct) precisa
 /// GRAVAR a preferência sem que o `let` impeça a escrita.
 protocol PreferencesWorkerProtocol: AnyObject {
     /// `true` se o usuário ligou o lembrete diário. Começa `false`.

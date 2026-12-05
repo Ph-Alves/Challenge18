@@ -16,6 +16,7 @@ protocol ThemeStyleProtocol {
     var humorWheel: HumorWheelStyle { get }
     var photoFilter: PhotoFilter? { get }
     var profile: ProfileStyle { get }
+    var dialog: DialogStyle { get }
 }
 
 extension ThemeStyleProtocol {

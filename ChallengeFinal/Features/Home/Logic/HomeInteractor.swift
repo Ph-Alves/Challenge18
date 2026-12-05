@@ -15,6 +15,9 @@ protocol HomeInteractorProtocol: AnyObject {
     func previousCategory(current: ActivityCategory) // swipe para a direita
     func getCurrentWeek()                            // monta os dias da semana atual
     func startActivity()                             // toque no círculo de desafio
+    func checkPendingRegistration()                  // Home apareceu: há desafio concluído sem humor/foto?
+    func resumePendingRegistration()                 // "reflita!" no pop-up
+    func dismissPendingRegistration()                // "agora não" no pop-up
 }
 
 // MARK: - Class
@@ -28,13 +31,18 @@ final class HomeInteractor: HomeInteractorProtocol {
     private let repository: GenericRepository<Activity>
     private let presenter: HomePresenterProtocol
     private let haptics: HapticsWorkerProtocol
+    /// Onde o registro pendente fica salvo. Variável para os testes usarem um `UserDefaults` isolado.
+    private let defaults: UserDefaults
 
+    /// Registro pendente já validado, mostrado no pop-up. `nil` = nada para retomar.
+    private(set) var pendingRegistration: TemporaryData?
     
     // MARK: - Init
-    init(repository: GenericRepository<Activity>, presenter: HomePresenterProtocol, haptics: HapticsWorkerProtocol) {
+    init(repository: GenericRepository<Activity>, presenter: HomePresenterProtocol, haptics: HapticsWorkerProtocol, defaults: UserDefaults = .standard) {
         self.repository = repository
         self.presenter = presenter
         self.haptics = haptics
+        self.defaults = defaults
         // Liga a engine já na abertura da Home: assim o primeiro swipe
         // vibra junto com a troca, sem o atraso de criar a engine na hora.
         self.haptics.prepareHaptics()
@@ -117,6 +125,49 @@ final class HomeInteractor: HomeInteractorProtocol {
         presenter.presentActivityFlow()
     }
     
+    // MARK: - Registro pendente
+    //
+    // O usuário concluiu o desafio pelo cronômetro e fechou o app antes de registrar humor/foto.
+    // O `ActivityInteractor` deixou um registro pendente no `UserDefaults`; aqui a Home
+    // confere se ele ainda vale e oferece retomar o fluxo do ponto em que parou.
+
+    func checkPendingRegistration() {
+        guard let pending = TemporaryData.loadPending(from: defaults) else {
+            pendingRegistration = nil
+            return
+        }
+
+        // Só vale se a atividade ainda existe, não foi arquivada e é o mesmo resultado.
+        let activity = try? repository.getAll().first { $0.activityID == pending.activityID }
+        guard let activity,
+              !activity.archived,
+              activity.result?.resultID == pending.resultID else {
+            TemporaryData.clearPending(from: defaults)
+            pendingRegistration = nil
+            return
+        }
+
+        pendingRegistration = pending
+        presenter.presentPendingRegistration(title: pending.title.isEmpty ? activity.name : pending.title,
+                                             completedAt: activity.createdAt,
+                                             category: pending.category)
+    }
+
+    func resumePendingRegistration() {
+        guard let pendingRegistration else { return }
+        // O registro continua salvo: o `ActivityInteractor` o lê para restaurar e só apaga ao terminar.
+        presenter.presentPendingRegistrationDismissed()
+        presenter.presentResumeRegistration(category: pendingRegistration.category, step: pendingRegistration.step)
+        self.pendingRegistration = nil
+    }
+
+    func dismissPendingRegistration() {
+        // "agora não": o desafio continua em "Desafios" com o "reflita!"; o pop-up não volta.
+        TemporaryData.clearPending(from: defaults)
+        pendingRegistration = nil
+        presenter.presentPendingRegistrationDismissed()
+    }
+
     // MARK: - Private Functions
     
     /// Troca o grupo e vibra no mesmo instante, para o toque coincidir

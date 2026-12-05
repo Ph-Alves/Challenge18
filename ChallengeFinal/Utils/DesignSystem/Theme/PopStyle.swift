@@ -198,4 +198,17 @@ struct PopStyle: ThemeStyleProtocol {
     // MARK: - Perfil
     let profile = ProfileStyle(
         headerBackground: "popHeaderBackground")
+
+    // MARK: - Pop-ups
+    let dialog = DialogStyle(
+        titleFont: \.title2,
+        uppercasedTitles: true,
+        border: .clear,
+        cardFill: [
+            .cognitive: .popCognitive,
+            .physical: .popPhysical,
+            .sensorial: .popSensorial,
+            .social: .popSocial
+        ],
+        iconBackground: .popConstantDark)
 }

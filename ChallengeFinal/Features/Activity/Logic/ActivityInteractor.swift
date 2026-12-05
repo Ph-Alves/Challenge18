@@ -55,6 +55,26 @@ extension TemporaryData {
         }
         return snapshot
     }
+
+    // MARK: Registro pendente
+    //
+    // Diferente do snapshot dos Ajustes (que reabre o fluxo sozinho e expira em 1h), o registro
+    // pendente não expira: ele marca um desafio CONCLUÍDO pelo cronômetro cujo humor/foto ainda
+    // não foram registrados. Ao abrir o app, a Home pergunta se o usuário quer retomar ("reflita!").
+
+    /// Chave do registro pendente no `UserDefaults`.
+    static let pendingKey = "activity.pendingRegistration"
+
+    /// Devolve o registro pendente, se existir. Não apaga nada.
+    static func loadPending(from defaults: UserDefaults = .standard) -> TemporaryData? {
+        guard let data = defaults.data(forKey: pendingKey) else { return nil }
+        return try? JSONDecoder().decode(TemporaryData.self, from: data)
+    }
+
+    /// Apaga o registro pendente (concluído, descartado ou inválido).
+    static func clearPending(from defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: pendingKey)
+    }
 }
 
 // MARK: - Protocol
@@ -187,6 +207,10 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     /// É dele que sai a foto do story, e é ele que deve ser salvo no banco.
     var result: ActivityResult?
 
+    /// Textos do desafio concluído. Ficam aqui para o registro pendente (pop-up da Home)
+    /// conseguir reabrir o fluxo com o desafio completo.
+    var challengeTexts: (title: String, subtitle: String, description: String) = ("", "", "")
+
     /// Quando o cronômetro foi iniciado. `nil` = parado.
     /// O tempo é sempre calculado a partir desta data, nunca contado de 1 em 1.
     var timerStartDate: Date?
@@ -222,7 +246,7 @@ final class ActivityInteractor: ActivityInteractorProtocol {
     let motionFeedbackThreshold: Double = 0.3
     var isRaffling: Bool = false
     
-    let reminderScheduler: ReminderSchedulerServiceProtocol
+    let reminderScheduler: ReminderSchedulerWorkerProtocol
 
     // MARK: - Init
 
@@ -236,7 +260,7 @@ final class ActivityInteractor: ActivityInteractorProtocol {
          timer: TimerWorkerProtocol,
          liveActivity: WidgetWorkerProtocol,
          currentCategory: ActivityCategory,
-         reminderScheduler: ReminderSchedulerServiceProtocol,
+         reminderScheduler: ReminderSchedulerWorkerProtocol,
         ) {
         self.presenter = presenter
         self.activityRepository = activityRepository
@@ -300,21 +324,47 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         defer { defaults.removeObject(forKey: TemporaryData.key) }
 
         guard let snapshot = TemporaryData.load(from: defaults) else { return }
+        restore(from: snapshot)
+    }
 
+    /// Retoma o registro (humor e/ou foto) de um desafio já concluído, a partir do pop-up da Home.
+    ///
+    /// O registro pendente continua salvo até o usuário terminar a foto (ou sair do fluxo):
+    /// se o app fechar de novo no meio, o pop-up volta a aparecer.
+    /// Se a atividade não existe mais, o registro é descartado.
+    func restorePendingRegistration() {
+        guard let snapshot = TemporaryData.loadPending(from: defaults) else { return }
+        if !restore(from: snapshot) {
+            TemporaryData.clearPending(from: defaults)
+        }
+    }
+
+    /// Devolve ao Interactor (e à Store, pelo Presenter) o estado salvo no `snapshot`
+    /// e abre o step salvo (`.mood` ou `.photo`). Devolve `false` se a atividade não existe mais.
+    @discardableResult
+    private func restore(from snapshot: TemporaryData) -> Bool {
         do {
             guard let activity = try activityRepository.getAll().first(where: { $0.activityID == snapshot.activityID }),
                   let restoredResult = activity.result,
                   restoredResult.resultID == snapshot.resultID else {
-                return
+                return false
             }
 
             currentActivity = activity
             result = restoredResult
             selectedHumor = restoredResult.humor
             timerElapsed = restoredResult.time
+            challengeTexts = (snapshot.title, snapshot.subtitle, snapshot.description)
 
             // Sem isso o `continueFromPhoto()` não navega (ele exige `achievement`).
-            achievement = Achievement(title: snapshot.achievementTitle, description: snapshot.achievementDescription)
+            // A conquista pode ainda não ter chegado quando o app fechou: nesse caso, gera de novo.
+            let achievementTitle = snapshot.achievementTitle.isEmpty ? restoredResult.achievementTitle : snapshot.achievementTitle
+            let achievementDescription = snapshot.achievementDescription.isEmpty ? restoredResult.achievementDescription : snapshot.achievementDescription
+            if achievementTitle.isEmpty {
+                generateAchievement()
+            } else {
+                achievement = Achievement(title: achievementTitle, description: achievementDescription)
+            }
 
             // Os textos entram na Store ANTES da troca de step, para o step já abrir completo.
             if let humor = restoredResult.humor {
@@ -324,9 +374,42 @@ final class ActivityInteractor: ActivityInteractorProtocol {
                 title: snapshot.title,
                 subtitle: snapshot.subtitle,
                 description: snapshot.description)
-            presenter.presentPhoto()
+
+            if snapshot.step == .mood {
+                presenter.presentMood()
+            } else {
+                presenter.presentPhoto()
+            }
+            return true
         } catch {
             print("Erro ao restaurar o estado: \(error.localizedDescription)")
+            return false
+        }
+    }
+
+    /// Marca o desafio concluído como "registro pendente" no step informado (`.mood` ou `.photo`).
+    /// Se o app for fechado antes de terminar a foto, a Home oferece retomar daqui.
+    private func savePendingRegistration(step: ActivityStep) {
+        guard let currentActivity, let result else { return }
+
+        let pending = TemporaryData(
+            step: step,
+            category: category,
+            activityID: currentActivity.activityID,
+            resultID: result.resultID,
+            title: challengeTexts.title,
+            subtitle: challengeTexts.subtitle,
+            description: challengeTexts.description,
+            achievementTitle: achievement?.title ?? result.achievementTitle,
+            achievementDescription: achievement?.description ?? result.achievementDescription,
+            // Data de conclusão do desafio (mostrada no pop-up).
+            savedAt: currentActivity.createdAt
+        )
+
+        do {
+            defaults.set(try JSONEncoder().encode(pending), forKey: TemporaryData.pendingKey)
+        } catch {
+            print("Erro ao salvar o registro pendente: \(error.localizedDescription)")
         }
     }
     
@@ -463,11 +546,14 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         } catch {
             print("Erro ao adicionar entidade: \(error.localizedDescription)")
         }
+        challengeTexts = (title, subTitle, Description)
         // O `stopTimer()` acima ainda não tinha atividade para gerar a conquista: agora tem.
         generateAchievement()
-        // O usuário acabou de concluir o desafio de hoje: pede ao Service para refazer a janela
+        // Desafio concluído: até a foto ser registrada, ele fica pendente (pop-up ao reabrir o app).
+        savePendingRegistration(step: .mood)
+        // O usuário acabou de concluir o desafio de hoje: pede ao Worker para refazer a janela
         // de lembretes SEM o dia de hoje (o lembrete das 18h não deve tocar para quem já fez).
-        // Se o toggle estiver desligado, o Service só cancela e não agenda nada.
+        // Se o toggle estiver desligado, o Worker só cancela e não agenda nada.
         //
         // A Task captura só o `reminderScheduler`, e NÃO o `self`, de propósito:
         // - o lembrete é refeito mesmo que o usuário saia da tela logo em seguida;
@@ -488,6 +574,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         } catch {
             print("Erro ao salvar o banco: \(error.localizedDescription)")
         }
+        // Humor registrado: se o app fechar agora, o registro retoma direto na foto.
+        savePendingRegistration(step: .photo)
         presenter.presentPhoto()
     }
 
@@ -503,6 +591,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         cancelTimer()
         // O fluxo acabou: um snapshot que sobrou (voltou dos Ajustes sem o app morrer) não vale mais.
         defaults.removeObject(forKey: TemporaryData.key)
+        // Saiu do fluxo (concluído ou "sair" no humor): não há mais o que retomar pelo pop-up.
+        TemporaryData.clearPending(from: defaults)
         presenter.presentFlowFinished()
     }
 
@@ -946,6 +1036,8 @@ final class ActivityInteractor: ActivityInteractorProtocol {
         } catch {
             print("Erro ao salvar o banco: \(error.localizedDescription)")
         }
+        // Humor e foto registrados: o desafio não está mais pendente.
+        TemporaryData.clearPending(from: defaults)
         // O summary só abre com a conquista pronta: ela vai para a Store junto com a transição.
         if let achievement {
             presenter.presentSummary(achievement: achievement)

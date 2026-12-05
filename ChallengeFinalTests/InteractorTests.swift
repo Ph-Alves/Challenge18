@@ -30,6 +30,22 @@ final class HomePresenterSpy: HomePresenterProtocol {
     func presentActivityFlow() {
         
     }
+
+    private(set) var pendingRegistrations: [(title: String, completedAt: Date, category: ActivityCategory)] = []
+    private(set) var pendingDismissedCount = 0
+    private(set) var resumedRegistrations: [(category: ActivityCategory, step: ActivityStep)] = []
+
+    func presentPendingRegistration(title: String, completedAt: Date, category: ActivityCategory) {
+        pendingRegistrations.append((title, completedAt, category))
+    }
+
+    func presentPendingRegistrationDismissed() {
+        pendingDismissedCount += 1
+    }
+
+    func presentResumeRegistration(category: ActivityCategory, step: ActivityStep) {
+        resumedRegistrations.append((category, step))
+    }
 }
 
 /// Anota, em ordem, tudo que o Interactor pediu ao Presenter.
@@ -397,10 +413,10 @@ final class ProfilePresenterSpy: ProfilePresenterProtocol {
     func presentAlertsDismissed() { alertsDismissedCount += 1 }
 }
 
-/// Service de lembrete falso: responde na hora com o que o teste mandar e anota as chamadas.
-/// `@MainActor` porque o `ReminderSchedulerServiceProtocol` também é.
+/// Worker de lembrete falso: responde na hora com o que o teste mandar e anota as chamadas.
+/// `@MainActor` porque o `ReminderSchedulerWorkerProtocol` também é.
 @MainActor
-final class ReminderSchedulerMock: ReminderSchedulerServiceProtocol {
+final class ReminderSchedulerMock: ReminderSchedulerWorkerProtocol {
     var isEnabled = false
     /// O que `setEnabled(true)` devolve: `false` simula permissão negada.
     var setEnabledResult = true
@@ -915,6 +931,197 @@ struct InteractorTests {
 
         #expect(defaults.data(forKey: TemporaryData.key) == nil)
         #expect(sut.presenter.flowFinishedCount == 1)
+    }
+
+    // MARK: ActivityInteractor (registro pendente: app fechado depois de concluir o desafio)
+
+    @Test func testingCompleteActivitySavesPendingRegistrationAtMood() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+
+        sut.interactor.completeActivity(currentCategory: .physical, title: "título", subTitle: "sub", Description: "descrição")
+
+        let pending = try #require(TemporaryData.loadPending(from: defaults))
+        #expect(pending.step == .mood)
+        #expect(pending.activityID == sut.interactor.currentActivity?.activityID)
+        #expect(pending.title == "título")
+        #expect(pending.subtitle == "sub")
+        #expect(pending.description == "descrição")
+    }
+
+    @Test func testingSelectMoodMovesPendingRegistrationToPhoto() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+
+        sut.interactor.selectMood(humor: .pleasant)
+
+        #expect(TemporaryData.loadPending(from: defaults)?.step == .photo)
+    }
+
+    @Test func testingContinueFromPhotoClearsPendingRegistration() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+        sut.interactor.selectMood(humor: .pleasant)
+
+        sut.interactor.continueFromPhoto()
+
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingFinishActivityFlowClearsPendingRegistration() throws {
+        let defaults = makeIsolatedDefaults()
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+
+        sut.interactor.finishActivityFlow()
+
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingRestorePendingRegistrationAtMoodReopensMoodWithChallenge() throws {
+        let defaults = makeIsolatedDefaults()
+        let saved = makeActivitySUT()
+        saved.interactor.defaults = defaults
+        saved.interactor.completeActivity(currentCategory: .physical, title: "título", subTitle: "sub", Description: "descrição")
+        let activity = try #require(saved.interactor.currentActivity)
+
+        // Um Interactor novo, como depois de o app ser fechado e aberto de novo.
+        let restored = makeActivitySUT()
+        restored.interactor.defaults = defaults
+        restored.interactor.restorePendingRegistration()
+
+        #expect(restored.interactor.currentActivity?.activityID == activity.activityID)
+        #expect(restored.interactor.result?.resultID == activity.result?.resultID)
+        #expect(restored.interactor.selectedHumor == nil)
+        #expect(restored.presenter.restoredChallenges.first?.title == "título")
+        #expect(restored.presenter.moodCount == 1)
+        #expect(restored.presenter.photoCount == 0)
+        // Continua pendente até a foto ser registrada.
+        #expect(TemporaryData.loadPending(from: defaults) != nil)
+    }
+
+    @Test func testingRestorePendingRegistrationAtPhotoKeepsHumorAndReopensPhoto() throws {
+        let defaults = makeIsolatedDefaults()
+        let saved = makeActivitySUT()
+        saved.interactor.defaults = defaults
+        saved.interactor.completeActivity(currentCategory: .physical, title: "t", subTitle: "s", Description: "d")
+        saved.interactor.selectMood(humor: .veryPleasant)
+
+        let restored = makeActivitySUT()
+        restored.interactor.defaults = defaults
+        restored.interactor.restorePendingRegistration()
+
+        #expect(restored.interactor.selectedHumor == .veryPleasant)
+        #expect(restored.presenter.presentedHumors == [.veryPleasant])
+        #expect(restored.presenter.photoCount == 1)
+        #expect(restored.presenter.moodCount == 0)
+    }
+
+    @Test func testingRestorePendingRegistrationForMissingActivityClearsIt() throws {
+        let defaults = makeIsolatedDefaults()
+        let pending = TemporaryData(step: .mood, category: .physical, activityID: UUID(), resultID: UUID(),
+                                    title: "t", subtitle: "s", description: "d",
+                                    achievementTitle: "", achievementDescription: "", savedAt: Date())
+        defaults.set(try JSONEncoder().encode(pending), forKey: TemporaryData.pendingKey)
+
+        let sut = makeActivitySUT()
+        sut.interactor.defaults = defaults
+        sut.interactor.restorePendingRegistration()
+
+        #expect(sut.interactor.currentActivity == nil)
+        #expect(sut.presenter.moodCount == 0)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    // MARK: HomeInteractor (pop-up de registro pendente)
+
+    /// Salva uma atividade concluída e o registro pendente apontando para ela.
+    @discardableResult
+    private func savePendingRegistration(in repository: GenericRepository<Activity>, defaults: UserDefaults,
+                                         step: ActivityStep = .mood, archived: Bool = false) throws -> Activity {
+        let result = ActivityResult(time: 120)
+        let activity = Activity(category: .sensorial, result: result, name: "nome no banco", description: "sub", archived: archived)
+        try repository.add(activity)
+        let pending = TemporaryData(step: step, category: .sensorial, activityID: activity.activityID, resultID: result.resultID,
+                                    title: "título do desafio", subtitle: "sub", description: "d",
+                                    achievementTitle: "", achievementDescription: "", savedAt: activity.createdAt)
+        defaults.set(try JSONEncoder().encode(pending), forKey: TemporaryData.pendingKey)
+        return activity
+    }
+
+    @Test func testingCheckPendingRegistrationPresentsTitleAndCompletionDate() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        let activity = try savePendingRegistration(in: repository, defaults: defaults)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, haptics: HapticsWorkerMock(), defaults: defaults)
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.count == 1)
+        #expect(presenterSpy.pendingRegistrations.first?.title == "título do desafio")
+        #expect(presenterSpy.pendingRegistrations.first?.completedAt == activity.createdAt)
+    }
+
+    @Test func testingCheckPendingRegistrationWithoutPendingPresentsNothing() {
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: makeActivityRepository(), presenter: presenterSpy, haptics: HapticsWorkerMock(), defaults: makeIsolatedDefaults())
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.isEmpty)
+    }
+
+    @Test func testingCheckPendingRegistrationForArchivedActivityDiscardsIt() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults, archived: true)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, haptics: HapticsWorkerMock(), defaults: defaults)
+
+        interactor.checkPendingRegistration()
+
+        #expect(presenterSpy.pendingRegistrations.isEmpty)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
+    }
+
+    @Test func testingResumePendingRegistrationOpensFlowAtSavedStepAndKeepsRecord() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults, step: .photo)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, haptics: HapticsWorkerMock(), defaults: defaults)
+        interactor.checkPendingRegistration()
+
+        interactor.resumePendingRegistration()
+
+        #expect(presenterSpy.resumedRegistrations.count == 1)
+        #expect(presenterSpy.resumedRegistrations.first?.category == .sensorial)
+        #expect(presenterSpy.resumedRegistrations.first?.step == .photo)
+        #expect(presenterSpy.pendingDismissedCount == 1)
+        // Quem apaga é o fluxo de Activity, ao terminar o registro.
+        #expect(TemporaryData.loadPending(from: defaults) != nil)
+    }
+
+    @Test func testingDismissPendingRegistrationClearsRecord() throws {
+        let defaults = makeIsolatedDefaults()
+        let repository = makeActivityRepository()
+        try savePendingRegistration(in: repository, defaults: defaults)
+        let presenterSpy = HomePresenterSpy()
+        let interactor = HomeInteractor(repository: repository, presenter: presenterSpy, haptics: HapticsWorkerMock(), defaults: defaults)
+        interactor.checkPendingRegistration()
+
+        interactor.dismissPendingRegistration()
+
+        #expect(presenterSpy.pendingDismissedCount == 1)
+        #expect(presenterSpy.resumedRegistrations.isEmpty)
+        #expect(TemporaryData.loadPending(from: defaults) == nil)
     }
 
     // MARK: ActivityInteractor (cronômetro em andamento / force close)
@@ -1609,7 +1816,7 @@ struct InteractorTests {
         #expect(sut.presenter.moodCount == 1)
     }
 
-    // Concluir o desafio avisa o Service: ele refaz a janela de lembretes sem o dia de hoje.
+    // Concluir o desafio avisa o Worker: ele refaz a janela de lembretes sem o dia de hoje.
     @Test func testingCompleteActivityRefreshesTheReminder() async {
         let sut = makeActivitySUT()
 
@@ -3339,7 +3546,7 @@ struct InteractorTests {
         #expect(sut.presenter.settingsSheetStates == [true, false])
     }
 
-    // Ao abrir a tela, o toggle mostra o estado que o Service guarda.
+    // Ao abrir a tela, o toggle mostra o estado que o Worker guarda.
     @Test(arguments: [true, false])
     func testingFetchProfilePresentsReminderState(isEnabled: Bool) {
         let sut = makeProfileSUT()
@@ -3350,7 +3557,7 @@ struct InteractorTests {
         #expect(sut.presenter.notificationsStates == [isEnabled])
     }
 
-    // A tela responde na hora, antes de o Service (e a permissão do sistema) terminarem.
+    // A tela responde na hora, antes de o Worker (e a permissão do sistema) terminarem.
     @Test(arguments: [true, false])
     func testingUpdateNotificationsPresentsRequestedValueImmediately(isOn: Bool) {
         let sut = makeProfileSUT()
@@ -3385,7 +3592,7 @@ struct InteractorTests {
         #expect(sut.presenter.presentedErrors.isEmpty)
     }
 
-    // Desligar passa pelo Service (que cancela o lembrete) e não mostra alerta nenhum.
+    // Desligar passa pelo Worker (que cancela o lembrete) e não mostra alerta nenhum.
     @Test func testingUpdateNotificationsOffTurnsOffWithoutAlert() async {
         let sut = makeProfileSUT()
         sut.reminder.isEnabled = true
@@ -3398,7 +3605,7 @@ struct InteractorTests {
         #expect(sut.presenter.notificationsDeniedCount == 0)
     }
 
-    // Erro do Service: o toggle volta para desligado e o erro vai para o Presenter (não é "permissão negada").
+    // Erro do Worker: o toggle volta para desligado e o erro vai para o Presenter (não é "permissão negada").
     @Test func testingUpdateNotificationsErrorTurnsBackOffAndPresentsError() async {
         let sut = makeProfileSUT()
         sut.reminder.setEnabledError = PhotoLibraryError.loadFailed

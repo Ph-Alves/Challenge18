@@ -30,11 +30,7 @@ enum ActivityBuilder {
         // Abre, para e cancela a Live Activity (Dynamic Island). O grupo da atividade
         // (`currentCategory`) vai para o Interactor, que o repassa à ilha.
         let liveActivity = WidgetWorker()
-        let reminderScheduler = ReminderSchedulerService(
-            preferences: PreferencesWorker(),
-            activityRepository: GenericRepository<Activity>(context: context),
-            notifications: NotificationWorker()
-        )
+        let reminderScheduler = ReminderSchedulerWorker.make(context: context)
         
         let interactor = ActivityInteractor(
             presenter: presenter,
@@ -51,7 +47,13 @@ enum ActivityBuilder {
             
         )
         
-        interactor.restoreData()
+        // Reflita! (pop-up da Home): retoma o registro de um desafio já concluído.
+        // Senão, devolve o snapshot da ida aos Ajustes, se houver.
+        if coordinator.isResumingRegistration {
+            interactor.restorePendingRegistration()
+        } else {
+            interactor.restoreData()
+        }
         
         // A View segura a Store com força: o Presenter guarda a Store como `weak`.
         return ActivityView(

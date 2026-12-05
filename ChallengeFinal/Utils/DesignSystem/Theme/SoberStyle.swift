@@ -172,4 +172,11 @@ struct SoberStyle: ThemeStyleProtocol {
     
     let profile = ProfileStyle(
         headerBackground: "soberHeaderBackground")
+
+    let dialog = DialogStyle(
+        titleFont: \.title3,
+        uppercasedTitles: false,
+        border: .soberConfirmChallengeStroke,
+        cardFill: nil,
+        iconBackground: nil)
 }

@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 
 struct TechNatureStyle: ThemeStyleProtocol {
+        
     let typography = Typography(
         title1: .custom("Bodoni 72", size: 36, relativeTo: .largeTitle),
         title2: .custom("Bodoni 72", size: 32, relativeTo: .title),
@@ -178,4 +179,16 @@ struct TechNatureStyle: ThemeStyleProtocol {
     
     let profile = ProfileStyle(
         headerBackground: "techHeaderBackground")
+    
+    let dialog = DialogStyle(
+        titleFont: \.title3,
+        uppercasedTitles: false,
+        border: .techConstanceGreen,
+        cardFill: [
+            .cognitive: .techCognitive,
+            .physical: .techPhysical,
+            .sensorial: .techSensorial,
+            .social: .techSocial
+        ],
+        iconBackground: nil)
 }
