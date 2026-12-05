@@ -41,6 +41,16 @@ enum Humor: String, Codable, CaseIterable { //CaseIterable: a roleta monta as op
     var whiteIcon: String {
         DesignSystem.shared.style.icons.feelingIcons[self]?.white ?? ""
     }
+
+    /// Ícone do card da lista de sentimentos (FeelingsListView). nil = tema sem ícone.
+    var listIcon: String? {
+        DesignSystem.shared.style.icons.feelingIcons[self]?.list
+    }
+
+    /// Ícone do card selecionado da lista de sentimentos. nil = tema sem ícone.
+    var listSelectedIcon: String? {
+        DesignSystem.shared.style.icons.feelingIcons[self]?.listSelected
+    }
     
 }
 

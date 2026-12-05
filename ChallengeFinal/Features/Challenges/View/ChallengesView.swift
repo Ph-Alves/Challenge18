@@ -34,6 +34,7 @@ struct ChallengesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
+                    .padding(.top, 24)
                     .padding(.bottom, 15)
 
                 ChallengesSearchBar(text: $searchText)
@@ -44,7 +45,7 @@ struct ChallengesView: View {
 
                 content
             }
-            .padding(.horizontal, 30)
+            .padding(.horizontal, 32)
         }
         .scrollDismissesKeyboard(.immediately)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -206,6 +207,7 @@ struct ChallengesView: View {
                     } label: {
                         RegisteredActivityCard(
                             title: activity.name,
+                            category: activity.category,
                             humor: activity.result?.humor,
                             photo: Image(data: activity.result?.photo)
                         )
