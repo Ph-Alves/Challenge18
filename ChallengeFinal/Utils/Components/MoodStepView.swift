@@ -150,6 +150,7 @@ struct MoodStepView: View {
     }
 }
 
+#if DEBUG
 // MARK: - Preview
 
 #Preview("Sober") {
@@ -180,4 +181,4 @@ private struct MoodStepPreview: View {
         .environment(DesignSystem.preview(theme: theme))
     }
 }
-
+#endif

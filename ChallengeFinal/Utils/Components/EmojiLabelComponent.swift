@@ -73,6 +73,7 @@ struct EmojiLabelComponent: View {
     }
 }
 
+#if DEBUG
 #Preview("Sober") {
     EmojiLabelPreview(theme: .sober)
 }
@@ -100,3 +101,4 @@ private struct EmojiLabelPreview: View {
         .environment(DesignSystem.preview(theme: theme))
     }
 }
+#endif

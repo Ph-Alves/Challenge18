@@ -43,6 +43,8 @@ struct ChallengesSearchBar: View {
         )
     }
 }
+
+#if DEBUG
 #Preview("Vazio") {
     @Previewable @State var text = ""
     ChallengesSearchBar(text: $text)
@@ -77,4 +79,4 @@ struct ChallengesSearchBar: View {
         .padding()
         .environment(DesignSystem.preview(theme: .techNature))
 }
-
+#endif

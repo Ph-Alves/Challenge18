@@ -52,6 +52,7 @@ struct RegisteredActivityCard: View {
     }
 }
 
+#if DEBUG
 //MARK: - Previews
 #Preview("Sober") {
     RegisteredActivityCardPreview()
@@ -77,5 +78,5 @@ private struct RegisteredActivityCardPreview: View {
         .padding(32)
     }
 }
-
+#endif
 
