@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Card de foto reutilizável.
 ///
-/// - Sem foto: mostra o fundo pontilhado com borda preta.
+/// - Sem foto: mostra o placeholder.
 /// - Com foto: mostra a imagem preenchendo o card, sem borda.
 
 ///
@@ -19,28 +19,44 @@ import SwiftUI
 /// ```
 
 struct PhotoCard: View {
+    @Environment(DesignSystem.self) private var designSystem
+
+    /// Onde o card aparece. Só o `.summary` pode ganhar a borda na cor do humor (e só nos temas que pedem).
+    enum Kind {
+        /// Card da lista de desafios (e demais usos pequenos): sem borda de humor.
+        case card
+        /// Visualização na `SummaryView`: ganha a borda de humor se o tema pedir.
+        case summary
+    }
 
     /// Foto a mostrar. `nil` = estado vazio (pontilhado).
     let photo: Image?
+    
+    /// Humor que define a cor da borda (só no `.summary`, nos temas com borda).
+    let humor: Humor?
+
+    /// Onde o card aparece (define se a borda de humor pode aparecer).
+    var kind: Kind = .card
 
     /// Altura do card. A largura ocupa todo o espaço disponível.
-    var height: CGFloat = 282
+    var height: CGFloat = 150
 
     /// Arredondamento dos cantos.
     var cornerRadius: CGFloat = 26
+
+    /// Tamanho do placeholder (estado sem foto). `nil` = preenche o card. Vem do tema, por quem usa o card.
+    var placeholderSize: CGSize? = nil
 
     var body: some View {
         content
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipShape(.rect(cornerRadius: cornerRadius))
-            .overlay {
-                // Borda só no estado vazio (com foto, o protótipo não tem borda).
-                if photo == nil {
-                    RoundedRectangle(cornerRadius: cornerRadius)
-                        .stroke(.black, lineWidth: 1)
-                }
-            }
+    }
+
+    /// Espessura da borda de humor: só no `.summary`, e o tema define quanto (`0` = sem borda).
+    private var strokeWidth: CGFloat {
+        kind == .summary ? designSystem.style.layout.challenges.summaryPhotoStrokeWidth : 0
     }
 
     @ViewBuilder
@@ -48,56 +64,55 @@ struct PhotoCard: View {
         if let photo {
             photo
                 .resizable()
-                .scaledToFill() // preenche o card, cortando as sobras
-        } else {
-            DotGridBackground()
-        }
-    }
-}
-
-// MARK: - Fundo pontilhado
-
-/// O fundo de pontinhos do card vazio.
-/// `Canvas` desenha tudo de uma vez, sem criar uma view para cada ponto. Fiz em código e não coloquei o asset em si porque talvez mude conforme o tema do projeto, mas qualquer coisa podemos trocar para um asset.
-struct DotGridBackground: View {
-    var spacing: CGFloat = 23
-    var dotSize: CGFloat = 3
-
-    var body: some View {
-        Canvas { context, size in
-            var y = spacing / 2
-            while y < size.height {
-                var x = spacing / 2
-                while x < size.width {
-                    let dot = CGRect(x: x - dotSize / 2, y: y - dotSize / 2,
-                                     width: dotSize, height: dotSize)
-                    context.fill(Path(ellipseIn: dot), with: .color(.gray.opacity(0.25)))
-                    x += spacing
+                .scaledToFill()
+                .overlay {
+                    if let humor, strokeWidth > 0 {
+                        RoundedRectangle(cornerRadius: cornerRadius)
+                            .stroke(designSystem.style.colors.resolve(.emotionColor, for: humor), lineWidth: strokeWidth)
+                    }
                 }
-                y += spacing
+        } else {
+            let placeholder = Image(designSystem.style.icons.photoPlaceholder)
+                .resizable()
+                .scaledToFit()
+
+            if let placeholderSize {
+                placeholder.frame(width: placeholderSize.width, height: placeholderSize.height)
+            } else {
+                placeholder
             }
         }
-        .background(Color.white)
     }
 }
 
 // MARK: - Previews
 
 #Preview("Vazio") {
-    PhotoCard(photo: nil)
+    PhotoCard(
+        photo: nil,
+        humor: .neutral
+    )
     .padding(48)
+    .environment(DesignSystem.shared)
 }
 
 #Preview("Com foto") {
-    PhotoCard(photo: Image(systemName: "person.crop.square.fill"))
+    PhotoCard(
+        photo: Image(systemName: "person.crop.square.fill"),
+        humor: nil
+    )
+    .environment(DesignSystem.shared)
     .padding(48)
+    .environment(DesignSystem.shared)
 }
 
 #Preview("Só exibição, menor") {
     PhotoCard(
         photo: Image(systemName: "person.crop.square.fill"),
+        humor: nil,
         height: 160,
         cornerRadius: 20
     )
     .padding(48)
+    .environment(DesignSystem.shared)
 }

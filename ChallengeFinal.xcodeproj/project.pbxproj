@@ -10,6 +10,7 @@
 		4BC1A00E308BDD4B009D777C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4BC1A00D308BDD4B009D777C /* WidgetKit.framework */; };
 		4BC1A010308BDD4B009D777C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4BC1A00F308BDD4B009D777C /* SwiftUI.framework */; };
 		4BC1A021308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4BC1A00B308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EFFB3A8D30AF7EE20050E026 /* ChallengeFinalWatch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = EFFB3A6F30AF7EE00050E026 /* ChallengeFinalWatch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,6 +27,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 000000000000000100000000;
 			remoteInfo = ChallengeFinal;
+		};
+		EFFB3A7C30AF7EE20050E026 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFFB3A6E30AF7EE00050E026;
+			remoteInfo = "ChallengeFinalWatch Watch App";
+		};
+		EFFB3A8B30AF7EE20050E026 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFFB3A6E30AF7EE00050E026;
+			remoteInfo = "ChallengeFinalWatch Watch App";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,6 +59,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolder = Product;
 			files = (
+				EFFB3A8D30AF7EE20050E026 /* ChallengeFinalWatch App.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 		};
@@ -56,13 +72,23 @@
 		4BC1A00F308BDD4B009D777C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		4BC1A027308BDE8D009D777C /* ChallengeFinalWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChallengeFinalWidgetExtension.entitlements; sourceTree = "<group>"; };
 		CE4B99F13082939E0098516A /* ChallengeFinalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChallengeFinalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EFFB3A6F30AF7EE00050E026 /* ChallengeFinalWatch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ChallengeFinalWatch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		EFFB3A7B30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ChallengeFinalWatch Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Utils/Connectivity/WatchActivityPayload.swift,
+			);
+			target = 000000000000000100000000 /* ChallengeFinal */;
+		};
 		4BA513CB30911174000F1A68 /* Exceptions for "ChallengeFinalWidget" folder in "ChallengeFinal" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				ChallengeFinalWidgetAttributes.swift,
+				TogglePauseIntent.swift,
 			);
 			target = 000000000000000100000000 /* ChallengeFinal */;
 		};
@@ -73,11 +99,21 @@
 			);
 			target = 4BC1A00A308BDD4B009D777C /* ChallengeFinalWidgetExtension */;
 		};
+		C282282A309BB61D005F7872 /* Exceptions for "ChallengeFinal" folder in "ChallengeFinal" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 000000000000000100000000 /* ChallengeFinal */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		000000000000000000000010 /* ChallengeFinal */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C282282A309BB61D005F7872 /* Exceptions for "ChallengeFinal" folder in "ChallengeFinal" target */,
+			);
 			path = ChallengeFinal;
 			sourceTree = "<group>";
 		};
@@ -93,6 +129,19 @@
 		CE4B99F23082939E0098516A /* ChallengeFinalTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ChallengeFinalTests;
+			sourceTree = "<group>";
+		};
+		EFFB3A7030AF7EE00050E026 /* ChallengeFinalWatch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4BA441E930C06CE100996CDD /* Exceptions for "ChallengeFinalWatch App" folder in "ChallengeFinal" target */,
+			);
+			path = "ChallengeFinalWatch App";
+			sourceTree = "<group>";
+		};
+		EFFB3A7E30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ChallengeFinalWatch Watch AppTests";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -115,6 +164,16 @@
 			files = (
 			);
 		};
+		EFFB3A6C30AF7EE00050E026 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		EFFB3A7830AF7EE20050E026 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -125,6 +184,8 @@
 				000000000000000000000010 /* ChallengeFinal */,
 				CE4B99F23082939E0098516A /* ChallengeFinalTests */,
 				4BC1A011308BDD4B009D777C /* ChallengeFinalWidget */,
+				EFFB3A7030AF7EE00050E026 /* ChallengeFinalWatch App */,
+				EFFB3A7E30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests */,
 				4BC1A00C308BDD4B009D777C /* Frameworks */,
 				000000000000000000000020 /* Products */,
 			);
@@ -136,6 +197,8 @@
 				000000000000000000000120 /* ChallengeFinal.app */,
 				CE4B99F13082939E0098516A /* ChallengeFinalTests.xctest */,
 				4BC1A00B308BDD4B009D777C /* ChallengeFinalWidgetExtension.appex */,
+				EFFB3A6F30AF7EE00050E026 /* ChallengeFinalWatch App.app */,
+				EFFB3A7B30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -166,6 +229,7 @@
 			);
 			dependencies = (
 				4BC1A020308BDD4B009D777C /* PBXTargetDependency */,
+				EFFB3A8C30AF7EE20050E026 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				000000000000000000000010 /* ChallengeFinal */,
@@ -214,6 +278,45 @@
 			productReference = CE4B99F13082939E0098516A /* ChallengeFinalTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EFFB3A8E30AF7EE20050E026 /* Build configuration list for PBXNativeTarget "ChallengeFinalWatch App" */;
+			buildPhases = (
+				EFFB3A6B30AF7EE00050E026 /* Sources */,
+				EFFB3A6C30AF7EE00050E026 /* Frameworks */,
+				EFFB3A6D30AF7EE00050E026 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				EFFB3A7030AF7EE00050E026 /* ChallengeFinalWatch App */,
+			);
+			name = "ChallengeFinalWatch App";
+			productName = "ChallengeFinalWatch Watch App";
+			productReference = EFFB3A6F30AF7EE00050E026 /* ChallengeFinalWatch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EFFB3A7A30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EFFB3A9130AF7EE20050E026 /* Build configuration list for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */;
+			buildPhases = (
+				EFFB3A7730AF7EE20050E026 /* Sources */,
+				EFFB3A7830AF7EE20050E026 /* Frameworks */,
+				EFFB3A7930AF7EE20050E026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EFFB3A7D30AF7EE20050E026 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EFFB3A7E30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests */,
+			);
+			name = "ChallengeFinalWatch Watch AppTests";
+			productName = "ChallengeFinalWatch Watch AppTests";
+			productReference = EFFB3A7B30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -221,7 +324,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2710;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					000000000000000100000000 = {
@@ -234,6 +337,13 @@
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = 000000000000000100000000;
 					};
+					EFFB3A6E30AF7EE00050E026 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					EFFB3A7A30AF7EE20050E026 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = EFFB3A6E30AF7EE00050E026;
+					};
 				};
 			};
 			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "ChallengeFinal" */;
@@ -242,6 +352,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
@@ -253,6 +364,8 @@
 				000000000000000100000000 /* ChallengeFinal */,
 				CE4B99F03082939E0098516A /* ChallengeFinalTests */,
 				4BC1A00A308BDD4B009D777C /* ChallengeFinalWidgetExtension */,
+				EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */,
+				EFFB3A7A30AF7EE20050E026 /* ChallengeFinalWatch Watch AppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -269,6 +382,16 @@
 			);
 		};
 		CE4B99EF3082939E0098516A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		EFFB3A6D30AF7EE00050E026 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		EFFB3A7930AF7EE20050E026 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -291,6 +414,16 @@
 			files = (
 			);
 		};
+		EFFB3A6B30AF7EE00050E026 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		EFFB3A7730AF7EE20050E026 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -303,6 +436,16 @@
 			isa = PBXTargetDependency;
 			target = 000000000000000100000000 /* ChallengeFinal */;
 			targetProxy = CE4B99F53082939E0098516A /* PBXContainerItemProxy */;
+		};
+		EFFB3A7D30AF7EE20050E026 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */;
+			targetProxy = EFFB3A7C30AF7EE20050E026 /* PBXContainerItemProxy */;
+		};
+		EFFB3A8C30AF7EE20050E026 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFFB3A6E30AF7EE00050E026 /* ChallengeFinalWatch App */;
+			targetProxy = EFFB3A8B30AF7EE20050E026 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -370,6 +513,7 @@
 				PROJECT_UNIQUE_VALUE = GRCA4YED;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				TVOS_DEPLOYMENT_TARGET = 27.0;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
@@ -434,6 +578,7 @@
 				PROJECT_UNIQUE_VALUE = GRCA4YED;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TVOS_DEPLOYMENT_TARGET = 27.0;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
@@ -446,14 +591,19 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = ChallengeFinal/ChallengeFinal.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ChallengeFinal/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = selfmaxxing;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Usamos a camera para registrar uma atividade.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -470,7 +620,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.6;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -485,7 +635,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -495,14 +645,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = ChallengeFinal/ChallengeFinal.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ChallengeFinal/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = selfmaxxing;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Usamos a camera para registrar uma atividade.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -519,7 +673,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.6;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -534,7 +688,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -544,9 +698,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = ChallengeFinalWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -559,7 +714,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -568,11 +723,15 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -584,7 +743,7 @@
 				CODE_SIGN_ENTITLEMENTS = ChallengeFinalWidgetExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -597,7 +756,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -606,16 +765,52 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		CE4B99F73082939E0098516A /* Debug configuration for PBXNativeTarget "ChallengeFinalTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = ChallengeFinal_App_Dev;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChallengeFinal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ChallengeFinal";
+			};
+			name = Debug;
+		};
+		CE4B99F83082939E0098516A /* Release configuration for PBXNativeTarget "ChallengeFinalTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -641,40 +836,144 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChallengeFinal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ChallengeFinal";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EFFB3A8F30AF7EE20050E026 /* Debug configuration for PBXNativeTarget "ChallengeFinalWatch App" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=watchos*]" = MB73MN45Q2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ChallengeFinalWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dreamteam.challengefinal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]" = ChallengeFinal_Watch_Dev;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26;
 			};
 			name = Debug;
 		};
-		CE4B99F83082939E0098516A /* Release configuration for PBXNativeTarget "ChallengeFinalTests" */ = {
+		EFFB3A9030AF7EE20050E026 /* Release configuration for PBXNativeTarget "ChallengeFinalWatch App" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=watchos*]" = MB73MN45Q2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ChallengeFinalWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dreamteam.challengefinal;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]" = ChallengeFinal_Watch_Store;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26;
+			};
+			name = Release;
+		};
+		EFFB3A9230AF7EE20050E026 /* Debug configuration for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = MB73MN45Q2;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.dreamteam.challengefinal;
+				PRODUCT_BUNDLE_IDENTIFIER = "br.com.paulo.ChallengeFinalWatch-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = ChallengeFinal_App_Store;
-				SDKROOT = iphoneos;
+				SDKROOT = watchos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChallengeFinal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ChallengeFinal";
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChallengeFinalWatch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ChallengeFinalWatch App";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		EFFB3A9330AF7EE20050E026 /* Release configuration for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 29HC4SA3R9;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "br.com.paulo.ChallengeFinalWatch-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChallengeFinalWatch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ChallengeFinalWatch App";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
 				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};
@@ -710,6 +1009,22 @@
 			buildConfigurations = (
 				CE4B99F73082939E0098516A /* Debug configuration for PBXNativeTarget "ChallengeFinalTests" */,
 				CE4B99F83082939E0098516A /* Release configuration for PBXNativeTarget "ChallengeFinalTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		EFFB3A8E30AF7EE20050E026 /* Build configuration list for PBXNativeTarget "ChallengeFinalWatch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFFB3A8F30AF7EE20050E026 /* Debug configuration for PBXNativeTarget "ChallengeFinalWatch App" */,
+				EFFB3A9030AF7EE20050E026 /* Release configuration for PBXNativeTarget "ChallengeFinalWatch App" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		EFFB3A9130AF7EE20050E026 /* Build configuration list for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFFB3A9230AF7EE20050E026 /* Debug configuration for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */,
+				EFFB3A9330AF7EE20050E026 /* Release configuration for PBXNativeTarget "ChallengeFinalWatch Watch AppTests" */,
 			);
 			defaultConfigurationName = Release;
 		};

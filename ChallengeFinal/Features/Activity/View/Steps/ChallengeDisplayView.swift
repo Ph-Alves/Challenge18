@@ -13,14 +13,16 @@ import SwiftUI
 /// Não conhece o Interactor nem a Store: recebe o que mostrar e avisa os toques
 /// por closures, que a `ActivityView` liga ao Interactor.
 struct ChallengeDisplayView: View {
+    
+    @Environment(DesignSystem.self) private var designSystem
 
     // MARK: - Variables
+    /// Categoria atual
+    let currentCategory: ActivityCategory
     /// Título do desafio sorteado, exibido dentro do círculo.
     let challengeTitle: String
     /// Um novo desafio está sendo gerado por baixo dos panos (reroll).
     let isSearching: Bool
-    /// Seta de voltar: encerra o fluxo e devolve o usuário à Home.
-    let returnAction: () -> Void
     /// "Arquivar desafio da lista".
     let archiveAction: () -> Void
     /// "aceitar": segue para a tela de desafio aceito.
@@ -28,35 +30,53 @@ struct ChallengeDisplayView: View {
     /// "Outra opção": pede um novo desafio.
     let refuseAction: () -> Void
 
+    /// valor do offset da imagem, definido pelo tema e pela categoria
+    var imageOffset: CGSize {
+        designSystem.style.layout.challengeDisplay.circleOffset(for: currentCategory)
+    }
+
     // MARK: - Estado interno (só de animação)
     /// O círculo sobe para abrir espaço para o diálogo embaixo.
     @State private var elevateCircle = false
     /// Mostra/esconde o diálogo e o botão de arquivar.
     @State private var showActions = false
+    /// Popup de confirmação antes de arquivar o desafio.
+    @State private var showArchiveConfirmation = false
+    /// Popup de aviso depois que o desafio foi arquivado.
+    @State private var showArchivedNotice = false
 
     var body: some View {
         VStack(alignment: .center) {
-            ZStack {
-                // O círculo com o desafio aparece primeiro, centralizado.
-                // Durante o reroll ele mostra uma mensagem de busca no lugar do título.
-                ChallengeCircle(text: isSearching ? "Procurando um novo desafio..." : challengeTitle, size: .big)
-                    .offset(y: elevateCircle ? -120 : 0)
-
-                // Depois do círculo, entram o diálogo e o botão.
-                // O `padding(.top, 250)` posiciona o bloco abaixo do círculo já elevado.
-                VStack(spacing: 24) {
-                    ActionDialogComponent(title: "Gostaria de iniciar esse desafio?", firstOptionText: "Outra opção", secondOptionText: "aceitar", firstAction: refuseAction, secondAction: acceptAction)
-                        .padding(.horizontal)
-                    
-                    CustomButtonComponent(title: "Arquivar desafio da lista", icon: "archivebox.fill", action: archiveAction)
-                        .padding(.horizontal, 70)
+            // `Color.clear` ocupa a tela toda e define o tamanho do layout. A arte e as ações
+            // ficam em `overlay`, que não altera esse tamanho: assim a arte, que é mais larga
+            // que a tela em algumas categorias, não alarga o diálogo.
+            Color.clear
+                .overlay {
+                    // O círculo com o desafio aparece primeiro, centralizado.
+                    // Durante o reroll ele mostra uma mensagem de busca no lugar do título.
+                    ChallengeCircle(category: currentCategory, text: challengeTitle, isOpen: true)
+                        .offset(elevateCircle ? imageOffset : .zero)
                 }
-                .padding(.top, 250)
-                .opacity(showActions ? 1 : 0)
-                .offset(y: showActions ? 0 : 20)
-                // Invisível não pode receber toque.
-                .allowsHitTesting(showActions)
-            }
+                // Depois do círculo, entram o diálogo e o botão.
+                // O bloco fica ancorado embaixo, e o diálogo cobre a base da arte como no design.
+                .overlay(alignment: .bottom) {
+                    VStack(spacing: 17) {
+                        ActionDialogComponent(activity: currentCategory, title: Text("gostaria de iniciar esse desafio?"), firstOptionText: "Outra opção", secondOptionText: "aceitar", firstAction: refuseAction, secondAction: acceptAction)
+                            .padding(.horizontal, 17)
+
+                        CustomButtonComponent(title: "arquivar desafio da lista", icon: "archivebox.fill",iconType: .sf, type: .tertiary, action: {
+                            showArchiveConfirmation = true
+                        })
+                        .padding(.horizontal, 47)
+                    }
+                    .padding(.bottom, designSystem.style.layout.challengeDisplay.actionsBottomPadding)
+                    .opacity(showActions ? 1 : 0)
+                    .offset(y: showActions ? 0 : 20)
+                    // Invisível não pode receber toque.
+                    .allowsHitTesting(showActions)
+                }
+                // A arte que passa da tela é cortada na borda, como no design.
+                .clipped()
             // Esconde as ações enquanto procura e mostra de novo quando o desafio chega.
             // `id: isSearching` reinicia a task a cada mudança, cancelando o `sleep` anterior.
             .task(id: isSearching) {
@@ -75,15 +95,41 @@ struct ChallengeDisplayView: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity) // centraliza na tela toda
-        .overlay(alignment: .topLeading) {
-            BackButton(action: returnAction)
-                .padding(.horizontal)
+        .alert("Deseja arquivar o desafio do grupo?", isPresented: $showArchiveConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Arquivar") {
+                archiveAction()
+                showArchivedNotice = true
+            }
+        } message: {
+            Text("Depois de arquivado, você pode trazer de volta na tela de desafios.")
         }
+        .alert("O desafio foi arquivado", isPresented: $showArchivedNotice) {
+            Button("Ok") {}
+        } message: {
+            Text("Sorteie um novo desafio :)")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - Preview
-#Preview {
-    ChallengeDisplayView(challengeTitle: "teste", isSearching: false, returnAction: {}, archiveAction: {}, acceptAction: {}, refuseAction: {})
+#Preview("Mente") {
+    ChallengeDisplayView(currentCategory: .cognitive, challengeTitle: "faça o seu cárdio sem abrir redes sociais", isSearching: false, archiveAction: {}, acceptAction: {}, refuseAction: {})
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Movimento") {
+    ChallengeDisplayView(currentCategory: .physical, challengeTitle: "faça o seu cárdio sem abrir redes sociais", isSearching: false, archiveAction: {}, acceptAction: {}, refuseAction: {})
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Sentidos") {
+    ChallengeDisplayView(currentCategory: .sensorial, challengeTitle: "faça o seu cárdio sem abrir redes sociais", isSearching: false, archiveAction: {}, acceptAction: {}, refuseAction: {})
+        .environment(DesignSystem.shared)
+}
+
+#Preview("Conexão") {
+    ChallengeDisplayView(currentCategory: .social, challengeTitle: "faça o seu cárdio sem abrir redes sociais", isSearching: false, archiveAction: {}, acceptAction: {}, refuseAction: {})
+        .environment(DesignSystem.shared)
 }

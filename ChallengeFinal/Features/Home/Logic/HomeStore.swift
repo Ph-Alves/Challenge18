@@ -8,12 +8,32 @@
 import Foundation
 import SwiftUI
 
+// MARK: - Dia da semana
+// Já vem pronto para a View desenhar (o Presenter decide o que cada campo vale).
+// É struct (e não tupla) porque o ForEach da View precisa de um tipo Hashable.
+struct WeekDay: Hashable {
+    let label: String      // letra do dia ("D", "S", "T"...)
+    let humor: Humor?      // humor registrado no dia; nil = ainda sem registro
+    var isToday: Bool = false  // hoje sem humor: círculo com stroke preto (ainda dá para registrar)
+    var isFuture: Bool = false // dia depois de hoje: círculo apagado, ainda não pode ter registro
+}
+
+// MARK: - Registro pendente
+// O que o pop-up de "reflita!" mostra, já formatado pelo Presenter.
+struct PendingRegistrationViewModel: Equatable {
+    let title: String        // título do desafio concluído
+    let completedAt: String  // "finalizado em: 01/12/2026"
+    let category: ActivityCategory // ícone (e, no pop, a cor) do card do desafio
+}
+
 // MARK: - Protocol
 @MainActor
 protocol HomeStoreProtocol: AnyObject {
     func displayCategory(_ current: ActivityCategory) // Mostrar a categoria para a view
-    func displayWeek(days: [String]) // Salvar a semana que vai ser mostrada
+    func displayWeek(days: [WeekDay]) // Salvar a semana que vai ser mostrada
     func displayActivityFlow()
+    func displayPendingRegistration(_ pending: PendingRegistrationViewModel?) // nil = esconde o pop-up
+    func displayResumeRegistration(category: ActivityCategory, step: ActivityStep)
 }
 
 // MARK: - Class
@@ -30,7 +50,8 @@ final class HomeStore: HomeStoreProtocol {
     
     // Dados da view
     private(set) var currentCategory: ActivityCategory = .physical // categoria atual
-    var daysOfWeek: [String] = [] // Dias da semana atual
+    var daysOfWeek: [WeekDay] = [] // Dias da semana atual
+    private(set) var pendingRegistration: PendingRegistrationViewModel? // pop-up de registro pendente
     
     // MARK: - Init
     init(coordinator: HomeRouting) {
@@ -50,7 +71,16 @@ final class HomeStore: HomeStoreProtocol {
         self.currentCategory = category
     }
     
-    func displayWeek(days: [String]) {
+    func displayWeek(days: [WeekDay]) {
         self.daysOfWeek = days
+    }
+
+    func displayPendingRegistration(_ pending: PendingRegistrationViewModel?) {
+        self.pendingRegistration = pending
+    }
+
+    // Reabre o fluxo de Activity no step em que o registro parou.
+    func displayResumeRegistration(category: ActivityCategory, step: ActivityStep) {
+        self.coordinator.resumePendingRegistration(category: category, step: step)
     }
 }

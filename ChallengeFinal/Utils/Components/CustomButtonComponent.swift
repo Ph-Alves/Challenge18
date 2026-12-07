@@ -14,52 +14,80 @@ enum CustomButtonType {
     case tertiary
 }
 
+enum IconType {
+    case sf
+    case asset
+}
+
 struct CustomButtonComponent: View {
-    
-    let title: String
+    @Environment(DesignSystem.self) private var designSystem
+
+    let title: LocalizedStringKey?
     let icon: String?
+    var iconType: IconType = .asset
     var type: CustomButtonType = .primary
     var action: () -> Void
     
     private var backgroundColor: Color {
         switch type {
         case .primary:
-            return Color._404040
+            return designSystem.style.colors.buttonPrimaryBackground
         case .secondary:
-            return Color.E_0_E_0_E_0
+            return designSystem.style.colors.buttonSecondaryBackground
         case .tertiary:
-            return Color.F_4_F_4_F_4
-            
+            return Color.clear
+
         }
-        
+    }
+    
+    private var borderColor: Color {
+        switch type {
+        case .secondary:
+            return designSystem.style.colors.buttonSecondaryStroke
+        case .primary:
+            return designSystem.style.colors.buttonPrimaryBackground
+        case .tertiary:
+            return .clear
+        }
     }
     
     private var foregroundColor: Color {
         
         switch type {
         case .primary:
-            return .white
-        case .secondary, .tertiary:
-            return .black
+            return designSystem.style.colors.buttonPrimaryText
+        case .secondary:
+            return designSystem.style.colors.buttonSecondaryText
+        case .tertiary:
+            return designSystem.style.colors.buttonTertiaryText
         }
         
     }
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 5) {
+            HStack(spacing: 6) {
                 if let icon {
-                    Image(systemName: icon)
+                    switch iconType {
+                    case .sf:
+                        Image(systemName: icon)
+                    case .asset:
+                        Image(icon)
+                    }
                 }
                 
-                Text(title)
+                if let title {
+                    Text(title)
+                        .font(designSystem.style.typography.text2)
+                }
             }
-            .font(.subheadline)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 5)
             .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
             .background(backgroundColor)
             .foregroundStyle(foregroundColor)
-            .clipShape(.capsule)
+            .clipShape(RoundedRectangle(cornerRadius: 36))
+            .overlay(
+                RoundedRectangle(cornerRadius: 36 ).stroke(borderColor, lineWidth: 1)
+            )
             .lineLimit(1)
         }.buttonStyle(.plain)
         
@@ -67,5 +95,17 @@ struct CustomButtonComponent: View {
 }
 
 #Preview {
-    CustomButtonComponent(title: "arquivar", icon: "calendar", type: .primary, action: {})
+    CustomButtonComponent(title: "arquivar", icon: "calendar", type: .primary, action: {}).environment(DesignSystem.shared)
+
+    CustomButtonComponent(title: "arquivar", icon: "", type: .secondary, action: {})    .environment(DesignSystem.shared)
+
+    CustomButtonComponent(title: "arquivar", icon: "calendar", type: .tertiary, action: {})    .environment(DesignSystem.shared)
+
+
+}
+
+
+#Preview {
+    CustomButtonComponent(title: "arquivar", icon: "calendar", type: .secondary, action: {})
+        .environment(DesignSystem.shared)
 }

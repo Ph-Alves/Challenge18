@@ -15,12 +15,14 @@ import SwiftUI
 protocol ActivityStoreProtocol: AnyObject {
     // MARK: - Step do timer
     func displayTimer(_ text: String)
+    func displayPaused(_ isPaused: Bool)
     
-    // MARK: Steps .draw e .challenge (implementados em ActivityStore+Draw.swift)
+    // MARK: Steps .draw e .challenge
     func displayActivity(_ challenge: FrictionChallenge)
     func displaySearching()
     func displaySearchFailed()
     func displayAcceptedActivity()
+    func displayRestoredChallenge(title: String, subtitle: String, description: String)
     func transitionToStart()
     func transitionToMood()
     func transitionToPhoto()
@@ -36,14 +38,14 @@ protocol ActivityStoreProtocol: AnyObject {
     func displayError(_ message: String?)
     
     // MARK: Step .summary
-    func displayStoryImage(_ image: UIImage?)
+    func displayStoryImages(_ images: [StoryCardStyle: UIImage])
     func displayShareSheet(_ item: ShareItem?)
     
     // MARK: Transitions
     func transitionToInProgress()
     func transitionToDraw()
     func transitionToActivity()
-    func transitionToSummary()
+    func transitionToSummary(achievement: Achievement)
     func finishFlow()
 }
 
@@ -61,9 +63,6 @@ final class ActivityStore: ActivityStoreProtocol {
     let coordinator: ActivityRouting
     
     // MARK: Steps .draw e .challenge
-    // Não são `private(set)` porque quem escreve é o `ActivityStore+Draw.swift`.
-    // Extensions não podem ter propriedades armazenadas, por isso ficam aqui.
-    
     /// Desafio sorteado (título, subtítulo e descrição). `nil` = ainda não sorteou.
     var activityTitle: String?
     var activitySubtitle: String?
@@ -82,7 +81,7 @@ final class ActivityStore: ActivityStoreProtocol {
     //MARK: Step .Humor
     
     /// Humor registrado
-    private(set) var humor: Humor = .chill
+    private(set) var humor: Humor = .initial
     
     // MARK: Step .photo
     
@@ -113,9 +112,16 @@ final class ActivityStore: ActivityStoreProtocol {
     
     //MARK: Step .summary
     
-    /// Imagem do story já renderizada, pronta para o "compartilhar".
-    /// `nil` = a renderização falhou; o Interactor trata ao tocar em compartilhar.
-    private(set) var storyImage: UIImage?
+    /// Título da conquista (ex.: "mestre offline"). `nil` = o summary ainda não abriu.
+    /// Chega junto com a transição para o summary (`transitionToSummary`).
+    private(set) var achievementTitle: String?
+
+    /// Descrição da conquista, já citando o tempo da atividade. `nil` = o summary ainda não abriu.
+    private(set) var achievementDescription: String?
+    
+    /// Imagem do story já renderizada, uma por estilo da sheet de compartilhar, pronta para o "compartilhar".
+    /// Estilo ausente = a renderização falhou (ou `.photo` sem foto); o Interactor trata ao tocar em compartilhar.
+    private(set) var storyImages: [StoryCardStyle: UIImage] = [:]
     
     /// Controla o `.sheet(item:)` do share sheet. `nil` = fechado.
     private(set) var shareItem: ShareItem?
@@ -125,6 +131,10 @@ final class ActivityStore: ActivityStoreProtocol {
     init(coordinator: ActivityRouting) {
         self.coordinator = coordinator
     }
+    
+    private(set) var isPaused = false
+    
+    
     
     // MARK: - Functions
     
@@ -159,8 +169,8 @@ final class ActivityStore: ActivityStoreProtocol {
     
     // MARK: Step .summary
     
-    func displayStoryImage(_ image: UIImage?) {
-        storyImage = image
+    func displayStoryImages(_ images: [StoryCardStyle: UIImage]) {
+        storyImages = images
     }
 
     func displayShareSheet(_ item: ShareItem?) {
@@ -175,8 +185,63 @@ final class ActivityStore: ActivityStoreProtocol {
         timeText = text
     }
     
-    // MARK: Transitions
     
+    func displayPaused(_ isPaused: Bool) {
+        self.isPaused = isPaused
+    }
+    // MARK: Steps .draw e .challenge
+    // Os requisitos estão declarados no `ActivityStoreProtocol`.
+
+    /// Guarda o desafio sorteado e marca como pronto.
+    func displayActivity(_ challenge: FrictionChallenge) {
+        self.activityTitle = challenge.title.lowercased()
+        self.activitySubtitle = challenge.subTitle.lowercased()
+        self.activityDescription = challenge.rationale.lowercased()
+        self.isSearching = false
+        // A view anima a bola e só depois chama transitionToChallenge()
+        self.isChallengeReady = true
+    }
+
+    /// Também desfaz o "aceito": um novo sorteio (reroll) volta para a tela do desafio.
+    func displaySearching() {
+        self.isSearching = true
+        self.isChallengeAccepted = false
+    }
+
+    func displaySearchFailed() {
+        self.isSearching = false
+    }
+
+    func displayAcceptedActivity() {
+        self.isChallengeAccepted = true
+    }
+
+    /// Só guarda os textos do desafio (o app foi relançado depois do sorteio).
+    /// Não mexe em `isChallengeReady` nem em `isSearching`: a View não anima a bola de novo.
+    func displayRestoredChallenge(title: String, subtitle: String, description: String) {
+        self.activityTitle = title
+        self.activitySubtitle = subtitle
+        self.activityDescription = description
+    }
+
+    // MARK: Transitions
+
+    /// Volta para o sorteio já com o estado limpo, para gerar um novo desafio.
+    func transitionToStart() {
+        self.isSearching = false
+        self.isChallengeReady = false
+        self.isChallengeAccepted = false
+        self.coordinator.goToChallenge()
+    }
+
+    func transitionToMood() {
+        self.coordinator.goToMood()
+    }
+
+    func transitionToPhoto() {
+        self.coordinator.goToPhoto()
+    }
+
     func transitionToInProgress() {
         self.coordinator.goToInProgress()
     }
@@ -189,7 +254,10 @@ final class ActivityStore: ActivityStoreProtocol {
         self.coordinator.goToChallenge()
     }
     
-    func transitionToSummary() {
+    /// Guarda a conquista e só então troca o step, para o summary já abrir com os textos.
+    func transitionToSummary(achievement: Achievement) {
+        self.achievementTitle = achievement.title
+        self.achievementDescription = achievement.description
         self.coordinator.goToSummary()
     }
     

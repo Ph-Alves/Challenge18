@@ -17,7 +17,7 @@ protocol ActivityPresenterProtocol: AnyObject {
     // MARK: -  Step do cronometro
     func presentTime(_ elapsed: TimeInterval)
     
-    // MARK: Steps .draw e .challenge (implementados em ActivityPresenter+Draw.swift)
+    // MARK: Steps .draw e .challenge
     func presentActivity(_ challenge: FrictionChallenge)
     func presentSearching()
     func presentSearchFailed()
@@ -25,7 +25,8 @@ protocol ActivityPresenterProtocol: AnyObject {
     func presentStartAgain()
     func presentMood()
     func presentPhoto()
-    
+    func presentRestoredChallenge(title: String, subtitle: String, description: String)
+
     //MARK: Step .mood
     func presentHumor(_ humor: Humor)
     
@@ -37,14 +38,15 @@ protocol ActivityPresenterProtocol: AnyObject {
     func presentFlash(isOn: Bool)
     func presentError(_ error: Error)
     func presentAlertsDismissed()
+    func presentPaused(_ isPaused: Bool)
     
-    // MARK: Step .summary (implementados em ActivityPresenter+Summary.swift)
-    func presentStory(_ result: ActivityResult, title: String?, subtitle: String?, description: String?)
+    // MARK: Step .summary
+    func presentStory(_ result: ActivityResult, title: String?, subtitle: String?, description: String?, challengeIcon: String)
     func presentShareSheet(fileURL: URL)
     func presentShareFinished(completed: Bool)
     
     // MARK: Navigation
-    func presentSummary()
+    func presentSummary(achievement: Achievement)
     func presentFlowFinished()
     func presentInProgress()
     func presentActivityStep()
@@ -64,13 +66,8 @@ protocol ActivityPresenterProtocol: AnyObject {
 /// - Só conhece a Store pelo `ActivityStoreProtocol`.
 @MainActor
 final class ActivityPresenter: ActivityPresenterProtocol {
-   
-    
-    
-    
     
     // MARK: - Variables
-    /// Não é `private` porque `ActivityPresenter+Draw.swift` também usa.
     weak var store: ActivityStoreProtocol?
     
     // MARK: - Init
@@ -104,7 +101,7 @@ final class ActivityPresenter: ActivityPresenterProtocol {
     func presentPermissionDenied() {
         store?.displayCamera(isPresented: false)
         store?.displayPermissionAlert(
-            "Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria ou continuar sem foto."
+            String(localized: "Para tirar sua foto, libere o acesso à câmera nos Ajustes. Você também pode importar da galeria ou continuar sem foto.")
         )
     }
 
@@ -116,7 +113,7 @@ final class ActivityPresenter: ActivityPresenterProtocol {
         guard let uiImage = UIImage(data: data) else {
             // Os bytes não formam uma imagem válida.
             store?.displayCamera(isPresented: false)
-            store?.displayError("Não foi possível carregar a foto. Tente novamente.")
+            store?.displayError(String(localized: "Não foi possível carregar a foto. Tente novamente."))
             return
         }
         store?.displayPhoto(Image(uiImage: uiImage))
@@ -136,22 +133,22 @@ final class ActivityPresenter: ActivityPresenterProtocol {
 
         switch error {
         case CameraError.deviceUnavailable:
-            message = "Não encontramos uma câmera neste aparelho. Você pode importar da galeria."
+            message = String(localized: "Não encontramos uma câmera neste aparelho. Você pode importar da galeria.")
         case CameraError.captureInProgress:
             // Toque duplo no disparo: não é um problema para o usuário, só ignoramos.
             return
         case CameraError.sessionNotRunning,
              CameraError.configurationFailed:
-            message = "A câmera não está pronta. Feche e tente novamente."
+            message = String(localized: "A câmera não está pronta. Feche e tente novamente.")
         case CameraError.captureFailed:
-            message = "Não foi possível tirar a foto. Tente novamente."
+            message = String(localized: "Não foi possível tirar a foto. Tente novamente.")
         case PhotoLibraryError.loadFailed:
-            message = "Não foi possível carregar a foto da galeria. Tente outra."
+            message = String(localized: "Não foi possível carregar a foto da galeria. Tente outra.")
         case ShareError.renderFailed,
                      ShareError.encodingFailed:
-                    message = "Não foi possível preparar a imagem para compartilhar. Tente novamente."
+                    message = String(localized: "Não foi possível preparar a imagem para compartilhar. Tente novamente.")
         default:
-            message = "Algo deu errado. Tente novamente."
+            message = String(localized: "Algo deu errado. Tente novamente.")
         }
 
         store?.displayError(message)
@@ -175,25 +172,125 @@ final class ActivityPresenter: ActivityPresenterProtocol {
         store?.displayTimer(String(format: "%02d:%02d:%02d", hours, minutes, seconds))
     }
     
-    // MARK: Navigation
-    // Não há o que formatar: só traduz "apresentar X" em "transicionar para X" na Store.
-    func presentSummary() {
-        store?.transitionToSummary()
+    func presentPaused(_ isPaused: Bool) {
+        store?.displayPaused(isPaused)
     }
     
+    // MARK: Steps .draw e .challenge
+    // Os requisitos estão declarados no `ActivityPresenterProtocol`.
+
+    /// O sorteio terminou: entrega o desafio para a Store mostrar.
+    func presentActivity(_ challenge: FrictionChallenge) {
+        store?.displayActivity(challenge)
+    }
+
+    /// Começou a procurar: a tela troca os textos para "procurando...".
+    func presentSearching() {
+        store?.displaySearching()
+    }
+
+    /// O sorteio falhou: a tela volta ao estado de espera para tentar de novo.
+    func presentSearchFailed() {
+        store?.displaySearchFailed()
+    }
+
+    /// O usuário aceitou: o step continua `.challenge`, mas passa a mostrar
+    /// a tela de desafio aceito (não é uma troca de step).
+    func presentAcceptedActivity() {
+        store?.displayAcceptedActivity()
+    }
+
+    // MARK: Step .summary
+    // Tela "desafio finalizado" e compartilhamento.
+    // Renderizar é papel do Presenter porque é transformar dados em algo "pronto para exibir"
+
+    /// Monta a imagem do story a partir do resultado.
+    ///
+    /// Funciona com um resultado recém-criado no fluxo OU com um já salvo
+    /// no banco (ex.: futura tela de histórico), porque só lê o `ActivityResult`.
+    func presentStory(_ result: ActivityResult, title: String?, subtitle: String?, description: String?, challengeIcon: String) {
+        // TODO: o story ainda usa o nome e a descrição do DESAFIO (`activity.name`), enquanto o
+        // summary na tela mostra a CONQUISTA. Trocar por `result.achievementTitle` e
+        // `result.achievementDescription` para o story compartilhado ficar igual ao summary.
+        let title = Self.title(for: result)
+
+        // Bytes -> UIImage no tamanho original: é o fundo inteiro do story.
+        let photo = result.photo.flatMap { UIImage(data: $0) }
+
+        // Uma imagem por estilo da sheet de compartilhar: a View escolhe pelo toque.
+        let images = ShareImageRenderer.renderAllStyles(
+            title: title,
+            description: Self.description(for: result),
+            photo: photo,
+            icon: challengeIcon
+        )
+
+        store?.displayStoryImages(images)
+    }
+
+    /// O arquivo do story está pronto: abre o share sheet.
+    func presentShareSheet(fileURL: URL) {
+        store?.displayError(nil)
+        store?.displayShareSheet(ShareItem(activityItems: [fileURL]))
+    }
+
+    /// O share sheet fechou (concluiu ou cancelou).
+    func presentShareFinished(completed: Bool) {
+        store?.displayShareSheet(nil)
+    }
+
+    // MARK: Navigation
+    // Não há o que formatar: só traduz "apresentar X" em "transicionar para X" na Store.
+
+    /// Abre o summary levando a conquista (título e descrição) para a Store, que a View lê.
+    func presentSummary(achievement: Achievement) {
+        store?.transitionToSummary(achievement: achievement)
+    }
+
     func presentFlowFinished() {
         store?.finishFlow()
     }
-    
+
     func presentInProgress() {
         store?.transitionToInProgress()
     }
-    
+
     func presentActivityStep() {
         store?.transitionToActivity()
     }
-    
+
     func presentDraw() {
         store?.transitionToDraw()
+    }
+
+    /// Volta para o sorteio limpando o desafio anterior.
+    func presentStartAgain() {
+        store?.transitionToStart()
+    }
+
+    func presentMood() {
+        store?.transitionToMood()
+    }
+
+    func presentPhoto() {
+        store?.transitionToPhoto()
+    }
+
+    /// O app foi relançado no meio do fluxo: devolve à Store os textos do desafio.
+    func presentRestoredChallenge(title: String, subtitle: String, description: String) {
+        store?.displayRestoredChallenge(title: title, subtitle: subtitle, description: description)
+    }
+
+    // MARK: - Textos (.summary)
+
+    /// Nome da atividade ou um texto padrão se a atividade não tiver nome.
+    private static func title(for result: ActivityResult) -> String {
+        let name = result.activity?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return name.isEmpty ? String(localized: "desafio concluído") : name
+    }
+
+    /// Descrição da atividade (vazia se não houver).
+    private static func description(for result: ActivityResult) -> String {
+        result.activity?.activityDescription.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
 }

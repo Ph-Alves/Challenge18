@@ -9,43 +9,74 @@ import Foundation
 import SwiftUI
 
 struct RegisteredActivityCard: View {
+    @Environment(DesignSystem.self) private var designSystem
     var title: String
-    var humor: Humor
+    var category: ActivityCategory
+    var humor: Humor?
+    let photo: Image?
+
+    /// Borda na cor da categoria do desafio (ou cor fixa, conforme o tema).
+    private var strokeColor: Color {
+        let colors = designSystem.style.colors
+        return colors.resolve(colors.registeredCardStroke, for: category)
+    }
+
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            VStack(alignment: .leading, spacing: 11) {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(.gray.opacity(0.2))
-                    .frame(height: 114)
-                    
-                
+            VStack(alignment: .leading, spacing: 12) {
+                PhotoCard(photo: photo, humor: humor, height: 120, cornerRadius: 16, placeholderSize: designSystem.style.layout.challenges.cardPlaceholderSize)
+
                 Text(title)
+                    .truncationMode(.tail)
                     .lineLimit(1)
-                    .font(.footnote)
-                    .padding(.leading, 8)
-                    .padding(.bottom, 8)
+                    .font(designSystem.style.typography.text3)
+                    .themeTitleCase()
+                    .foregroundStyle(designSystem.style.colors.textPrimary)
+                    .padding(.leading, 2)
+                    .padding(.trailing, humor == nil ? 0 : 30)
             }
-            .padding(.top, 11)
-            .padding(.bottom, 22)
-            .padding(.horizontal, 12)
+            .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(.white)
+                    .fill(designSystem.style.colors.background)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(.black, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(strokeColor, lineWidth: 1)
             )
-            
-            Image(humor.icon)
-                .resizable()
-                .frame(width: 44, height: 44)
-                
-                .offset(x: 8, y: 8)
+
+            if let humor {
+                HumorIconBadge( humor: humor, size: 52).offset(x: 22, y: 28)
+            }
         }
     }
 }
 
-#Preview {
-    RegisteredActivityCard(title: "Titulo do desafio", humor: .frustrated)
+#if DEBUG
+//MARK: - Previews
+#Preview("Sober") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .sober))
 }
+
+#Preview("Pop") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .pop))
+}
+
+#Preview("Tech Nature") {
+    RegisteredActivityCardPreview()
+        .environment(DesignSystem.preview(theme: .techNature))
+}
+
+private struct RegisteredActivityCardPreview: View {
+    var body: some View {
+        HStack(spacing: 24) {
+            RegisteredActivityCard(title: "Com foto e texto grande", category: .physical, humor: .veryPleasant, photo: Image(systemName: "person.crop.square.fill"))
+            RegisteredActivityCard(title: "Sem foto e sem humor", category: .social, humor: nil, photo: nil)
+        }
+        .padding(32)
+    }
+}
+#endif
+
